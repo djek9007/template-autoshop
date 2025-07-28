@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дилеры - Kolesa Pro</title>
+    <link rel="stylesheet" href="styles-unified.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="home.html">
+                        <i class="fas fa-car"></i>
+                        <span>Kolesa Pro</span>
+                    </a>
+                </div>
+                
+                <nav class="nav">
+                    <a href="home.html" class="nav-link">Главная</a>
+                    <a href="catalog.html" class="nav-link">Каталог</a>
+                    <a href="dealers.html" class="nav-link active">Дилеры</a>
+                    <a href="about.html" class="nav-link">О нас</a>
+                </nav>
+                
+                <div class="header-actions">
+                    <button class="btn-icon">
+                        <i class="fas fa-heart"></i>
+                    </button>
+                    <button class="btn-icon">
+                        <i class="fas fa-balance-scale"></i>
+                    </button>
+                    <a href="add_car_improved.html" class="btn btn-primary">Разместить объявление</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Breadcrumbs -->
+    <section class="breadcrumbs">
+        <div class="container">
+            <nav class="breadcrumb-nav">
+                <a href="home.html">Главная</a>
+                <span class="separator">/</span>
+                <span class="current">Дилеры</span>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Dealers Main -->
+    <main class="dealers-main">
+        <div class="container">
+            <!-- Search and Filters -->
+            <section class="dealers-search">
+                <div class="search-bar">
+                    <div class="search-form-extended">
+                        <div class="search-row">
+                            <div class="form-group">
+                                <label for="dealer-search">Поиск дилера</label>
+                                <input type="text" id="dealer-search" placeholder="Название дилера или бренд">
+                            </div>
+                            <div class="form-group">
+                                <label for="dealer-region">Регион</label>
+                                <select id="dealer-region">
+                                    <option value="">Все регионы</option>
+                                    <option value="almaty-region">Алматинская область</option>
+                                    <option value="astana-region">Акмолинская область</option>
+                                    <option value="south-kazakhstan">Южно-Казахстанская область</option>
+                                    <option value="aktobe-region">Актюбинская область</option>
+                                    <option value="karaganda-region">Карагандинская область</option>
+                                    <option value="east-kazakhstan">Восточно-Казахстанская область</option>
+                                    <option value="west-kazakhstan">Западно-Казахстанская область</option>
+                                    <option value="north-kazakhstan">Северо-Казахстанская область</option>
+                                    <option value="pavlodar-region">Павлодарская область</option>
+                                    <option value="kostanay-region">Костанайская область</option>
+                                    <option value="kyzylorda-region">Кызылординская область</option>
+                                    <option value="mangystau-region">Мангистауская область</option>
+                                    <option value="zhambyl-region">Жамбылская область</option>
+                                    <option value="almaty-city">г. Алматы</option>
+                                    <option value="astana-city">г. Астана</option>
+                                    <option value="shymkent-city">г. Шымкент</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="dealer-city">Город</label>
+                                <select id="dealer-city">
+                                    <option value="">Все города</option>
+                                    <option value="almaty">Алматы</option>
+                                    <option value="astana">Астана</option>
+                                    <option value="shymkent">Шымкент</option>
+                                    <option value="aktobe">Актобе</option>
+                                    <option value="karaganda">Караганда</option>
+                                    <option value="pavlodar">Павлодар</option>
+                                    <option value="semey">Семей</option>
+                                    <option value="uralsk">Уральск</option>
+                                    <option value="kostanay">Костанай</option>
+                                    <option value="petropavl">Петропавловск</option>
+                                    <option value="kyzylorda">Кызылорда</option>
+                                    <option value="aktau">Актау</option>
+                                    <option value="taraz">Тараз</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="dealer-brand">Бренд</label>
+                                <select id="dealer-brand">
+                                    <option value="">Все бренды</option>
+                                    <option value="toyota">Toyota</option>
+                                    <option value="bmw">BMW</option>
+                                    <option value="mercedes">Mercedes-Benz</option>
+                                    <option value="audi">Audi</option>
+                                    <option value="lexus">Lexus</option>
+                                    <option value="honda">Honda</option>
+                                    <option value="hyundai">Hyundai</option>
+                                    <option value="kia">Kia</option>
+                                    <option value="nissan">Nissan</option>
+                                    <option value="volkswagen">Volkswagen</option>
+                                    <option value="ford">Ford</option>
+                                    <option value="chevrolet">Chevrolet</option>
+                                </select>
+                            </div>
+                            <div class="search-actions">
+                                <button class="btn btn-search">
+                                    <i class="fas fa-search"></i>
+                                    Найти
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Filters -->
+            <section class="quick-filters-section">
+                <h4>Популярные фильтры</h4>
+                <div class="quick-filters">
+                    <button class="quick-filter active">Все дилеры</button>
+                    <button class="quick-filter">Официальные дилеры</button>
+                    <button class="quick-filter">Автосалоны</button>
+                    <button class="quick-filter">Автосервисы</button>
+                    <button class="quick-filter">С проверкой</button>
+                </div>
+            </section>
+
+            <!-- Results Header -->
+            <section class="results-header">
+                <div class="results-info">
+                    <div class="results-count">Найдено 156 дилеров</div>
+                    <div class="results-time">Обновлено 2 минуты назад</div>
+                </div>
+                <div class="results-sort">
+                    <label for="sort-dealers">Сортировка:</label>
+                    <select id="sort-dealers" class="sort-select">
+                        <option value="rating">По рейтингу</option>
+                        <option value="cars">По количеству авто</option>
+                        <option value="name">По названию</option>
+                        <option value="new">Новые</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- Dealers Grid -->
+            <section class="dealers-grid">
+                <!-- Dealer Card 1 -->
+                <div class="dealer-card">
+                    <div class="dealer-header">
+                        <div class="dealer-logo">
+                            <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=80&h=80&fit=crop&crop=center" alt="Toyota Dealer">
+                        </div>
+                        <div class="dealer-info">
+                            <h3>Тойота Центр Алматы</h3>
+                            <div class="dealer-type">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>Официальный дилер</span>
+                            </div>
+                            <div class="dealer-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Алматы, ул. Толе би, 123</span>
+                            </div>
+                        </div>
+                        <div class="dealer-rating">
+                            <div class="rating-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="rating-score">4.8</span>
+                        </div>
+                    </div>
+                    
+                    <div class="dealer-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">247</div>
+                            <div class="stat-label">Автомобилей</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">156</div>
+                            <div class="stat-label">Отзывов</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">5</div>
+                            <div class="stat-label">Лет на сайте</div>
+                        </div>
+                    </div>
+                    
+                    <div class="dealer-brands">
+                        <span class="brand-tag">Toyota</span>
+                        <span class="brand-tag">Lexus</span>
+                    </div>
+                    
+                    <div class="dealer-actions">
+                        <a href="dealer-details.html" class="btn btn-outline">Подробнее</a>
+                        <button class="btn btn-primary">Показать авто</button>
+                    </div>
+                </div>
+
+                <!-- Dealer Card 2 -->
+                <div class="dealer-card">
+                    <div class="dealer-header">
+                        <div class="dealer-logo">
+                            <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=80&h=80&fit=crop&crop=center" alt="BMW Dealer">
+                        </div>
+                        <div class="dealer-info">
+                            <h3>BMW Центр Астана</h3>
+                            <div class="dealer-type">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>Официальный дилер</span>
+                            </div>
+                            <div class="dealer-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Астана, пр. Республики, 45</span>
+                            </div>
+                        </div>
+                        <div class="dealer-rating">
+                            <div class="rating-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <span class="rating-score">4.2</span>
+                        </div>
+                    </div>
+                    
+                    <div class="dealer-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">189</div>
+                            <div class="stat-label">Автомобилей</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">98</div>
+                            <div class="stat-label">Отзывов</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">3</div>
+                            <div class="stat-label">Года на сайте</div>
+                        </div>
+                    </div>
+                    
+                    <div class="dealer-brands">
+                        <span class="brand-tag">BMW</span>
+                        <span class="brand-tag">MINI</span>
+                    </div>
+                    
+                    <div class="dealer-actions">
+                        <a href="dealer-details.html" class="btn btn-outline">Подробнее</a>
+                        <button class="btn btn-primary">Показать авто</button>
+                    </div>
+                </div>
+
+                <!-- Dealer Card 3 -->
+                <div class="dealer-card">
+                    <div class="dealer-header">
+                        <div class="dealer-logo">
+                            <img src="https://images.unsplash.com/photo-1549924231-f129b911e442?w=80&h=80&fit=crop&crop=center" alt="Mercedes Dealer">
+                        </div>
+                        <div class="dealer-info">
+                            <h3>Mercedes-Benz Шымкент</h3>
+                            <div class="dealer-type">
+                                <i class="fas fa-store"></i>
+                                <span>Автосалон</span>
+                            </div>
+                            <div class="dealer-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Шымкент, ул. Байтурсынова, 78</span>
+                            </div>
+                        </div>
+                        <div class="dealer-rating">
+                            <div class="rating-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="rating-score">4.6</span>
+                        </div>
+                    </div>
+                    
+                    <div class="dealer-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">312</div>
+                            <div class="stat-label">Автомобилей</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">203</div>
+                            <div class="stat-label">Отзывов</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">7</div>
+                            <div class="stat-label">Лет на сайте</div>
+                        </div>
+                    </div>
+                    
+                    <div class="dealer-brands">
+                        <span class="brand-tag">Mercedes-Benz</span>
+                        <span class="brand-tag">Smart</span>
+                    </div>
+                    
+                    <div class="dealer-actions">
+                        <a href="dealer-details.html" class="btn btn-outline">Подробнее</a>
+                        <button class="btn btn-primary">Показать авто</button>
+                    </div>
+                </div>
+
+                <!-- Dealer Card 4 -->
+                <div class="dealer-card">
+                    <div class="dealer-header">
+                        <div class="dealer-logo">
+                            <img src="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=80&h=80&fit=crop&crop=center" alt="Audi Dealer">
+                        </div>
+                        <div class="dealer-info">
+                            <h3>Ауди Центр Караганда</h3>
+                            <div class="dealer-type">
+                                <i class="fas fa-tools"></i>
+                                <span>Автосервис</span>
+                            </div>
+                            <div class="dealer-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Караганда, ул. Академическая, 15</span>
+                            </div>
+                        </div>
+                        <div class="dealer-rating">
+                            <div class="rating-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <span class="rating-score">4.0</span>
+                        </div>
+                    </div>
+                    
+                    <div class="dealer-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">156</div>
+                            <div class="stat-label">Автомобилей</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">87</div>
+                            <div class="stat-label">Отзывов</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">4</div>
+                            <div class="stat-label">Года на сайте</div>
+                        </div>
+                    </div>
+                    
+                    <div class="dealer-brands">
+                        <span class="brand-tag">Audi</span>
+                        <span class="brand-tag">Volkswagen</span>
+                    </div>
+                    
+                    <div class="dealer-actions">
+                        <a href="dealer-details.html" class="btn btn-outline">Подробнее</a>
+                        <button class="btn btn-primary">Показать авто</button>
+                    </div>
+                </div>
+
+                <!-- Dealer Card 5 -->
+                <div class="dealer-card">
+                    <div class="dealer-header">
+                        <div class="dealer-logo">
+                            <img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=80&h=80&fit=crop&crop=center" alt="Honda Dealer">
+                        </div>
+                        <div class="dealer-info">
+                            <h3>Хонда Центр Актобе</h3>
+                            <div class="dealer-type">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>Официальный дилер</span>
+                            </div>
+                            <div class="dealer-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Актобе, ул. Жанкожа батыра, 234</span>
+                            </div>
+                        </div>
+                        <div class="dealer-rating">
+                            <div class="rating-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="rating-score">4.9</span>
+                        </div>
+                    </div>
+                    
+                    <div class="dealer-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">198</div>
+                            <div class="stat-label">Автомобилей</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">134</div>
+                            <div class="stat-label">Отзывов</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">6</div>
+                            <div class="stat-label">Лет на сайте</div>
+                        </div>
+                    </div>
+                    
+                    <div class="dealer-brands">
+                        <span class="brand-tag">Honda</span>
+                        <span class="brand-tag">Acura</span>
+                    </div>
+                    
+                    <div class="dealer-actions">
+                        <a href="dealer-details.html" class="btn btn-outline">Подробнее</a>
+                        <button class="btn btn-primary">Показать авто</button>
+                    </div>
+                </div>
+
+                <!-- Dealer Card 6 -->
+                <div class="dealer-card">
+                    <div class="dealer-header">
+                        <div class="dealer-logo">
+                            <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=80&h=80&fit=crop&crop=center" alt="Hyundai Dealer">
+                        </div>
+                        <div class="dealer-info">
+                            <h3>Хендай Центр Алматы</h3>
+                            <div class="dealer-type">
+                                <i class="fas fa-store"></i>
+                                <span>Автосалон</span>
+                            </div>
+                            <div class="dealer-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Алматы, ул. Райымбека, 67</span>
+                            </div>
+                        </div>
+                        <div class="dealer-rating">
+                            <div class="rating-stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <span class="rating-score">4.3</span>
+                        </div>
+                    </div>
+                    
+                    <div class="dealer-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">276</div>
+                            <div class="stat-label">Автомобилей</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">167</div>
+                            <div class="stat-label">Отзывов</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">5</div>
+                            <div class="stat-label">Лет на сайте</div>
+                        </div>
+                    </div>
+                    
+                    <div class="dealer-brands">
+                        <span class="brand-tag">Hyundai</span>
+                        <span class="brand-tag">Kia</span>
+                    </div>
+                    
+                    <div class="dealer-actions">
+                        <a href="dealer-details.html" class="btn btn-outline">Подробнее</a>
+                        <button class="btn btn-primary">Показать авто</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pagination -->
+            <section class="pagination">
+                <div class="pagination-numbers">
+                    <button class="pagination-btn active">1</button>
+                    <button class="pagination-btn">2</button>
+                    <button class="pagination-btn">3</button>
+                    <span class="pagination-dots">...</span>
+                    <button class="pagination-btn">12</button>
+                    <button class="pagination-btn">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Kolesa Pro</h3>
+                    <p>Маркет-плейс автомобилей, мото- и спецтехники в Казахстане</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Сервисы</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-car"></i> Поиск автомобилей</a></li>
+                        <li><a href="#"><i class="fas fa-store"></i> Дилеры</a></li>
+                        <li><a href="#"><i class="fas fa-tools"></i> Автосервисы</a></li>
+                        <li><a href="#"><i class="fas fa-calculator"></i> Кредитный калькулятор</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Поддержка</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-question-circle"></i> Помощь</a></li>
+                        <li><a href="#"><i class="fas fa-phone"></i> Контакты</a></li>
+                        <li><a href="#"><i class="fas fa-shield-alt"></i> Безопасность</a></li>
+                        <li><a href="#"><i class="fas fa-file-contract"></i> Условия использования</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-phone"></i> +7 (727) 123-45-67</a></li>
+                        <li><a href="#"><i class="fas fa-envelope"></i> info@kolesa-pro.kz</a></li>
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> Алматы, Казахстан</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Kolesa Pro. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="dealers-scripts.js"></script>
+</body>
+</html> 

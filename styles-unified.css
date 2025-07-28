@@ -2640,3 +2640,696 @@ body {
         padding: 15px;
     }
 } 
+
+/* ===== СТИЛИ ДЛЯ СТРАНИЦ ДИЛЕРОВ ===== */
+
+/* Основные стили для страниц дилеров */
+.dealers-main {
+    padding: 40px 0;
+    background-color: var(--bg-primary);
+}
+
+.dealer-details-main {
+    padding: 40px 0;
+    background-color: var(--bg-primary);
+}
+
+/* Поиск дилеров */
+.dealers-search {
+    margin-bottom: 30px;
+}
+
+/* Карточка дилера в списке */
+.dealers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.dealer-card {
+    background: var(--bg-secondary);
+    border-radius: var(--border-radius-large);
+    padding: 25px;
+    box-shadow: var(--shadow-light);
+    transition: var(--transition);
+    border: 1px solid var(--border-color);
+}
+
+.dealer-card:hover {
+    box-shadow: var(--shadow-medium);
+    transform: translateY(-2px);
+}
+
+.dealer-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.dealer-logo {
+    width: 80px;
+    height: 80px;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.dealer-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.dealer-info h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.dealer-type {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.dealer-type i {
+    color: var(--accent-color);
+}
+
+.dealer-location {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.dealer-location i {
+    color: var(--primary-color);
+}
+
+.dealer-rating {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    margin-left: auto;
+}
+
+.rating-stars {
+    display: flex;
+    gap: 2px;
+}
+
+.rating-stars i {
+    color: #ffc107;
+    font-size: 14px;
+}
+
+.rating-score {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.dealer-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: var(--bg-primary);
+    border-radius: var(--border-radius);
+}
+
+.dealer-brands {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.brand-tag {
+    padding: 6px 12px;
+    background: var(--primary-gradient);
+    color: white;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.dealer-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.dealer-actions .btn {
+    flex: 1;
+    padding: 10px 16px;
+    font-size: 14px;
+}
+
+/* Стили для страницы деталей дилера */
+.dealer-details-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 40px;
+}
+
+.dealer-details-left {
+    background: var(--bg-secondary);
+    border-radius: var(--border-radius-large);
+    padding: 30px;
+    box-shadow: var(--shadow-light);
+}
+
+.dealer-details-right {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.dealer-header-section {
+    margin-bottom: 30px;
+}
+
+.dealer-logo-large {
+    width: 120px;
+    height: 120px;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.dealer-logo-large img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.dealer-info-main h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 15px;
+}
+
+.dealer-badges {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+.badge-verified {
+    background: var(--success-color);
+    color: white;
+}
+
+.badge-official {
+    background: var(--primary-color);
+    color: white;
+}
+
+.dealer-contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.contact-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 14px;
+    transition: var(--transition);
+}
+
+.contact-link:hover {
+    color: var(--primary-color);
+}
+
+.dealer-rating-main {
+    text-align: center;
+}
+
+.dealer-rating-main .rating-stars {
+    justify-content: center;
+    margin-bottom: 5px;
+}
+
+.dealer-rating-main .rating-score {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 5px;
+}
+
+.dealer-rating-main .rating-count {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.dealer-stats-section {
+    margin-bottom: 30px;
+}
+
+.dealer-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.dealer-stats-grid .stat-item {
+    text-align: center;
+    padding: 20px;
+    background: var(--bg-primary);
+    border-radius: var(--border-radius);
+    transition: var(--transition);
+}
+
+.dealer-stats-grid .stat-item:hover {
+    background: var(--primary-gradient);
+    color: white;
+}
+
+.dealer-stats-grid .stat-value {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.dealer-stats-grid .stat-label {
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+.dealer-description {
+    margin-bottom: 30px;
+}
+
+.dealer-description h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 15px;
+}
+
+.dealer-description p {
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.dealer-services {
+    margin-bottom: 30px;
+}
+
+.dealer-services h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 15px;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.service-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    background: var(--bg-primary);
+    border-radius: var(--border-radius);
+    transition: var(--transition);
+}
+
+.service-item:hover {
+    background: var(--primary-gradient);
+    color: white;
+}
+
+.service-item i {
+    font-size: 18px;
+    color: var(--primary-color);
+}
+
+.service-item:hover i {
+    color: white;
+}
+
+.dealer-brands {
+    margin-bottom: 30px;
+}
+
+.dealer-brands h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 15px;
+}
+
+.brands-grid {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.brand-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 15px;
+    background: var(--bg-primary);
+    border-radius: var(--border-radius);
+    transition: var(--transition);
+}
+
+.brand-item:hover {
+    background: var(--primary-gradient);
+    color: white;
+}
+
+.brand-item img {
+    width: 60px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.brand-item span {
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.dealer-cars {
+    margin-bottom: 30px;
+}
+
+.dealer-cars .cars-grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+
+.dealer-reviews {
+    margin-bottom: 30px;
+}
+
+.reviews-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.review-item {
+    padding: 20px;
+    background: var(--bg-primary);
+    border-radius: var(--border-radius);
+    border: 1px solid var(--border-color);
+}
+
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 15px;
+}
+
+.reviewer-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.reviewer-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.reviewer-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.reviewer-details h4 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 2px;
+}
+
+.review-date {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.review-rating .rating-stars {
+    gap: 2px;
+}
+
+.review-content p {
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+/* Правая колонка */
+.contact-card,
+.working-hours,
+.dealer-location-card,
+.similar-dealers {
+    background: var(--bg-secondary);
+    border-radius: var(--border-radius-large);
+    padding: 25px;
+    box-shadow: var(--shadow-light);
+}
+
+.contact-card h3,
+.working-hours h3,
+.dealer-location-card h3,
+.similar-dealers h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 20px;
+}
+
+.contact-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.contact-actions .btn {
+    width: 100%;
+    justify-content: center;
+    gap: 8px;
+}
+
+.hours-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.hour-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.hour-item:last-child {
+    border-bottom: none;
+}
+
+.hour-item .day {
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.hour-item .time {
+    color: var(--text-secondary);
+}
+
+.location-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.location-info i {
+    color: var(--primary-color);
+    margin-top: 2px;
+}
+
+.location-info p {
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+.location-map {
+    border-radius: var(--border-radius);
+    overflow: hidden;
+}
+
+.location-map img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.similar-dealers-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.similar-dealer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: var(--bg-primary);
+    border-radius: var(--border-radius);
+    transition: var(--transition);
+    text-decoration: none;
+    color: inherit;
+}
+
+.similar-dealer:hover {
+    background: var(--primary-gradient);
+    color: white;
+}
+
+.similar-dealer img {
+    width: 60px;
+    height: 60px;
+    border-radius: var(--border-radius);
+    object-fit: cover;
+}
+
+.similar-dealer-info h4 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.similar-dealer-rating {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+}
+
+.similar-dealer-rating i {
+    color: #ffc107;
+}
+
+/* Адаптивность для страниц дилеров */
+@media (max-width: 1024px) {
+    .dealer-details-layout {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    
+    .dealer-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .dealers-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .dealer-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    
+    .dealer-rating {
+        align-self: flex-end;
+    }
+    
+    .dealer-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .dealer-actions {
+        flex-direction: column;
+    }
+    
+    .dealer-stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .brands-grid {
+        justify-content: center;
+    }
+    
+    .dealer-cars .cars-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .dealer-card {
+        padding: 20px;
+    }
+    
+    .dealer-details-left {
+        padding: 20px;
+    }
+    
+    .contact-card,
+    .working-hours,
+    .dealer-location-card,
+    .similar-dealers {
+        padding: 20px;
+    }
+    
+    .dealer-info-main h1 {
+        font-size: 24px;
+    }
+    
+    .dealer-logo-large {
+        width: 100px;
+        height: 100px;
+    }
+} 
+
+/* Стили для лайкнутых отзывов */
+.review-content.liked {
+    background: var(--primary-gradient);
+    color: white;
+    border-radius: var(--border-radius);
+    padding: 15px;
+    margin-top: 10px;
+}
+
+.review-content.liked p {
+    color: white;
+}
