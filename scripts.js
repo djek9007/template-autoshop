@@ -417,4 +417,38 @@ window.KolesaPro = {
     addToComparison,
     initFilters,
     initComparison
-}; 
+};
+
+// Функция для работы с FAQ секцией
+function initFAQ() {
+    const faqItems = document.querySelectorAll('.faq-item');
+    
+    faqItems.forEach(item => {
+        const question = item.querySelector('.faq-question');
+        const answer = item.querySelector('.faq-answer');
+        
+        if (question && answer) {
+            question.addEventListener('click', function() {
+                const isActive = item.classList.contains('active');
+                
+                // Закрываем все FAQ элементы
+                faqItems.forEach(faqItem => {
+                    faqItem.classList.remove('active');
+                });
+                
+                // Открываем текущий элемент, если он не был активен
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        }
+    });
+}
+
+// Инициализация FAQ при загрузке страницы
+document.addEventListener('DOMContentLoaded', function() {
+    // Проверяем, находимся ли мы на странице "Как это работает"
+    if (document.querySelector('.faq-list')) {
+        initFAQ();
+    }
+}); 
