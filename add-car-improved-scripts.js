@@ -117,39 +117,41 @@ function updateSellerTypeUI(type) {
     // Обновление количества шагов
     totalSteps = type === 'dealer' ? 5 : 5; // Оба типа имеют 5 шагов, но разное содержимое
     
-    // Показ/скрытие шага для дилеров
+    // Показ/скрытие шага для дилеров в прогресс-баре
     const dealerStep = document.querySelector('.progress-step[data-step="5"]');
     const dealerFormSteps = document.querySelectorAll('.dealer-only');
-    const privateFormSteps = document.querySelectorAll('.form-step:not(.dealer-only)');
     
     if (type === 'dealer') {
         dealerStep.style.display = 'flex';
-        dealerFormSteps.forEach(step => step.style.display = 'block');
         // Скрываем шаг 5 для частных лиц
         const step5Private = document.getElementById('step5');
         if (step5Private) step5Private.style.display = 'none';
     } else {
         dealerStep.style.display = 'none';
-        dealerFormSteps.forEach(step => step.style.display = 'none');
         // Показываем шаг 5 для частных лиц
         const step5Private = document.getElementById('step5');
         if (step5Private) step5Private.style.display = 'block';
     }
+    
+    // Сбрасываем текущий шаг на первый
+    currentStep = 1;
 }
 
 // Показ формы
 function showForm() {
     document.querySelector('.seller-type-section').style.display = 'none';
-    document.getElementById('progressBar').style.display = 'block';
-    document.getElementById('formActions').style.display = 'flex';
+    document.getElementById('formContainer').style.display = 'block';
+    
+    // Сбрасываем на первый шаг
+    currentStep = 1;
+    updateProgressBar();
     showCurrentStep();
 }
 
 // Изменение типа продавца
 function changeSellerType() {
     document.querySelector('.seller-type-section').style.display = 'flex';
-    document.getElementById('progressBar').style.display = 'none';
-    document.getElementById('formActions').style.display = 'none';
+    document.getElementById('formContainer').style.display = 'none';
     currentStep = 1;
     updateProgressBar();
 }
@@ -192,8 +194,10 @@ function updateProgressBar() {
 function showCurrentStep() {
     const steps = document.querySelectorAll('.form-step');
     
+    // Сначала скрываем все шаги
     steps.forEach(step => {
         step.classList.remove('active');
+        step.style.display = 'none';
     });
     
     // Показываем соответствующий шаг в зависимости от типа продавца
@@ -218,6 +222,7 @@ function showCurrentStep() {
     }
     
     if (currentStepElement) {
+        currentStepElement.style.display = 'block';
         currentStepElement.classList.add('active');
     }
     

@@ -1711,15 +1711,50 @@ body {
 }
 
 .seller-type-badge {
-    position: absolute;
-    top: 15px;
-    right: 15px;
     background: var(--accent-color);
     color: white;
     padding: 5px 12px;
     border-radius: 15px;
     font-size: 0.8rem;
     font-weight: 600;
+}
+
+.seller-type-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.seller-type-header i {
+    font-size: 48px;
+    color: var(--primary-color);
+}
+
+.seller-advantages {
+    margin-top: 20px;
+    text-align: left;
+}
+
+.advantage-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+    padding: 8px 0;
+}
+
+.advantage-item i {
+    color: var(--accent-color);
+    margin-right: 12px;
+    font-size: 16px;
+    width: 20px;
+    text-align: center;
+}
+
+.advantage-item span {
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 500;
 }
 
 /* Progress Bar */

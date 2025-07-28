@@ -66,386 +66,429 @@
                     <h2>Выберите тип продавца</h2>
                     <div class="seller-type-grid">
                         <div class="seller-type-card" data-seller-type="private">
-                            <i class="fas fa-user"></i>
+                            <div class="seller-type-header">
+                                <i class="fas fa-user"></i>
+                                <div class="seller-type-badge">Бесплатно</div>
+                            </div>
                             <h3>Частное лицо</h3>
                             <p>Продажа личного автомобиля</p>
-                            <div class="seller-type-badge">Бесплатно</div>
+                            <div class="seller-advantages">
+                                <div class="advantage-item">
+                                    <i class="fas fa-bolt"></i>
+                                    <span>Быстрое создание объявления</span>
+                                </div>
+                                <div class="advantage-item">
+                                    <i class="fas fa-shield-alt"></i>
+                                    <span>Безопасная сделка</span>
+                                </div>
+                                <div class="advantage-item">
+                                    <i class="fas fa-users"></i>
+                                    <span>Прямой контакт с покупателем</span>
+                                </div>
+                                <div class="advantage-item">
+                                    <i class="fas fa-coins"></i>
+                                    <span>Без комиссии</span>
+                                </div>
+                            </div>
                         </div>
                         
                         <div class="seller-type-card" data-seller-type="dealer">
-                            <i class="fas fa-building"></i>
+                            <div class="seller-type-header">
+                                <i class="fas fa-building"></i>
+                                <div class="seller-type-badge">Премиум</div>
+                            </div>
                             <h3>Дилер</h3>
                             <p>Продажа автомобилей от компании</p>
-                            <div class="seller-type-badge">Премиум</div>
+                            <div class="seller-advantages">
+                                <div class="advantage-item">
+                                    <i class="fas fa-credit-card"></i>
+                                    <span>Рассрочка и кредит</span>
+                                </div>
+                                <div class="advantage-item">
+                                    <i class="fas fa-shield-alt"></i>
+                                    <span>Гарантия на автомобиль</span>
+                                </div>
+                                <div class="advantage-item">
+                                    <i class="fas fa-exchange-alt"></i>
+                                    <span>Trade-in автомобилей</span>
+                                </div>
+                                <div class="advantage-item">
+                                    <i class="fas fa-car"></i>
+                                    <span>Лизинг и страхование</span>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Progress Bar -->
-                <div class="progress-bar" id="progressBar" style="display: none;">
-                    <div class="progress-steps">
-                        <div class="progress-step active" data-step="1">1</div>
-                        <div class="progress-step" data-step="2">2</div>
-                        <div class="progress-step" data-step="3">3</div>
-                        <div class="progress-step" data-step="4">4</div>
-                        <div class="progress-step dealer-only" data-step="5" style="display: none;">5</div>
-                    </div>
-                </div>
-
-                <!-- Form Steps -->
-                <form id="addCarForm">
-                    <!-- Step 1: Basic Info -->
-                    <div class="form-step active" id="step1" data-step="1">
-                        <h3>Основная информация</h3>
-                        <div class="form-grid">
-                            <div class="form-group">
-                                <label for="brand">Марка</label>
-                                <select id="brand" name="brand">
-                                    <option value="">Выберите марку</option>
-                                    <option value="toyota">Toyota</option>
-                                    <option value="bmw">BMW</option>
-                                    <option value="mercedes">Mercedes-Benz</option>
-                                    <option value="audi">Audi</option>
-                                    <option value="lexus">Lexus</option>
-                                    <option value="volkswagen">Volkswagen</option>
-                                    <option value="honda">Honda</option>
-                                    <option value="nissan">Nissan</option>
-                                    <option value="hyundai">Hyundai</option>
-                                    <option value="kia">Kia</option>
-                                </select>
-                            </div>
-                            
-                            <div class="form-group">
-                                <label for="model">Модель</label>
-                                <select id="model" name="model">
-                                    <option value="">Сначала выберите марку</option>
-                                </select>
-                            </div>
-                            
-                            <div class="form-group">
-                                <label for="year">Год выпуска</label>
-                                <select id="year" name="year">
-                                    <option value="">Выберите год</option>
-                                    <option value="2024">2024</option>
-                                    <option value="2023">2023</option>
-                                    <option value="2022">2022</option>
-                                    <option value="2021">2021</option>
-                                    <option value="2020">2020</option>
-                                    <option value="2019">2019</option>
-                                    <option value="2018">2018</option>
-                                    <option value="2017">2017</option>
-                                    <option value="2016">2016</option>
-                                    <option value="2015">2015</option>
-                                </select>
-                            </div>
-                            
-                            <div class="form-group">
-                                <label for="price">Цена (₸)</label>
-                                <input type="number" id="price" name="price" placeholder="25000000">
-                            </div>
-                            
-                            <div class="form-group">
-                                <label for="mileage">Пробег (км)</label>
-                                <input type="number" id="mileage" name="mileage" placeholder="15000">
-                            </div>
-                            
-                            <div class="form-group">
-                                <label for="fuel-type">Тип топлива</label>
-                                <select id="fuel-type" name="fuel-type">
-                                    <option value="">Выберите тип топлива</option>
-                                    <option value="petrol">Бензин</option>
-                                    <option value="diesel">Дизель</option>
-                                    <option value="hybrid">Гибрид</option>
-                                    <option value="electric">Электро</option>
-                                    <option value="gas">Газ</option>
-                                </select>
-                            </div>
-                            
-                            <div class="form-group">
-                                <label for="transmission">Коробка передач</label>
-                                <select id="transmission" name="transmission">
-                                    <option value="">Выберите коробку</option>
-                                    <option value="automatic">Автомат</option>
-                                    <option value="manual">Механика</option>
-                                    <option value="robot">Робот</option>
-                                    <option value="variator">Вариатор</option>
-                                </select>
-                            </div>
-                            
-                            <div class="form-group">
-                                <label for="engine-volume">Объем двигателя (л)</label>
-                                <input type="number" id="engine-volume" name="engine-volume" placeholder="2.0" step="0.1" min="0.8" max="8.0">
-                            </div>
-                            
-                            <div class="form-group">
-                                <label for="color">Цвет</label>
-                                <select id="color" name="color">
-                                    <option value="">Выберите цвет</option>
-                                    <option value="white">Белый</option>
-                                    <option value="black">Черный</option>
-                                    <option value="silver">Серебристый</option>
-                                    <option value="gray">Серый</option>
-                                    <option value="red">Красный</option>
-                                    <option value="blue">Синий</option>
-                                    <option value="green">Зеленый</option>
-                                    <option value="yellow">Желтый</option>
-                                    <option value="orange">Оранжевый</option>
-                                    <option value="brown">Коричневый</option>
-                                </select>
-                            </div>
+                <!-- Form Container (hidden initially) -->
+                <div class="form-container" id="formContainer" style="display: none;">
+                    <!-- Progress Bar -->
+                    <div class="progress-bar" id="progressBar">
+                        <div class="progress-steps">
+                            <div class="progress-step" data-step="1">1</div>
+                            <div class="progress-step" data-step="2">2</div>
+                            <div class="progress-step" data-step="3">3</div>
+                            <div class="progress-step" data-step="4">4</div>
+                            <div class="progress-step dealer-only" data-step="5" style="display: none;">5</div>
                         </div>
                     </div>
 
-                    <!-- Step 2: Characteristics -->
-                    <div class="form-step" id="step2" data-step="2">
-                        <h3>Характеристики автомобиля</h3>
-                        <div class="form-grid">
-                            <div class="form-group">
-                                <label for="body-type">Тип кузова</label>
-                                <select id="body-type" name="body-type">
-                                    <option value="">Выберите тип кузова</option>
-                                    <option value="sedan">Седан</option>
-                                    <option value="hatchback">Хэтчбек</option>
-                                    <option value="wagon">Универсал</option>
-                                    <option value="suv">Внедорожник</option>
-                                    <option value="crossover">Кроссовер</option>
-                                    <option value="coupe">Купе</option>
-                                    <option value="convertible">Кабриолет</option>
-                                    <option value="pickup">Пикап</option>
-                                    <option value="van">Минивэн</option>
-                                </select>
-                            </div>
-                            
-                            <div class="form-group">
-                                <label for="doors">Количество дверей</label>
-                                <select id="doors" name="doors">
-                                    <option value="">Выберите количество</option>
-                                    <option value="2">2 двери</option>
-                                    <option value="3">3 двери</option>
-                                    <option value="4">4 двери</option>
-                                    <option value="5">5 дверей</option>
-                                </select>
-                            </div>
-                            
-                            <div class="form-group">
-                                <label for="seats">Количество мест</label>
-                                <select id="seats" name="seats">
-                                    <option value="">Выберите количество</option>
-                                    <option value="2">2 места</option>
-                                    <option value="4">4 места</option>
-                                    <option value="5">5 мест</option>
-                                    <option value="6">6 мест</option>
-                                    <option value="7">7 мест</option>
-                                    <option value="8">8 мест</option>
-                                </select>
-                            </div>
-                            
-                            <div class="form-group">
-                                <label for="wheel-drive">Привод</label>
-                                <select id="wheel-drive" name="wheel-drive">
-                                    <option value="">Выберите привод</option>
-                                    <option value="front">Передний</option>
-                                    <option value="rear">Задний</option>
-                                    <option value="all">Полный</option>
-                                    <option value="4wd">4WD</option>
-                                    <option value="awd">AWD</option>
-                                </select>
-                            </div>
-                            
-                            <div class="form-group">
-                                <label for="power">Мощность (л.с.)</label>
-                                <input type="number" id="power" name="power" placeholder="150" min="50" max="1000">
-                            </div>
-                            
-                            <div class="form-group">
-                                <label for="consumption">Расход топлива (л/100км)</label>
-                                <input type="number" id="consumption" name="consumption" placeholder="7.5" step="0.1" min="3" max="25">
-                            </div>
-                            
-                            <div class="form-group">
-                                <label for="vin">VIN номер</label>
-                                <input type="text" id="vin" name="vin" placeholder="1HGBH41JXMN109186" maxlength="17">
-                            </div>
-                            
-                            <div class="form-group">
-                                <label for="state">Состояние</label>
-                                <select id="state" name="state">
-                                    <option value="">Выберите состояние</option>
-                                    <option value="excellent">Отличное</option>
-                                    <option value="good">Хорошее</option>
-                                    <option value="satisfactory">Удовлетворительное</option>
-                                    <option value="needs-repair">Требует ремонта</option>
-                                </select>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Step 3: Photos -->
-                    <div class="form-step" id="step3" data-step="3">
-                        <h3>Фотографии автомобиля</h3>
-                        <div class="photo-upload" id="photoUpload">
-                            <i class="fas fa-cloud-upload-alt"></i>
-                            <h4>Загрузите фотографии</h4>
-                            <p>Перетащите файлы сюда или нажмите для выбора</p>
-                            <button type="button" class="btn" onclick="document.getElementById('photoInput').click()">
-                                <i class="fas fa-camera"></i> Выбрать файлы
-                            </button>
-                            <input type="file" id="photoInput" multiple accept="image/*" style="display: none;">
-                        </div>
-                        <div class="photo-previews" id="photoPreviews"></div>
-                    </div>
-
-                    <!-- Step 4: Description -->
-                    <div class="form-step" id="step4" data-step="4">
-                        <h3>Описание</h3>
-                        <div class="form-group">
-                            <label for="description">Подробное описание</label>
-                            <textarea id="description" name="description" rows="6" placeholder="Опишите состояние автомобиля, историю обслуживания, причины продажи и другие важные детали..."></textarea>
-                            <div class="char-counter">
-                                <span id="charCount">0</span> / 2000 символов
-                                <div class="progress">
-                                    <div class="progress-bar" id="charProgress" style="width: 0%"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Step 4 for dealers: Dealer Services -->
-                    <div class="form-step dealer-only" id="step4Dealer" data-step="4" style="display: none;">
-                        <h3>Услуги дилера</h3>
-                        <div class="dealer-services-section">
-                            <h4>Дополнительные услуги</h4>
-                            <div class="services-grid">
-                                <div class="service-item">
-                                    <input type="checkbox" id="installment" name="installment">
-                                    <label for="installment">Рассрочка</label>
-                                </div>
-                                <div class="service-item">
-                                    <input type="checkbox" id="credit" name="credit">
-                                    <label for="credit">Кредит</label>
-                                </div>
-                                <div class="service-item">
-                                    <input type="checkbox" id="trade-in" name="trade-in">
-                                    <label for="trade-in">Trade-in</label>
-                                </div>
-                                <div class="service-item">
-                                    <input type="checkbox" id="warranty" name="warranty">
-                                    <label for="warranty">Гарантия</label>
-                                </div>
-                                <div class="service-item">
-                                    <input type="checkbox" id="insurance" name="insurance">
-                                    <label for="insurance">Страхование</label>
-                                </div>
-                                <div class="service-item">
-                                    <input type="checkbox" id="delivery" name="delivery">
-                                    <label for="delivery">Доставка</label>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="company-info">
-                            <h4>Информация о компании</h4>
+                    <!-- Form Steps -->
+                    <form id="addCarForm">
+                        <!-- Step 1: Basic Info -->
+                        <div class="form-step" id="step1" data-step="1">
+                            <h3>Основная информация</h3>
                             <div class="form-grid">
                                 <div class="form-group">
-                                    <label for="company-name">Название компании</label>
-                                    <input type="text" id="company-name" name="company-name" placeholder="ООО АвтоДилер">
+                                    <label for="brand">Марка</label>
+                                    <select id="brand" name="brand">
+                                        <option value="">Выберите марку</option>
+                                        <option value="toyota">Toyota</option>
+                                        <option value="bmw">BMW</option>
+                                        <option value="mercedes">Mercedes-Benz</option>
+                                        <option value="audi">Audi</option>
+                                        <option value="lexus">Lexus</option>
+                                        <option value="volkswagen">Volkswagen</option>
+                                        <option value="honda">Honda</option>
+                                        <option value="nissan">Nissan</option>
+                                        <option value="hyundai">Hyundai</option>
+                                        <option value="kia">Kia</option>
+                                    </select>
                                 </div>
+                                
                                 <div class="form-group">
-                                    <label for="company-phone">Телефон компании</label>
-                                    <input type="tel" id="company-phone" name="company-phone" placeholder="+7 777 123 45 67">
+                                    <label for="model">Модель</label>
+                                    <select id="model" name="model">
+                                        <option value="">Сначала выберите марку</option>
+                                    </select>
                                 </div>
+                                
                                 <div class="form-group">
-                                    <label for="company-address">Адрес</label>
-                                    <input type="text" id="company-address" name="company-address" placeholder="ул. Примерная, 123">
+                                    <label for="year">Год выпуска</label>
+                                    <select id="year" name="year">
+                                        <option value="">Выберите год</option>
+                                        <option value="2024">2024</option>
+                                        <option value="2023">2023</option>
+                                        <option value="2022">2022</option>
+                                        <option value="2021">2021</option>
+                                        <option value="2020">2020</option>
+                                        <option value="2019">2019</option>
+                                        <option value="2018">2018</option>
+                                        <option value="2017">2017</option>
+                                        <option value="2016">2016</option>
+                                        <option value="2015">2015</option>
+                                    </select>
                                 </div>
+                                
                                 <div class="form-group">
-                                    <label for="company-website">Веб-сайт</label>
-                                    <input type="url" id="company-website" name="company-website" placeholder="https://example.com">
+                                    <label for="price">Цена (₸)</label>
+                                    <input type="number" id="price" name="price" placeholder="25000000">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="mileage">Пробег (км)</label>
+                                    <input type="number" id="mileage" name="mileage" placeholder="15000">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="fuel-type">Тип топлива</label>
+                                    <select id="fuel-type" name="fuel-type">
+                                        <option value="">Выберите тип топлива</option>
+                                        <option value="petrol">Бензин</option>
+                                        <option value="diesel">Дизель</option>
+                                        <option value="hybrid">Гибрид</option>
+                                        <option value="electric">Электро</option>
+                                        <option value="gas">Газ</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="transmission">Коробка передач</label>
+                                    <select id="transmission" name="transmission">
+                                        <option value="">Выберите коробку</option>
+                                        <option value="automatic">Автомат</option>
+                                        <option value="manual">Механика</option>
+                                        <option value="robot">Робот</option>
+                                        <option value="variator">Вариатор</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="engine-volume">Объем двигателя (л)</label>
+                                    <input type="number" id="engine-volume" name="engine-volume" placeholder="2.0" step="0.1" min="0.8" max="8.0">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="color">Цвет</label>
+                                    <select id="color" name="color">
+                                        <option value="">Выберите цвет</option>
+                                        <option value="white">Белый</option>
+                                        <option value="black">Черный</option>
+                                        <option value="silver">Серебристый</option>
+                                        <option value="gray">Серый</option>
+                                        <option value="red">Красный</option>
+                                        <option value="blue">Синий</option>
+                                        <option value="green">Зеленый</option>
+                                        <option value="yellow">Желтый</option>
+                                        <option value="orange">Оранжевый</option>
+                                        <option value="brown">Коричневый</option>
+                                    </select>
                                 </div>
                             </div>
                         </div>
-                    </div>
 
-                    <!-- Step 5: Contact Info (for dealers) -->
-                    <div class="form-step dealer-only" id="step5Dealer" data-step="5" style="display: none;">
-                        <h3>Контактная информация</h3>
-                        <div class="form-grid">
-                            <div class="form-group">
-                                <label for="dealer_contact_name">Контактное лицо</label>
-                                <input type="text" id="dealer_contact_name" name="dealer_contact_name" placeholder="Алексей Петров">
-                            </div>
-                            
-                            <div class="form-group">
-                                <label for="dealer_contact_phone">Контактный телефон</label>
-                                <input type="tel" id="dealer_contact_phone" name="dealer_contact_phone" placeholder="+7 777 123 45 67">
-                            </div>
-                            
-                            <div class="form-group">
-                                <label for="dealer_contact_email">Email</label>
-                                <input type="email" id="dealer_contact_email" name="dealer_contact_email" placeholder="alexey@company.com">
-                            </div>
-                            
-                            <div class="form-group">
-                                <label for="dealer_city">Город</label>
-                                <select id="dealer_city" name="dealer_city">
-                                    <option value="">Выберите город</option>
-                                    <option value="almaty">Алматы</option>
-                                    <option value="astana">Астана</option>
-                                    <option value="shymkent">Шымкент</option>
-                                    <option value="aktobe">Актобе</option>
-                                    <option value="karaganda">Караганда</option>
-                                </select>
+                        <!-- Step 2: Characteristics -->
+                        <div class="form-step" id="step2" data-step="2">
+                            <h3>Характеристики автомобиля</h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="body-type">Тип кузова</label>
+                                    <select id="body-type" name="body-type">
+                                        <option value="">Выберите тип кузова</option>
+                                        <option value="sedan">Седан</option>
+                                        <option value="hatchback">Хэтчбек</option>
+                                        <option value="wagon">Универсал</option>
+                                        <option value="suv">Внедорожник</option>
+                                        <option value="crossover">Кроссовер</option>
+                                        <option value="coupe">Купе</option>
+                                        <option value="convertible">Кабриолет</option>
+                                        <option value="pickup">Пикап</option>
+                                        <option value="van">Минивэн</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="doors">Количество дверей</label>
+                                    <select id="doors" name="doors">
+                                        <option value="">Выберите количество</option>
+                                        <option value="2">2 двери</option>
+                                        <option value="3">3 двери</option>
+                                        <option value="4">4 двери</option>
+                                        <option value="5">5 дверей</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="seats">Количество мест</label>
+                                    <select id="seats" name="seats">
+                                        <option value="">Выберите количество</option>
+                                        <option value="2">2 места</option>
+                                        <option value="4">4 места</option>
+                                        <option value="5">5 мест</option>
+                                        <option value="6">6 мест</option>
+                                        <option value="7">7 мест</option>
+                                        <option value="8">8 мест</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="wheel-drive">Привод</label>
+                                    <select id="wheel-drive" name="wheel-drive">
+                                        <option value="">Выберите привод</option>
+                                        <option value="front">Передний</option>
+                                        <option value="rear">Задний</option>
+                                        <option value="all">Полный</option>
+                                        <option value="4wd">4WD</option>
+                                        <option value="awd">AWD</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="power">Мощность (л.с.)</label>
+                                    <input type="number" id="power" name="power" placeholder="150" min="50" max="1000">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="consumption">Расход топлива (л/100км)</label>
+                                    <input type="number" id="consumption" name="consumption" placeholder="7.5" step="0.1" min="3" max="25">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="vin">VIN номер</label>
+                                    <input type="text" id="vin" name="vin" placeholder="1HGBH41JXMN109186" maxlength="17">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="state">Состояние</label>
+                                    <select id="state" name="state">
+                                        <option value="">Выберите состояние</option>
+                                        <option value="excellent">Отличное</option>
+                                        <option value="good">Хорошее</option>
+                                        <option value="satisfactory">Удовлетворительное</option>
+                                        <option value="needs-repair">Требует ремонта</option>
+                                    </select>
+                                </div>
                             </div>
                         </div>
-                    </div>
 
-                    <!-- Step 5: Contact Info (for private sellers) -->
-                    <div class="form-step" id="step5" data-step="5">
-                        <h3>Контактная информация</h3>
-                        <div class="form-grid">
-                            <div class="form-group">
-                                <label for="seller_name">Ваше имя</label>
-                                <input type="text" id="seller_name" name="seller_name" placeholder="Иван Иванов">
+                        <!-- Step 3: Photos -->
+                        <div class="form-step" id="step3" data-step="3">
+                            <h3>Фотографии автомобиля</h3>
+                            <div class="photo-upload" id="photoUpload">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <h4>Загрузите фотографии</h4>
+                                <p>Перетащите файлы сюда или нажмите для выбора</p>
+                                <button type="button" class="btn" onclick="document.getElementById('photoInput').click()">
+                                    <i class="fas fa-camera"></i> Выбрать файлы
+                                </button>
+                                <input type="file" id="photoInput" multiple accept="image/*" style="display: none;">
                             </div>
-                            
+                            <div class="photo-previews" id="photoPreviews"></div>
+                        </div>
+
+                        <!-- Step 4: Description -->
+                        <div class="form-step" id="step4" data-step="4">
+                            <h3>Описание</h3>
                             <div class="form-group">
-                                <label for="seller_phone">Телефон</label>
-                                <input type="tel" id="seller_phone" name="seller_phone" placeholder="+7 777 123 45 67">
-                            </div>
-                            
-                            <div class="form-group">
-                                <label for="seller_email">Email</label>
-                                <input type="email" id="seller_email" name="seller_email" placeholder="ivan@example.com">
-                            </div>
-                            
-                            <div class="form-group">
-                                <label for="seller_city">Город</label>
-                                <select id="seller_city" name="seller_city">
-                                    <option value="">Выберите город</option>
-                                    <option value="almaty">Алматы</option>
-                                    <option value="astana">Астана</option>
-                                    <option value="shymkent">Шымкент</option>
-                                    <option value="aktobe">Актобе</option>
-                                    <option value="karaganda">Караганда</option>
-                                </select>
+                                <label for="description">Подробное описание</label>
+                                <textarea id="description" name="description" rows="6" placeholder="Опишите состояние автомобиля, историю обслуживания, причины продажи и другие важные детали..."></textarea>
+                                <div class="char-counter">
+                                    <span id="charCount">0</span> / 2000 символов
+                                    <div class="progress">
+                                        <div class="progress-bar" id="charProgress" style="width: 0%"></div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                </form>
 
-                <!-- Form Actions -->
-                <div class="form-actions" id="formActions" style="display: none;">
-                    <button type="button" class="btn btn-secondary" id="prevBtn" onclick="prevStep()">
-                        <i class="fas fa-arrow-left"></i> Назад
-                    </button>
-                    <button type="button" class="btn btn-primary" id="nextBtn" onclick="nextStep()">
-                        Далее <i class="fas fa-arrow-right"></i>
-                    </button>
-                    <button type="submit" class="btn btn-primary" id="submitBtn" style="display: none;">
-                        <span class="loading">
-                            <i class="fas fa-paper-plane"></i> Отправить
-                        </span>
-                    </button>
+                        <!-- Step 4 for dealers: Dealer Services -->
+                        <div class="form-step dealer-only" id="step4Dealer" data-step="4" style="display: none;">
+                            <h3>Услуги дилера</h3>
+                            <div class="dealer-services-section">
+                                <h4>Дополнительные услуги</h4>
+                                <div class="services-grid">
+                                    <div class="service-item">
+                                        <input type="checkbox" id="installment" name="installment">
+                                        <label for="installment">Рассрочка</label>
+                                    </div>
+                                    <div class="service-item">
+                                        <input type="checkbox" id="credit" name="credit">
+                                        <label for="credit">Кредит</label>
+                                    </div>
+                                    <div class="service-item">
+                                        <input type="checkbox" id="trade-in" name="trade-in">
+                                        <label for="trade-in">Trade-in</label>
+                                    </div>
+                                    <div class="service-item">
+                                        <input type="checkbox" id="warranty" name="warranty">
+                                        <label for="warranty">Гарантия</label>
+                                    </div>
+                                    <div class="service-item">
+                                        <input type="checkbox" id="insurance" name="insurance">
+                                        <label for="insurance">Страхование</label>
+                                    </div>
+                                    <div class="service-item">
+                                        <input type="checkbox" id="delivery" name="delivery">
+                                        <label for="delivery">Доставка</label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="company-info">
+                                <h4>Информация о компании</h4>
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label for="company-name">Название компании</label>
+                                        <input type="text" id="company-name" name="company-name" placeholder="ООО АвтоДилер">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="company-phone">Телефон компании</label>
+                                        <input type="tel" id="company-phone" name="company-phone" placeholder="+7 777 123 45 67">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="company-address">Адрес</label>
+                                        <input type="text" id="company-address" name="company-address" placeholder="ул. Примерная, 123">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="company-website">Веб-сайт</label>
+                                        <input type="url" id="company-website" name="company-website" placeholder="https://example.com">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 5: Contact Info (for dealers) -->
+                        <div class="form-step dealer-only" id="step5Dealer" data-step="5" style="display: none;">
+                            <h3>Контактная информация</h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="dealer_contact_name">Контактное лицо</label>
+                                    <input type="text" id="dealer_contact_name" name="dealer_contact_name" placeholder="Алексей Петров">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="dealer_contact_phone">Контактный телефон</label>
+                                    <input type="tel" id="dealer_contact_phone" name="dealer_contact_phone" placeholder="+7 777 123 45 67">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="dealer_contact_email">Email</label>
+                                    <input type="email" id="dealer_contact_email" name="dealer_contact_email" placeholder="alexey@company.com">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="dealer_city">Город</label>
+                                    <select id="dealer_city" name="dealer_city">
+                                        <option value="">Выберите город</option>
+                                        <option value="almaty">Алматы</option>
+                                        <option value="astana">Астана</option>
+                                        <option value="shymkent">Шымкент</option>
+                                        <option value="aktobe">Актобе</option>
+                                        <option value="karaganda">Караганда</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 5: Contact Info (for private sellers) -->
+                        <div class="form-step" id="step5" data-step="5">
+                            <h3>Контактная информация</h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="seller_name">Ваше имя</label>
+                                    <input type="text" id="seller_name" name="seller_name" placeholder="Иван Иванов">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="seller_phone">Телефон</label>
+                                    <input type="tel" id="seller_phone" name="seller_phone" placeholder="+7 777 123 45 67">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="seller_email">Email</label>
+                                    <input type="email" id="seller_email" name="seller_email" placeholder="ivan@example.com">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="seller_city">Город</label>
+                                    <select id="seller_city" name="seller_city">
+                                        <option value="">Выберите город</option>
+                                        <option value="almaty">Алматы</option>
+                                        <option value="astana">Астана</option>
+                                        <option value="shymkent">Шымкент</option>
+                                        <option value="aktobe">Актобе</option>
+                                        <option value="karaganda">Караганда</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+
+                    <!-- Form Actions -->
+                    <div class="form-actions" id="formActions">
+                        <button type="button" class="btn btn-secondary" id="prevBtn" onclick="prevStep()">
+                            <i class="fas fa-arrow-left"></i> Назад
+                        </button>
+                        <button type="button" class="btn btn-primary" id="nextBtn" onclick="nextStep()">
+                            Далее <i class="fas fa-arrow-right"></i>
+                        </button>
+                        <button type="submit" class="btn btn-primary" id="submitBtn" style="display: none;">
+                            <span class="loading">
+                                <i class="fas fa-paper-plane"></i> Отправить
+                            </span>
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
