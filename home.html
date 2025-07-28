@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kolesa Pro - Маркет-плейс автомобилей в Казахстане</title>
+    <title>АвтоМаркет - Маркет-плейс автомобилей в Казахстане</title>
     <link rel="stylesheet" href="styles-unified.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -51,54 +51,311 @@
             
 
             <div class="search-form">
-                <div class="search-grid">
-                    <div class="form-group">
-                        <label for="brand">Марка</label>
-                        <select id="brand">
-                            <option value="">Все марки</option>
-                            <option value="toyota">Toyota</option>
-                            <option value="bmw">BMW</option>
-                            <option value="mercedes">Mercedes-Benz</option>
-                            <option value="audi">Audi</option>
-                            <option value="lexus">Lexus</option>
-                        </select>
-                    </div>
+                <form class="search-form-extended">
+                    <div class="search-row">
+                        <div class="form-group">
+                            <label for="region">Регион</label>
+                            <select id="region" name="region">
+                                <option value="">Все регионы</option>
+                                <option value="almaty-region">Алматинская область</option>
+                                <option value="astana-region">Акмолинская область</option>
+                                <option value="shymkent-region">Южно-Казахстанская область</option>
+                                <option value="aktobe-region">Актюбинская область</option>
+                                <option value="karaganda-region">Карагандинская область</option>
+                                <option value="pavlodar-region">Павлодарская область</option>
+                                <option value="kyzylorda-region">Кызылординская область</option>
+                                <option value="west-kazakhstan">Западно-Казахстанская область</option>
+                                <option value="east-kazakhstan">Восточно-Казахстанская область</option>
+                                <option value="kostanay-region">Костанайская область</option>
+                                <option value="north-kazakhstan">Северо-Казахстанская область</option>
+                                <option value="atyrau-region">Атырауская область</option>
+                                <option value="zhambyl-region">Жамбылская область</option>
+                                <option value="akmola-region">Акмолинская область</option>
+                                <option value="mangystau-region">Мангистауская область</option>
+                                <option value="almaty-city">г. Алматы</option>
+                                <option value="astana-city">г. Астана</option>
+                                <option value="shymkent-city">г. Шымкент</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="city">Город</label>
+                            <select id="city" name="city">
+                                <option value="">Все города</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="brand">Марка</label>
+                            <select id="brand" name="brand">
+                                <option value="">Все марки</option>
+                                <option value="toyota">Toyota</option>
+                                <option value="bmw">BMW</option>
+                                <option value="mercedes">Mercedes-Benz</option>
+                                <option value="audi">Audi</option>
+                                <option value="lexus">Lexus</option>
+                                <option value="volkswagen">Volkswagen</option>
+                                <option value="honda">Honda</option>
+                                <option value="nissan">Nissan</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="model">Модель</label>
+                            <select id="model" name="model">
+                                <option value="">Все модели</option>
+                            </select>
+                        </div>
                     
-                    <div class="form-group">
-                        <label for="model">Модель</label>
-                        <select id="model">
-                            <option value="">Все модели</option>
-                        </select>
-                    </div>
                     
-                    <div class="form-group">
-                        <label for="year-from">Год от</label>
-                        <select id="year-from">
-                            <option value="">Любой</option>
-                            <option value="2024">2024</option>
-                            <option value="2023">2023</option>
-                            <option value="2022">2022</option>
-                            <option value="2021">2021</option>
-                            <option value="2020">2020</option>
-                        </select>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="price-to">Цена до</label>
-                        <select id="price-to">
-                            <option value="">Любая</option>
-                            <option value="5000000">5 000 000 ₸</option>
-                            <option value="10000000">10 000 000 ₸</option>
-                            <option value="20000000">20 000 000 ₸</option>
-                            <option value="50000000">50 000 000 ₸</option>
-                        </select>
-                    </div>
                 </div>
                 
-                <button class="btn btn-search">
-                    <i class="fas fa-search"></i>
-                    Найти автомобиль
-                </button>
+                <div class="search-row">
+                        <div class="form-group">
+                            <label for="year-from">Год от</label>
+                            <input type="number" id="year-from" name="year-from" placeholder="Например: 2020" min="1990" max="2024">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="year-to">Год до</label>
+                            <input type="number" id="year-to" name="year-to" placeholder="Например: 2024" min="1990" max="2024">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="price-from">Цена от</label>
+                            <input type="number" id="price-from" name="price-from" placeholder="Например: 1000000" min="0" step="100000">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="price-to">Цена до</label>
+                            <input type="number" id="price-to" name="price-to" placeholder="Например: 5000000" min="0" step="100000">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="body-type">Тип кузова</label>
+                            <select id="body-type" name="body-type">
+                                <option value="">Все типы</option>
+                                <option value="sedan">Седан</option>
+                                <option value="hatchback">Хэтчбек</option>
+                                <option value="wagon">Универсал</option>
+                                <option value="suv">Внедорожник</option>
+                                <option value="coupe">Купе</option>
+                                <option value="convertible">Кабриолет</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="fuel-type">Тип топлива</label>
+                            <select id="fuel-type" name="fuel-type">
+                                <option value="">Все типы</option>
+                                <option value="petrol">Бензин</option>
+                                <option value="diesel">Дизель</option>
+                                <option value="hybrid">Гибрид</option>
+                                <option value="electric">Электро</option>
+                                <option value="gas">Газ</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="search-actions">
+                        <button type="submit" class="btn btn-search">
+                            <i class="fas fa-search"></i>
+                            Найти автомобиль
+                        </button>
+                        <button type="button" class="btn btn-secondary" id="advancedFilters">
+                            <i class="fas fa-filter"></i>
+                            Расширенный поиск
+                        </button>
+                        <button type="button" class="btn btn-outline" id="clearFilters">
+                            <i class="fas fa-times"></i>
+                            Очистить
+                        </button>
+                    </div>
+                </form>
+                
+                <!-- Advanced Filters -->
+                <div class="advanced-filters" id="advancedFiltersSection" style="display: none;">
+                    <div class="search-row">
+                        <div class="form-group">
+                            <label for="transmission">Коробка передач</label>
+                            <select id="transmission" name="transmission">
+                                <option value="">Все</option>
+                                <option value="automatic">Автомат</option>
+                                <option value="manual">Механика</option>
+                                <option value="robot">Робот</option>
+                                <option value="variator">Вариатор</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="drive">Привод</label>
+                            <select id="drive" name="drive">
+                                <option value="">Все</option>
+                                <option value="front">Передний</option>
+                                <option value="rear">Задний</option>
+                                <option value="all">Полный</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="engine-volume-from">Объем двигателя от</label>
+                            <input type="number" id="engine-volume-from" name="engine-volume-from" placeholder="Например: 1.6" min="0.8" max="8.0" step="0.1">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="engine-volume-to">Объем двигателя до</label>
+                            <input type="number" id="engine-volume-to" name="engine-volume-to" placeholder="Например: 3.0" min="0.8" max="8.0" step="0.1">
+                        </div>
+                    </div>
+                    
+                    <div class="search-row">
+                        <div class="form-group">
+                            <label for="color">Цвет</label>
+                            <select id="color" name="color">
+                                <option value="">Любой</option>
+                                <option value="white">Белый</option>
+                                <option value="black">Черный</option>
+                                <option value="silver">Серебристый</option>
+                                <option value="gray">Серый</option>
+                                <option value="red">Красный</option>
+                                <option value="blue">Синий</option>
+                                <option value="green">Зеленый</option>
+                                <option value="yellow">Желтый</option>
+                                <option value="orange">Оранжевый</option>
+                                <option value="brown">Коричневый</option>
+                                <option value="purple">Фиолетовый</option>
+                                <option value="pink">Розовый</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="condition">Состояние</label>
+                            <select id="condition" name="condition">
+                                <option value="">Любое</option>
+                                <option value="new">Новый</option>
+                                <option value="used">С пробегом</option>
+                                <option value="damaged">Поврежденный</option>
+                                <option value="restored">Восстановленный</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="seller-type">Тип продавца</label>
+                            <select id="seller-type" name="seller-type">
+                                <option value="">Все</option>
+                                <option value="dealer">Дилер</option>
+                                <option value="private">Частное лицо</option>
+                                <option value="company">Компания</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="country">Страна происхождения</label>
+                            <select id="country" name="country">
+                                <option value="">Любая</option>
+                                <option value="germany">Германия</option>
+                                <option value="japan">Япония</option>
+                                <option value="usa">США</option>
+                                <option value="korea">Корея</option>
+                                <option value="france">Франция</option>
+                                <option value="italy">Италия</option>
+                                <option value="uk">Великобритания</option>
+                                <option value="sweden">Швеция</option>
+                                <option value="czech">Чехия</option>
+                                <option value="slovakia">Словакия</option>
+                                <option value="hungary">Венгрия</option>
+                                <option value="turkey">Турция</option>
+                                <option value="china">Китай</option>
+                                <option value="russia">Россия</option>
+                                <option value="ukraine">Украина</option>
+                                <option value="belarus">Беларусь</option>
+                                <option value="uzbekistan">Узбекистан</option>
+                                <option value="kyrgyzstan">Кыргызстан</option>
+                                <option value="tajikistan">Таджикистан</option>
+                                <option value="turkmenistan">Туркменистан</option>
+                                <option value="mongolia">Монголия</option>
+                                <option value="other">Другая</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="search-row">
+                        <div class="form-group">
+                            <label for="availability">Наличие</label>
+                            <select id="availability" name="availability">
+                                <option value="">Любое</option>
+                                <option value="in-stock">В наличии</option>
+                                <option value="on-order">Под заказ</option>
+                                <option value="both">В наличии и под заказ</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="steering-wheel">Расположение руля</label>
+                            <select id="steering-wheel" name="steering-wheel">
+                                <option value="">Любое</option>
+                                <option value="left">Левый</option>
+                                <option value="right">Правый</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="exchange">Обмен</label>
+                            <select id="exchange" name="exchange">
+                                <option value="">Любой</option>
+                                <option value="yes">С обменом</option>
+                                <option value="no">Без обмена</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="credit">Кредит</label>
+                            <select id="credit" name="credit">
+                                <option value="">Любой</option>
+                                <option value="yes">В кредит</option>
+                                <option value="no">За наличные</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+   
+                    
+                    <div class="search-row">
+                        <div class="form-group full-width">
+                            <label for="features">Дополнительные опции</label>
+                            <div class="checkbox-group">
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="features" value="cruise-control">
+                                    <span>Круиз-контроль</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="features" value="parking-sensors">
+                                    <span>Парктроники</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="features" value="leather-interior">
+                                    <span>Кожаный салон</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="features" value="panoramic-roof">
+                                    <span>Панорамная крыша</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="features" value="heated-seats">
+                                    <span>Подогрев сидений</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="features" value="ventilated-seats">
+                                    <span>Вентиляция сидений</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" name="features" value="led-lights">
+                                    <span>LED фары</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -291,39 +548,40 @@
         <div class="container">
             <div class="footer-content">
                 <div class="footer-section">
-                    <h3>Kolesa Pro</h3>
+                    <h3>АвтоМаркет</h3>
                     <p>Маркет-плейс автомобилей, мото- и спецтехники в Казахстане</p>
                 </div>
                 <div class="footer-section">
                     <h4>Покупателям</h4>
                     <ul>
-                        <li><a href="how-to-buy.html">Как купить</a></li>
-                        <li><a href="safety.html">Безопасность</a></li>
-                        <li><a href="help.html">Помощь</a></li>
+                        <li><a href="how-it-works.html">Как это работает</a></li>
+                        <li><a href="catalog.html">Каталог</a></li>
+                        <li><a href="dealers.html">Дилеры</a></li>
                     </ul>
                 </div>
                 <div class="footer-section">
                     <h4>Продавцам</h4>
                     <ul>
                         <li><a href="add_car_improved.html">Разместить объявление</a></li>
-                        <li><a href="pricing.html">Тарифы</a></li>
-                        <li><a href="api.html">API</a></li>
+                        <li><a href="dealers.html">Для дилеров</a></li>
+                        <li><a href="how-it-works.html">Как продать</a></li>
                     </ul>
                 </div>
                 <div class="footer-section">
                     <h4>Контакты</h4>
                     <ul>
-                        <li><i class="fas fa-phone"></i> +7 777 123 45 67</li>
-                        <li><i class="fas fa-envelope"></i> info@kolesa.pro</li>
+                        <li><i class="fas fa-phone"></i> +7 (777) 123-45-67</li>
+                        <li><i class="fas fa-envelope"></i> info@automarket.kz</li>
                     </ul>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2024 Kolesa Pro. Все права защищены.</p>
+                <p>&copy; 2024 АвтоМаркет. Все права защищены.</p>
             </div>
         </div>
     </footer>
 
     <script src="scripts.js"></script>
+    <script src="home-scripts.js"></script>
 </body>
 </html> 
