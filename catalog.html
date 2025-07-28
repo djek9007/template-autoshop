@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог автомобилей - Kolesa Pro</title>
+    <link rel="stylesheet" href="styles-unified.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="home.html">
+                        <i class="fas fa-car"></i>
+                        <span>Kolesa Pro</span>
+                    </a>
+                </div>
+                
+                <nav class="nav">
+                    <a href="home.html" class="nav-link">Главная</a>
+                    <a href="catalog.html" class="nav-link active">Каталог</a>
+                    <a href="dealers.html" class="nav-link">Дилеры</a>
+                    <a href="about.html" class="nav-link">О нас</a>
+                </nav>
+                
+                <div class="header-actions">
+                    <button class="btn-icon">
+                        <i class="fas fa-heart"></i>
+                    </button>
+                    <button class="btn-icon">
+                        <i class="fas fa-balance-scale"></i>
+                    </button>
+                    <a href="add_car_improved.html" class="btn btn-primary">Разместить объявление</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Breadcrumbs -->
+    <div class="breadcrumbs">
+        <div class="container">
+            <nav class="breadcrumb-nav">
+                <a href="home.html">Главная</a>
+                <span class="separator">/</span>
+                <span class="current">Каталог</span>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-bar">
+        <div class="container">
+            <form class="search-form-extended">
+                <div class="search-row">
+                    <div class="form-group">
+                        <label for="region">Регион</label>
+                        <select id="region" name="region">
+                            <option value="">Все регионы</option>
+                            <option value="almaty-region">Алматинская область</option>
+                            <option value="astana-region">Акмолинская область</option>
+                            <option value="shymkent-region">Южно-Казахстанская область</option>
+                            <option value="aktobe-region">Актюбинская область</option>
+                            <option value="karaganda-region">Карагандинская область</option>
+                            <option value="pavlodar-region">Павлодарская область</option>
+                            <option value="kyzylorda-region">Кызылординская область</option>
+                            <option value="west-kazakhstan">Западно-Казахстанская область</option>
+                            <option value="east-kazakhstan">Восточно-Казахстанская область</option>
+                            <option value="kostanay-region">Костанайская область</option>
+                            <option value="north-kazakhstan">Северо-Казахстанская область</option>
+                            <option value="atyrau-region">Атырауская область</option>
+                            <option value="zhambyl-region">Жамбылская область</option>
+                            <option value="akmola-region">Акмолинская область</option>
+                            <option value="mangystau-region">Мангистауская область</option>
+                            <option value="almaty-city">г. Алматы</option>
+                            <option value="astana-city">г. Астана</option>
+                            <option value="shymkent-city">г. Шымкент</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="city">Город</label>
+                        <select id="city" name="city">
+                            <option value="">Все города</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="brand">Марка</label>
+                        <select id="brand" name="brand">
+                            <option value="">Все марки</option>
+                            <option value="toyota">Toyota</option>
+                            <option value="bmw">BMW</option>
+                            <option value="mercedes">Mercedes-Benz</option>
+                            <option value="audi">Audi</option>
+                            <option value="lexus">Lexus</option>
+                            <option value="volkswagen">Volkswagen</option>
+                            <option value="honda">Honda</option>
+                            <option value="nissan">Nissan</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="model">Модель</label>
+                        <select id="model" name="model">
+                            <option value="">Все модели</option>
+                        </select>
+                    </div>
+                    
+                    
+                </div>
+                
+                <div class="search-row">
+                    <div class="form-group">
+                        <label for="year-from">Год от</label>
+                        <input type="number" id="year-from" name="year-from" placeholder="Например: 2020" min="1990" max="2024">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="year-to">Год до</label>
+                        <input type="number" id="year-to" name="year-to" placeholder="Например: 2024" min="1990" max="2024">
+                    </div>
+                    <div class="form-group">
+                        <label for="price-from">Цена от</label>
+                        <input type="number" id="price-from" name="price-from" placeholder="Например: 1000000" min="0" step="100000">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="price-to">Цена до</label>
+                        <input type="number" id="price-to" name="price-to" placeholder="Например: 5000000" min="0" step="100000">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="body-type">Тип кузова</label>
+                        <select id="body-type" name="body-type">
+                            <option value="">Все типы</option>
+                            <option value="sedan">Седан</option>
+                            <option value="hatchback">Хэтчбек</option>
+                            <option value="wagon">Универсал</option>
+                            <option value="suv">Внедорожник</option>
+                            <option value="coupe">Купе</option>
+                            <option value="convertible">Кабриолет</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="fuel-type">Тип топлива</label>
+                        <select id="fuel-type" name="fuel-type">
+                            <option value="">Все типы</option>
+                            <option value="petrol">Бензин</option>
+                            <option value="diesel">Дизель</option>
+                            <option value="hybrid">Гибрид</option>
+                            <option value="electric">Электро</option>
+                            <option value="gas">Газ</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="search-actions">
+                    <button type="submit" class="btn btn-search">
+                        <i class="fas fa-search"></i>
+                        Найти
+                    </button>
+                    <button type="button" class="btn btn-secondary" id="advancedFilters">
+                        <i class="fas fa-filter"></i>
+                        Расширенный поиск
+                    </button>
+                    <button type="button" class="btn btn-outline" id="clearFilters">
+                        <i class="fas fa-times"></i>
+                        Очистить
+                    </button>
+                </div>
+            </form>
+            
+            <!-- Advanced Filters -->
+            <div class="advanced-filters" id="advancedFiltersSection" style="display: none;">
+                <div class="search-row">
+                    <div class="form-group">
+                        <label for="transmission">Коробка передач</label>
+                        <select id="transmission" name="transmission">
+                            <option value="">Все</option>
+                            <option value="automatic">Автомат</option>
+                            <option value="manual">Механика</option>
+                            <option value="robot">Робот</option>
+                            <option value="variator">Вариатор</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="drive">Привод</label>
+                        <select id="drive" name="drive">
+                            <option value="">Все</option>
+                            <option value="front">Передний</option>
+                            <option value="rear">Задний</option>
+                            <option value="all">Полный</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="engine-volume-from">Объем двигателя от</label>
+                        <input type="number" id="engine-volume-from" name="engine-volume-from" placeholder="Например: 1.6" min="0.8" max="8.0" step="0.1">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="engine-volume-to">Объем двигателя до</label>
+                        <input type="number" id="engine-volume-to" name="engine-volume-to" placeholder="Например: 3.0" min="0.8" max="8.0" step="0.1">
+                    </div>
+                </div>
+                
+                <div class="search-row">
+                    <div class="form-group">
+                        <label for="color">Цвет</label>
+                        <select id="color" name="color">
+                            <option value="">Любой</option>
+                            <option value="white">Белый</option>
+                            <option value="black">Черный</option>
+                            <option value="silver">Серебристый</option>
+                            <option value="gray">Серый</option>
+                            <option value="red">Красный</option>
+                            <option value="blue">Синий</option>
+                            <option value="green">Зеленый</option>
+                            <option value="yellow">Желтый</option>
+                            <option value="orange">Оранжевый</option>
+                            <option value="brown">Коричневый</option>
+                            <option value="purple">Фиолетовый</option>
+                            <option value="pink">Розовый</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="condition">Состояние</label>
+                        <select id="condition" name="condition">
+                            <option value="">Любое</option>
+                            <option value="new">Новый</option>
+                            <option value="used">С пробегом</option>
+                            <option value="damaged">Поврежденный</option>
+                            <option value="restored">Восстановленный</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="seller-type">Тип продавца</label>
+                        <select id="seller-type" name="seller-type">
+                            <option value="">Все</option>
+                            <option value="dealer">Дилер</option>
+                            <option value="private">Частное лицо</option>
+                            <option value="company">Компания</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="color">Цвет</label>
+                        <select id="color" name="color">
+                            <option value="">Любой</option>
+                            <option value="white">Белый</option>
+                            <option value="black">Черный</option>
+                            <option value="silver">Серебристый</option>
+                            <option value="gray">Серый</option>
+                            <option value="red">Красный</option>
+                            <option value="blue">Синий</option>
+                            <option value="green">Зеленый</option>
+                            <option value="yellow">Желтый</option>
+                            <option value="orange">Оранжевый</option>
+                            <option value="brown">Коричневый</option>
+                            <option value="purple">Фиолетовый</option>
+                            <option value="pink">Розовый</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="condition">Состояние</label>
+                        <select id="condition" name="condition">
+                            <option value="">Любое</option>
+                            <option value="new">Новый</option>
+                            <option value="used">С пробегом</option>
+                            <option value="damaged">Поврежденный</option>
+                            <option value="restored">Восстановленный</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="search-row">
+                    <div class="form-group">
+                        <label for="country">Страна происхождения</label>
+                        <select id="country" name="country">
+                            <option value="">Любая</option>
+                            <option value="germany">Германия</option>
+                            <option value="japan">Япония</option>
+                            <option value="usa">США</option>
+                            <option value="korea">Корея</option>
+                            <option value="france">Франция</option>
+                            <option value="italy">Италия</option>
+                            <option value="uk">Великобритания</option>
+                            <option value="sweden">Швеция</option>
+                            <option value="czech">Чехия</option>
+                            <option value="slovakia">Словакия</option>
+                            <option value="hungary">Венгрия</option>
+                            <option value="turkey">Турция</option>
+                            <option value="china">Китай</option>
+                            <option value="russia">Россия</option>
+                            <option value="ukraine">Украина</option>
+                            <option value="belarus">Беларусь</option>
+                            <option value="uzbekistan">Узбекистан</option>
+                            <option value="kyrgyzstan">Кыргызстан</option>
+                            <option value="tajikistan">Таджикистан</option>
+                            <option value="turkmenistan">Туркменистан</option>
+                            <option value="mongolia">Монголия</option>
+                            <option value="other">Другая</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="availability">Наличие</label>
+                        <select id="availability" name="availability">
+                            <option value="">Любое</option>
+                            <option value="in-stock">В наличии</option>
+                            <option value="on-order">Под заказ</option>
+                            <option value="both">В наличии и под заказ</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="steering-wheel">Расположение руля</label>
+                        <select id="steering-wheel" name="steering-wheel">
+                            <option value="">Любое</option>
+                            <option value="left">Левый</option>
+                            <option value="right">Правый</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="exchange">Обмен</label>
+                        <select id="exchange" name="exchange">
+                            <option value="">Любой</option>
+                            <option value="yes">С обменом</option>
+                            <option value="no">Без обмена</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="search-row">
+                    <div class="form-group">
+                        <label for="credit">Кредит</label>
+                        <select id="credit" name="credit">
+                            <option value="">Любой</option>
+                            <option value="yes">В кредит</option>
+                            <option value="no">За наличные</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="warranty">Гарантия</label>
+                        <select id="warranty" name="warranty">
+                            <option value="">Любая</option>
+                            <option value="yes">С гарантией</option>
+                            <option value="no">Без гарантии</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="search-row">
+                    <div class="form-group full-width">
+                        <label for="features">Дополнительные опции</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="features" value="cruise-control">
+                                <span>Круиз-контроль</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="features" value="parking-sensors">
+                                <span>Парктроники</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="features" value="leather-interior">
+                                <span>Кожаный салон</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="features" value="panoramic-roof">
+                                <span>Панорамная крыша</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="features" value="heated-seats">
+                                <span>Подогрев сидений</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="features" value="ventilated-seats">
+                                <span>Вентиляция сидений</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="led" value="ventilated-seats">
+                                <span>LED фары</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Filters -->
+    <div class="quick-filters-section">
+        <div class="container">
+            <h4>Быстрые фильтры</h4>
+            <div class="quick-filters">
+                <div class="quick-filter active">Все</div>
+                <div class="quick-filter">Новые</div>
+                <div class="quick-filter">С пробегом</div>
+                <div class="quick-filter">В кредит</div>
+                <div class="quick-filter">С обменом</div>
+                <div class="quick-filter">С гарантией</div>
+                <div class="quick-filter">С фото</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results -->
+    <div class="catalog-main">
+        <div class="container">
+            <div class="results-main">
+                <div class="results-header">
+                    <div class="results-info">
+                        <div class="results-count">Найдено 1,247 автомобилей</div>
+                        <div class="results-time">Обновлено 2 минуты назад</div>
+                    </div>
+                    <div class="results-sort">
+                        <label for="sort">Сортировка:</label>
+                        <select id="sort" class="sort-select">
+                            <option value="relevance">По релевантности</option>
+                            <option value="price-asc">По цене (возрастание)</option>
+                            <option value="price-desc">По цене (убывание)</option>
+                            <option value="year-desc">По году (новые)</option>
+                            <option value="year-asc">По году (старые)</option>
+                            <option value="mileage-asc">По пробегу</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="results-grid">
+                    <!-- Car Card 1 -->
+                    <div class="car-card">
+                        <div class="car-image">
+                            <div class="image-gallery">
+                                <div class="gallery-slide active">
+                                    <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=400&h=300&fit=crop" alt="BMW X5">
+                                </div>
+                                <div class="gallery-slide">
+                                    <img src="https://images.unsplash.com/photo-1617814076367-b759c7d7e738?w=400&h=300&fit=crop" alt="BMW X5">
+                                </div>
+                                <div class="gallery-slide">
+                                    <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=400&h=300&fit=crop" alt="BMW X5">
+                                </div>
+                                
+                                <!-- Навигация галереи -->
+                                <button class="gallery-nav prev">
+                                    <i class="fas fa-chevron-left"></i>
+                                </button>
+                                <button class="gallery-nav next">
+                                    <i class="fas fa-chevron-right"></i>
+                                </button>
+                                
+                                <!-- Индикаторы -->
+                                <div class="gallery-indicators">
+                                    <div class="gallery-indicator active"></div>
+                                    <div class="gallery-indicator"></div>
+                                    <div class="gallery-indicator"></div>
+                                </div>
+                                
+                                <button class="btn-favorite">
+                                    <i class="fas fa-heart"></i>
+                                </button>
+                                <div class="badge badge-new">Новое</div>
+                                <div class="car-photos-count">
+                                    <i class="fas fa-camera"></i> <span>1/3</span> фото
+                                </div>
+                            </div>
+                        </div>
+                        <div class="car-info">
+                            <div class="car-header">
+                                <h3>BMW X5 xDrive40i</h3>
+                                <div class="car-price">25 000 000 ₸</div>
+                            </div>
+                            <div class="car-specs">
+                                <span><i class="fas fa-calendar"></i> 2023</span>
+                                <span><i class="fas fa-road"></i> 15 000 км</span>
+                                <span><i class="fas fa-gas-pump"></i> Бензин</span>
+                            </div>
+                            <div class="car-details">
+                                <span><i class="fas fa-cog"></i> Автомат</span>
+                                <span><i class="fas fa-tachometer-alt"></i> 3.0 л</span>
+                                <span><i class="fas fa-car"></i> Полный</span>
+                            </div>
+                            <div class="car-features">
+                                <span class="feature">Кожаный салон</span>
+                                <span class="feature">Круиз-контроль</span>
+                                <span class="feature">Парктроники</span>
+                            </div>
+                            <div class="car-seller">
+                                <div class="seller-type">Дилер</div>
+                                <div class="seller-name">BMW Center Almaty</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Car Card 2 -->
+                    <div class="car-card">
+                        <div class="car-image">
+                            <div class="image-gallery">
+                                <div class="gallery-slide active">
+                                    <img src="https://images.unsplash.com/photo-1617814076367-b759c7d7e738?w=400&h=300&fit=crop" alt="Mercedes-Benz">
+                                </div>
+                                <div class="gallery-slide">
+                                    <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=400&h=300&fit=crop" alt="Mercedes-Benz">
+                                </div>
+                                <div class="gallery-slide">
+                                    <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=400&h=300&fit=crop" alt="Mercedes-Benz">
+                                </div>
+                                
+                                <!-- Навигация галереи -->
+                                <button class="gallery-nav prev">
+                                    <i class="fas fa-chevron-left"></i>
+                                </button>
+                                <button class="gallery-nav next">
+                                    <i class="fas fa-chevron-right"></i>
+                                </button>
+                                
+                                <!-- Индикаторы -->
+                                <div class="gallery-indicators">
+                                    <div class="gallery-indicator active"></div>
+                                    <div class="gallery-indicator"></div>
+                                    <div class="gallery-indicator"></div>
+                                </div>
+                                
+                                <button class="btn-favorite">
+                                    <i class="fas fa-heart"></i>
+                                </button>
+                                <div class="badge badge-premium">Премиум</div>
+                                <div class="car-photos-count">
+                                    <i class="fas fa-camera"></i> <span>1/3</span> фото
+                                </div>
+                            </div>
+                        </div>
+                        <div class="car-info">
+                            <div class="car-header">
+                                <h3>Mercedes-Benz C-Class</h3>
+                                <div class="car-price">18 500 000 ₸</div>
+                            </div>
+                            <div class="car-specs">
+                                <span><i class="fas fa-calendar"></i> 2022</span>
+                                <span><i class="fas fa-road"></i> 25 000 км</span>
+                                <span><i class="fas fa-gas-pump"></i> Бензин</span>
+                            </div>
+                            <div class="car-details">
+                                <span><i class="fas fa-cog"></i> Автомат</span>
+                                <span><i class="fas fa-tachometer-alt"></i> 2.0 л</span>
+                                <span><i class="fas fa-car"></i> Задний</span>
+                            </div>
+                            <div class="car-features">
+                                <span class="feature">Панорамная крыша</span>
+                                <span class="feature">Кожаный салон</span>
+                                <span class="feature">LED фары</span>
+                            </div>
+                            <div class="car-seller">
+                                <div class="seller-type">Частное лицо</div>
+                                <div class="seller-name">Александр</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Car Card 3 -->
+                    <div class="car-card">
+                        <div class="car-image">
+                            <div class="image-gallery">
+                                <div class="gallery-slide active">
+                                    <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=400&h=300&fit=crop" alt="Toyota Camry">
+                                </div>
+                                <div class="gallery-slide">
+                                    <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=400&h=300&fit=crop" alt="Toyota Camry">
+                                </div>
+                                <div class="gallery-slide">
+                                    <img src="https://images.unsplash.com/photo-1617814076367-b759c7d7e738?w=400&h=300&fit=crop" alt="Toyota Camry">
+                                </div>
+                                
+                                <!-- Навигация галереи -->
+                                <button class="gallery-nav prev">
+                                    <i class="fas fa-chevron-left"></i>
+                                </button>
+                                <button class="gallery-nav next">
+                                    <i class="fas fa-chevron-right"></i>
+                                </button>
+                                
+                                <!-- Индикаторы -->
+                                <div class="gallery-indicators">
+                                    <div class="gallery-indicator active"></div>
+                                    <div class="gallery-indicator"></div>
+                                    <div class="gallery-indicator"></div>
+                                </div>
+                                
+                                <button class="btn-favorite">
+                                    <i class="fas fa-heart"></i>
+                                </button>
+                                <div class="car-photos-count">
+                                    <i class="fas fa-camera"></i> <span>1/3</span> фото
+                                </div>
+                            </div>
+                        </div>
+                        <div class="car-info">
+                            <div class="car-header">
+                                <h3>Toyota Camry 2.5</h3>
+                                <div class="car-price">12 800 000 ₸</div>
+                            </div>
+                            <div class="car-specs">
+                                <span><i class="fas fa-calendar"></i> 2023</span>
+                                <span><i class="fas fa-road"></i> 8 000 км</span>
+                                <span><i class="fas fa-gas-pump"></i> Бензин</span>
+                            </div>
+                            <div class="car-details">
+                                <span><i class="fas fa-cog"></i> Автомат</span>
+                                <span><i class="fas fa-tachometer-alt"></i> 2.5 л</span>
+                                <span><i class="fas fa-car"></i> Передний</span>
+                            </div>
+                            <div class="car-features">
+                                <span class="feature">Гибрид</span>
+                                <span class="feature">Круиз-контроль</span>
+                                <span class="feature">Камера заднего вида</span>
+                            </div>
+                            <div class="car-seller">
+                                <div class="seller-type">Дилер</div>
+                                <div class="seller-name">Toyota Center</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Car Card 4 -->
+                    <div class="car-card">
+                        <div class="car-image">
+                            <div class="image-gallery">
+                                <div class="gallery-slide active">
+                                    <img src="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=400&h=300&fit=crop" alt="Lexus RX">
+                                </div>
+                                <div class="gallery-slide">
+                                    <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=400&h=300&fit=crop" alt="Lexus RX">
+                                </div>
+                                <div class="gallery-slide">
+                                    <img src="https://images.unsplash.com/photo-1617814076367-b759c7d7e738?w=400&h=300&fit=crop" alt="Lexus RX">
+                                </div>
+                                
+                                <!-- Навигация галереи -->
+                                <button class="gallery-nav prev">
+                                    <i class="fas fa-chevron-left"></i>
+                                </button>
+                                <button class="gallery-nav next">
+                                    <i class="fas fa-chevron-right"></i>
+                                </button>
+                                
+                                <!-- Индикаторы -->
+                                <div class="gallery-indicators">
+                                    <div class="gallery-indicator active"></div>
+                                    <div class="gallery-indicator"></div>
+                                    <div class="gallery-indicator"></div>
+                                </div>
+                                
+                                <button class="btn-favorite">
+                                    <i class="fas fa-heart"></i>
+                                </button>
+                                <div class="badge badge-new">Новое</div>
+                                <div class="car-photos-count">
+                                    <i class="fas fa-camera"></i> <span>1/3</span> фото
+                                </div>
+                            </div>
+                        </div>
+                        <div class="car-info">
+                            <div class="car-header">
+                                <h3>Lexus RX 350</h3>
+                                <div class="car-price">32 500 000 ₸</div>
+                            </div>
+                            <div class="car-specs">
+                                <span><i class="fas fa-calendar"></i> 2024</span>
+                                <span><i class="fas fa-road"></i> 3 000 км</span>
+                                <span><i class="fas fa-gas-pump"></i> Бензин</span>
+                            </div>
+                            <div class="car-details">
+                                <span><i class="fas fa-cog"></i> Автомат</span>
+                                <span><i class="fas fa-tachometer-alt"></i> 3.5 л</span>
+                                <span><i class="fas fa-car"></i> Полный</span>
+                            </div>
+                            <div class="car-features">
+                                <span class="feature">Премиум пакет</span>
+                                <span class="feature">Панорамная крыша</span>
+                                <span class="feature">Вентилируемые сиденья</span>
+                            </div>
+                            <div class="car-seller">
+                                <div class="seller-type">Дилер</div>
+                                <div class="seller-name">Lexus Center Almaty</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Car Card 5 -->
+                    <div class="car-card">
+                        <div class="car-image">
+                            <div class="image-gallery">
+                                <div class="gallery-slide active">
+                                    <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=400&h=300&fit=crop" alt="Audi A6">
+                                </div>
+                                <div class="gallery-slide">
+                                    <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=400&h=300&fit=crop" alt="Audi A6">
+                                </div>
+                                <div class="gallery-slide">
+                                    <img src="https://images.unsplash.com/photo-1617814076367-b759c7d7e738?w=400&h=300&fit=crop" alt="Audi A6">
+                                </div>
+                                
+                                <!-- Навигация галереи -->
+                                <button class="gallery-nav prev">
+                                    <i class="fas fa-chevron-left"></i>
+                                </button>
+                                <button class="gallery-nav next">
+                                    <i class="fas fa-chevron-right"></i>
+                                </button>
+                                
+                                <!-- Индикаторы -->
+                                <div class="gallery-indicators">
+                                    <div class="gallery-indicator active"></div>
+                                    <div class="gallery-indicator"></div>
+                                    <div class="gallery-indicator"></div>
+                                </div>
+                                
+                                <button class="btn-favorite">
+                                    <i class="fas fa-heart"></i>
+                                </button>
+                                <div class="badge badge-premium">Премиум</div>
+                                <div class="car-photos-count">
+                                    <i class="fas fa-camera"></i> <span>1/3</span> фото
+                                </div>
+                            </div>
+                        </div>
+                        <div class="car-info">
+                            <div class="car-header">
+                                <h3>Audi A6 3.0 TDI</h3>
+                                <div class="car-price">28 900 000 ₸</div>
+                            </div>
+                            <div class="car-specs">
+                                <span><i class="fas fa-calendar"></i> 2023</span>
+                                <span><i class="fas fa-road"></i> 12 000 км</span>
+                                <span><i class="fas fa-gas-pump"></i> Дизель</span>
+                            </div>
+                            <div class="car-details">
+                                <span><i class="fas fa-cog"></i> Автомат</span>
+                                <span><i class="fas fa-tachometer-alt"></i> 3.0 л</span>
+                                <span><i class="fas fa-car"></i> Полный</span>
+                            </div>
+                            <div class="car-features">
+                                <span class="feature">Quattro</span>
+                                <span class="feature">S-line пакет</span>
+                                <span class="feature">Матричные фары</span>
+                            </div>
+                            <div class="car-seller">
+                                <div class="seller-type">Частное лицо</div>
+                                <div class="seller-name">Дмитрий</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Car Card 6 -->
+                    <div class="car-card">
+                        <div class="car-image">
+                            <div class="image-gallery">
+                                <div class="gallery-slide active">
+                                    <img src="https://images.unsplash.com/photo-1621007947382-bb3c3994ca3b?w=400&h=300&fit=crop" alt="Volkswagen Tiguan">
+                                </div>
+                                <div class="gallery-slide">
+                                    <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=400&h=300&fit=crop" alt="Volkswagen Tiguan">
+                                </div>
+                                <div class="gallery-slide">
+                                    <img src="https://images.unsplash.com/photo-1617814076367-b759c7d7e738?w=400&h=300&fit=crop" alt="Volkswagen Tiguan">
+                                </div>
+                                
+                                <!-- Навигация галереи -->
+                                <button class="gallery-nav prev">
+                                    <i class="fas fa-chevron-left"></i>
+                                </button>
+                                <button class="gallery-nav next">
+                                    <i class="fas fa-chevron-right"></i>
+                                </button>
+                                
+                                <!-- Индикаторы -->
+                                <div class="gallery-indicators">
+                                    <div class="gallery-indicator active"></div>
+                                    <div class="gallery-indicator"></div>
+                                    <div class="gallery-indicator"></div>
+                                </div>
+                                
+                                <button class="btn-favorite">
+                                    <i class="fas fa-heart"></i>
+                                </button>
+                                <div class="car-photos-count">
+                                    <i class="fas fa-camera"></i> <span>1/3</span> фото
+                                </div>
+                            </div>
+                        </div>
+                        <div class="car-info">
+                            <div class="car-header">
+                                <h3>Volkswagen Tiguan 2.0 TSI</h3>
+                                <div class="car-price">16 200 000 ₸</div>
+                            </div>
+                            <div class="car-specs">
+                                <span><i class="fas fa-calendar"></i> 2022</span>
+                                <span><i class="fas fa-road"></i> 18 900 км</span>
+                                <span><i class="fas fa-gas-pump"></i> Бензин</span>
+                            </div>
+                            <div class="car-details">
+                                <span><i class="fas fa-cog"></i> Автомат</span>
+                                <span><i class="fas fa-tachometer-alt"></i> 2.0 л</span>
+                                <span><i class="fas fa-car"></i> Полный</span>
+                            </div>
+                            <div class="car-features">
+                                <span class="feature">4Motion</span>
+                                <span class="feature">Круиз-контроль</span>
+                                <span class="feature">Парктроники</span>
+                            </div>
+                            <div class="car-seller">
+                                <div class="seller-type">Дилер</div>
+                                <div class="seller-name">Volkswagen Center</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Pagination -->
+                <div class="pagination">
+                    <button class="pagination-btn">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <div class="pagination-numbers">
+                        <button class="pagination-btn active">1</button>
+                        <button class="pagination-btn">2</button>
+                        <button class="pagination-btn">3</button>
+                        <div class="pagination-dots">...</div>
+                        <button class="pagination-btn">25</button>
+                    </div>
+                    <button class="pagination-btn">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Kolesa Pro</h3>
+                    <p>Маркет-плейс автомобилей, мото- и спецтехники в Казахстане</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Покупателям</h4>
+                    <ul>
+                        <li><a href="how-to-buy.html">Как купить</a></li>
+                        <li><a href="safety.html">Безопасность</a></li>
+                        <li><a href="help.html">Помощь</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Продавцам</h4>
+                    <ul>
+                        <li><a href="add_car_improved.html">Разместить объявление</a></li>
+                        <li><a href="pricing.html">Тарифы</a></li>
+                        <li><a href="api.html">API</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Контакты</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +7 777 123 45 67</li>
+                        <li><i class="fas fa-envelope"></i> info@kolesa.pro</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Kolesa Pro. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="catalog-scripts.js" defer></script>
+</body>
+</html> 
