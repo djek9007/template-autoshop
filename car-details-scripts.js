@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded', function() {
     initSellerActions();
     initQuickActions();
     initSimilarCars();
-    initCarActions(); // Добавляем инициализацию новых кнопок действий
+    initCarActions();
 });
 
 // Инициализация галереи
@@ -15,14 +15,13 @@ function initGallery() {
     const thumbnails = document.querySelectorAll('.thumbnail');
     const prevBtn = document.querySelector('.gallery-nav.prev');
     const nextBtn = document.querySelector('.gallery-nav.next');
+    const indicatorDots = document.querySelectorAll('.gallery-indicator-dot');
     
     const images = [
         'https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800&h=600&fit=crop',
-        'https://images.unsplash.com/photo-1621007947382-bb3c3994ca3b?w=800&h=600&fit=crop',
         'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=800&h=600&fit=crop',
         'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=800&h=600&fit=crop',
-        'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800&h=600&fit=crop',
-        'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=800&h=600&fit=crop&crop=center'
+        'https://images.unsplash.com/photo-1617814076367-b759c7d7e738?w=800&h=600&fit=crop'
     ];
     
     let currentIndex = 0;
@@ -31,11 +30,20 @@ function initGallery() {
     function showImage(index) {
         if (index >= 0 && index < images.length) {
             currentIndex = index;
-            mainImage.src = images[index];
+            
+            // Обновляем главное изображение
+            if (mainImage) {
+                mainImage.src = images[index];
+            }
             
             // Обновляем активный thumbnail
             thumbnails.forEach((thumb, i) => {
                 thumb.classList.toggle('active', i === index);
+            });
+            
+            // Обновляем индикаторы
+            indicatorDots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
             });
         }
     }
@@ -70,8 +78,8 @@ function initGallery() {
     const mainImageContainer = document.querySelector('.main-image');
     if (mainImageContainer) {
         mainImageContainer.addEventListener('click', function(e) {
-            // Не переключаем, если кликнули на кнопки навигации
-            if (e.target.closest('.gallery-nav')) {
+            // Не переключаем, если кликнули на кнопки навигации или оверлей
+            if (e.target.closest('.gallery-nav') || e.target.closest('.gallery-overlay')) {
                 return;
             }
             
@@ -92,11 +100,20 @@ function initGallery() {
     }
     
     // Обработчик для двойного клика (увеличение)
-    mainImageContainer.addEventListener('dblclick', function(e) {
-        if (!e.target.closest('.gallery-nav')) {
-            e.preventDefault();
-            openFullscreenGallery();
-        }
+    if (mainImageContainer) {
+        mainImageContainer.addEventListener('dblclick', function(e) {
+            if (!e.target.closest('.gallery-nav')) {
+                e.preventDefault();
+                openFullscreenGallery();
+            }
+        });
+    }
+    
+    // Обработчики для индикаторов
+    indicatorDots.forEach((dot, index) => {
+        dot.addEventListener('click', () => {
+            showImage(index);
+        });
     });
 }
 
@@ -120,7 +137,7 @@ function openFullscreenGallery() {
             <div class="fullscreen-indicator">
                 <span class="current-index">${currentIndex + 1}</span>
                 <span class="separator">/</span>
-                <span class="total-count">6</span>
+                <span class="total-count">4</span>
             </div>
         </div>
     `;
@@ -216,11 +233,9 @@ function openFullscreenGallery() {
     let fullscreenCurrentIndex = currentIndex;
     const images = [
         'https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800&h=600&fit=crop',
-        'https://images.unsplash.com/photo-1621007947382-bb3c3994ca3b?w=800&h=600&fit=crop',
         'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=800&h=600&fit=crop',
         'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=800&h=600&fit=crop',
-        'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800&h=600&fit=crop',
-        'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=800&h=600&fit=crop&crop=center'
+        'https://images.unsplash.com/photo-1617814076367-b759c7d7e738?w=800&h=600&fit=crop'
     ];
     
     function updateFullscreenImage(index) {
@@ -273,11 +288,9 @@ function getCurrentImageIndex() {
     const mainImage = document.getElementById('mainImage');
     const images = [
         'https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800&h=600&fit=crop',
-        'https://images.unsplash.com/photo-1621007947382-bb3c3994ca3b?w=800&h=600&fit=crop',
         'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=800&h=600&fit=crop',
         'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=800&h=600&fit=crop',
-        'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800&h=600&fit=crop',
-        'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=800&h=600&fit=crop&crop=center'
+        'https://images.unsplash.com/photo-1617814076367-b759c7d7e738?w=800&h=600&fit=crop'
     ];
     
     return images.indexOf(mainImage.src);
@@ -345,50 +358,32 @@ function initSellerActions() {
 
 // Инициализация быстрых действий
 function initQuickActions() {
-    const favoriteBtn = document.querySelector('.quick-actions .btn-secondary');
-    const compareBtn = document.querySelector('.quick-actions .btn-outline:nth-of-type(1)');
-    const shareBtn = document.querySelector('.quick-actions .btn-outline:nth-of-type(2)');
+    const creditBtn = document.querySelector('.quick-actions .btn-primary');
+    const tradeInBtn = document.querySelector('.quick-actions .btn-outline:nth-of-type(1)');
+    const vinBtn = document.querySelector('.quick-actions .btn-outline:nth-of-type(2)');
     
-    if (favoriteBtn) {
-        favoriteBtn.addEventListener('click', function() {
-            const icon = this.querySelector('i');
-            const isFavorite = icon.classList.contains('fas');
-            
-            if (isFavorite) {
-                icon.classList.remove('fas');
-                icon.classList.add('far');
-                this.innerHTML = '<i class="far fa-heart"></i> В избранное';
-                showNotification('Удалено из избранного', 'info');
-            } else {
-                icon.classList.remove('far');
-                icon.classList.add('fas');
-                this.innerHTML = '<i class="fas fa-heart"></i> В избранном';
-                showNotification('Добавлено в избранное', 'success');
+    if (creditBtn) {
+        creditBtn.addEventListener('click', function() {
+            showNotification('Открытие кредитного калькулятора...', 'info');
+            // Прокручиваем к калькулятору
+            const calculator = document.querySelector('.credit-calculator');
+            if (calculator) {
+                calculator.scrollIntoView({ behavior: 'smooth' });
             }
         });
     }
     
-    if (compareBtn) {
-        compareBtn.addEventListener('click', function() {
-            showNotification('Добавлено к сравнению', 'success');
+    if (tradeInBtn) {
+        tradeInBtn.addEventListener('click', function() {
+            showNotification('Открытие формы Trade-in...', 'info');
+            // Здесь будет логика открытия формы Trade-in
         });
     }
     
-    if (shareBtn) {
-        shareBtn.addEventListener('click', function() {
-            if (navigator.share) {
-                navigator.share({
-                    title: 'BMW X5 2022',
-                    text: 'Отличный BMW X5 2022 года выпуска в идеальном состоянии',
-                    url: window.location.href
-                });
-            } else {
-                // Fallback для браузеров без поддержки Web Share API
-                const url = window.location.href;
-                navigator.clipboard.writeText(url).then(() => {
-                    showNotification('Ссылка скопирована в буфер обмена', 'success');
-                });
-            }
+    if (vinBtn) {
+        vinBtn.addEventListener('click', function() {
+            showNotification('Открытие проверки VIN...', 'info');
+            // Здесь будет логика проверки VIN
         });
     }
 }
