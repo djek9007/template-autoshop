@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMW Almaty - АвтоМаркет</title>
+    <link rel="stylesheet" href="dist/output.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <a href="home-tailwind.html" class="flex items-center gap-2 text-xl font-bold text-secondary-900 hover:text-primary-600 transition-colors duration-200">
+                    <i class="fas fa-car text-primary-500"></i>
+                    <span>Авто-Маркет</span>
+                </a>
+            </div>
+            
+            <nav class="hidden md:flex items-center gap-2">
+                <a href="home-tailwind.html" class="nav-link">Главная</a>
+                <a href="catalog-tailwind.html" class="nav-link">Каталог</a>
+                <a href="dealers-tailwind.html" class="nav-link active">Дилеры</a>
+                <a href="how-it-works-tailwind.html" class="nav-link">Как это работает</a>
+            </nav>
+            
+            <div class="flex items-center gap-3">
+                <button class="btn-icon">
+                    <i class="fas fa-heart text-gray-600"></i>
+                </button>
+                <a href="login-tailwind.html" class="btn-icon">
+                    <i class="fas fa-user text-gray-600"></i>
+                </a>
+                <a href="add-car-tailwind.html" class="btn btn-primary">
+                    <i class="fas fa-plus mr-2"></i>
+                    Разместить объявление
+                </a>
+                
+                <!-- Mobile menu button -->
+                <button class="md:hidden btn-icon" id="mobileMenuBtn">
+                    <i class="fas fa-bars text-gray-600"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Navigation -->
+        <nav class="md:hidden bg-white border-t border-gray-100 hidden" id="mobileNav">
+            <div class="container-constrained py-4 space-y-2">
+                <a href="home-tailwind.html" class="block nav-link">Главная</a>
+                <a href="catalog-tailwind.html" class="block nav-link">Каталог</a>
+                <a href="dealers-tailwind.html" class="block nav-link active">Дилеры</a>
+                <a href="how-it-works-tailwind.html" class="block nav-link">Как это работает</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Breadcrumbs -->
+    <div class="breadcrumbs">
+        <div class="container-constrained">
+            <nav class="breadcrumb-nav">
+                <a href="home-tailwind.html">Главная</a>
+                <span class="separator">/</span>
+                <a href="dealers-tailwind.html">Дилеры</a>
+                <span class="separator">/</span>
+                <span class="current">BMW Almaty</span>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Dealer Hero -->
+    <section class="relative overflow-hidden">
+        <!-- Cover Image -->
+        <div class="h-96 relative">
+            <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=1200&h=400&fit=crop" alt="BMW Almaty" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
+            
+            <!-- Dealer Info Overlay -->
+            <div class="absolute bottom-0 left-0 right-0 p-8">
+                <div class="container-constrained">
+                    <div class="flex flex-col md:flex-row items-start md:items-end justify-between gap-6">
+                        <div class="flex items-center gap-6">
+                            <!-- Dealer Logo -->
+                            <div class="w-24 h-24 bg-white rounded-xl p-4 shadow-lg flex items-center justify-center">
+                                <div class="w-full h-full bg-blue-600 rounded-lg flex items-center justify-center">
+                                    <span class="text-white text-xl font-bold">BMW</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Main Info -->
+                            <div class="text-white">
+                                <h1 class="text-4xl font-bold mb-2">BMW Almaty</h1>
+                                <p class="text-xl text-blue-100 mb-3">Официальный дилерский центр BMW</p>
+                                <div class="flex items-center gap-4">
+                                    <div class="flex items-center gap-1">
+                                        <div class="flex text-yellow-400">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                        </div>
+                                        <span class="font-semibold ml-1">4.9</span>
+                                    </div>
+                                    <span class="text-blue-100">(247 отзывов)</span>
+                                    <div class="w-2 h-2 bg-green-400 rounded-full"></div>
+                                    <span class="text-green-300">Открыто сейчас</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Action Buttons -->
+                        <div class="flex gap-3">
+                            <button class="btn bg-white text-primary-600 hover:bg-gray-100" onclick="contactDealer()">
+                                <i class="fas fa-phone mr-2"></i>
+                                Позвонить
+                            </button>
+                            <button class="btn border border-white text-white hover:bg-white hover:text-secondary-800" onclick="showOnMap()">
+                                <i class="fas fa-map-marker-alt mr-2"></i>
+                                На карте
+                            </button>
+                            <button class="btn-icon bg-white/20 backdrop-blur-sm border border-white/30 text-white hover:bg-white hover:text-red-500" onclick="toggleFavorite(this)">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Info Bar -->
+    <section class="bg-white border-b border-gray-200 py-4">
+        <div class="container-constrained">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="flex items-center gap-2 text-sm">
+                    <i class="fas fa-map-marker-alt text-gray-400"></i>
+                    <span class="text-gray-700">ул. Сатпаева, 90, Алматы</span>
+                </div>
+                <div class="flex items-center gap-2 text-sm">
+                    <i class="fas fa-phone text-gray-400"></i>
+                    <span class="text-gray-700">+7 (727) 123-45-67</span>
+                </div>
+                <div class="flex items-center gap-2 text-sm">
+                    <i class="fas fa-clock text-gray-400"></i>
+                    <span class="text-gray-700">09:00 - 19:00</span>
+                </div>
+                <div class="flex items-center gap-2 text-sm">
+                    <i class="fas fa-car text-gray-400"></i>
+                    <span class="text-gray-700">127 автомобилей</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="py-8">
+        <div class="container-constrained">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Left Column -->
+                <div class="lg:col-span-2 space-y-8">
+                    <!-- Navigation Tabs -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-100">
+                        <div class="border-b border-gray-100">
+                            <nav class="flex space-x-8 px-6">
+                                <button class="tab-btn active py-4 px-2 text-sm font-medium border-b-2 border-primary-500 text-primary-600" data-tab="cars">
+                                    <i class="fas fa-car mr-2"></i>
+                                    Автомобили (127)
+                                </button>
+                                <button class="tab-btn py-4 px-2 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-gray-700" data-tab="about">
+                                    <i class="fas fa-info-circle mr-2"></i>
+                                    О дилере
+                                </button>
+                                <button class="tab-btn py-4 px-2 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-gray-700" data-tab="reviews">
+                                    <i class="fas fa-star mr-2"></i>
+                                    Отзывы (247)
+                                </button>
+                                <button class="tab-btn py-4 px-2 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-gray-700" data-tab="services">
+                                    <i class="fas fa-wrench mr-2"></i>
+                                    Услуги
+                                </button>
+                            </nav>
+                        </div>
+                        
+                        <!-- Tab Content -->
+                        <div class="p-6">
+                            <!-- Cars Tab -->
+                            <div class="tab-content active" id="cars">
+                                <!-- Filters -->
+                                <div class="mb-6 p-4 bg-gray-50 rounded-lg">
+                                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                                        <select class="input text-sm">
+                                            <option>Все модели</option>
+                                            <option>X5</option>
+                                            <option>X3</option>
+                                            <option>3 Series</option>
+                                            <option>5 Series</option>
+                                        </select>
+                                        <select class="input text-sm">
+                                            <option>Любой год</option>
+                                            <option>2024</option>
+                                            <option>2023</option>
+                                            <option>2022</option>
+                                        </select>
+                                        <select class="input text-sm">
+                                            <option>Любая цена</option>
+                                            <option>До 10 млн</option>
+                                            <option>10-20 млн</option>
+                                            <option>Свыше 20 млн</option>
+                                        </select>
+                                        <select class="input text-sm">
+                                            <option>Сортировка</option>
+                                            <option>По цене ↑</option>
+                                            <option>По цене ↓</option>
+                                            <option>По году ↓</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <!-- Cars Grid -->
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <!-- Car Card 1 -->
+                                    <div class="car-card group cursor-pointer" onclick="window.open('car-details-tailwind.html', '_blank')">
+                                        <div class="car-image">
+                                            <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=400&h=250&fit=crop" alt="BMW X5 2024">
+                                            <div class="absolute top-3 left-3">
+                                                <span class="badge badge-new">Новый</span>
+                                            </div>
+                                            <div class="absolute top-3 right-3">
+                                                <button class="w-8 h-8 bg-white/80 backdrop-blur-sm rounded-full flex items-center justify-center text-gray-600 hover:text-red-500 hover:bg-white transition-all duration-200" onclick="event.stopPropagation(); toggleFavorite(this)">
+                                                    <i class="far fa-heart text-sm"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="p-4">
+                                            <h3 class="text-lg font-semibold text-secondary-900 mb-1 group-hover:text-primary-600 transition-colors duration-200">BMW X5 xDrive40i</h3>
+                                            <p class="text-gray-600 text-sm mb-3">2024 • Автомат • Бензин • 3.0L</p>
+                                            <div class="flex items-center justify-between">
+                                                <div class="text-2xl font-bold text-secondary-900">23 500 000 ₸</div>
+                                                <button class="btn btn-primary text-sm" onclick="event.stopPropagation(); contactAboutCar('bmw-x5-2024')">
+                                                    Связаться
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Car Card 2 -->
+                                    <div class="car-card group cursor-pointer" onclick="window.open('car-details-tailwind.html', '_blank')">
+                                        <div class="car-image">
+                                            <img src="https://images.unsplash.com/photo-1617788138017-80ad40651399?w=400&h=250&fit=crop" alt="BMW X3 2023">
+                                            <div class="absolute top-3 left-3">
+                                                <span class="badge badge-sale">Скидка</span>
+                                            </div>
+                                            <div class="absolute top-3 right-3">
+                                                <button class="w-8 h-8 bg-white/80 backdrop-blur-sm rounded-full flex items-center justify-center text-gray-600 hover:text-red-500 hover:bg-white transition-all duration-200" onclick="event.stopPropagation(); toggleFavorite(this)">
+                                                    <i class="far fa-heart text-sm"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="p-4">
+                                            <h3 class="text-lg font-semibold text-secondary-900 mb-1 group-hover:text-primary-600 transition-colors duration-200">BMW X3 sDrive20i</h3>
+                                            <p class="text-gray-600 text-sm mb-3">2023 • Автомат • Бензин • 2.0L</p>
+                                            <div class="flex items-center justify-between">
+                                                <div>
+                                                    <div class="text-2xl font-bold text-secondary-900">18 900 000 ₸</div>
+                                                    <div class="text-sm text-gray-500 line-through">20 500 000 ₸</div>
+                                                </div>
+                                                <button class="btn btn-primary text-sm" onclick="event.stopPropagation(); contactAboutCar('bmw-x3-2023')">
+                                                    Связаться
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- More Cars Placeholder -->
+                                    <div class="col-span-1 md:col-span-2 text-center py-8">
+                                        <div class="inline-flex items-center gap-2 text-gray-500">
+                                            <i class="fas fa-spinner fa-spin"></i>
+                                            <span>Загружаем остальные 125 автомобилей...</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- About Tab -->
+                            <div class="tab-content hidden" id="about">
+                                <div class="prose prose-gray max-w-none">
+                                    <h3>О BMW Almaty</h3>
+                                    <p>BMW Almaty - официальный дилерский центр BMW в Алматы, предлагающий полный спектр услуг для владельцев и будущих владельцев автомобилей BMW.</p>
+                                    
+                                    <h4>Наши преимущества:</h4>
+                                    <ul>
+                                        <li>Официальная гарантия на все автомобили</li>
+                                        <li>Сертифицированные специалисты BMW</li>
+                                        <li>Оригинальные запчасти BMW</li>
+                                        <li>Современное сервисное оборудование</li>
+                                        <li>Программы лояльности для клиентов</li>
+                                    </ul>
+
+                                    <h4>История компании:</h4>
+                                    <p>Наш дилерский центр работает с 2015 года и за это время обслужил более 5000 клиентов. Мы постоянно развиваемся и совершенствуем качество наших услуг.</p>
+                                </div>
+                            </div>
+
+                            <!-- Reviews Tab -->
+                            <div class="tab-content hidden" id="reviews">
+                                <div class="space-y-6">
+                                    <!-- Review 1 -->
+                                    <div class="border-b border-gray-100 pb-6">
+                                        <div class="flex items-start gap-4">
+                                            <div class="w-12 h-12 bg-primary-100 rounded-full flex items-center justify-center">
+                                                <span class="text-primary-600 font-semibold">АС</span>
+                                            </div>
+                                            <div class="flex-1">
+                                                <div class="flex items-center gap-2 mb-2">
+                                                    <h4 class="font-semibold text-secondary-900">Алексей Смирнов</h4>
+                                                    <div class="flex text-yellow-400">
+                                                        <i class="fas fa-star"></i>
+                                                        <i class="fas fa-star"></i>
+                                                        <i class="fas fa-star"></i>
+                                                        <i class="fas fa-star"></i>
+                                                        <i class="fas fa-star"></i>
+                                                    </div>
+                                                    <span class="text-sm text-gray-500">2 недели назад</span>
+                                                </div>
+                                                <p class="text-gray-700">Отличный сервис! Купил BMW X5, очень доволен обслуживанием. Все объяснили, показали, помогли с оформлением. Рекомендую!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Review 2 -->
+                                    <div class="border-b border-gray-100 pb-6">
+                                        <div class="flex items-start gap-4">
+                                            <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                                                <span class="text-green-600 font-semibold">МК</span>
+                                            </div>
+                                            <div class="flex-1">
+                                                <div class="flex items-center gap-2 mb-2">
+                                                    <h4 class="font-semibold text-secondary-900">Мария Караева</h4>
+                                                    <div class="flex text-yellow-400">
+                                                        <i class="fas fa-star"></i>
+                                                        <i class="fas fa-star"></i>
+                                                        <i class="fas fa-star"></i>
+                                                        <i class="fas fa-star"></i>
+                                                        <i class="fas fa-star"></i>
+                                                    </div>
+                                                    <span class="text-sm text-gray-500">1 месяц назад</span>
+                                                </div>
+                                                <p class="text-gray-700">Профессиональный подход, качественное обслуживание. Сервис на высшем уровне. Спасибо команде BMW Almaty!</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- More Reviews Button -->
+                                    <div class="text-center">
+                                        <button class="btn btn-outline">
+                                            <i class="fas fa-chevron-down mr-2"></i>
+                                            Показать еще отзывы
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Services Tab -->
+                            <div class="tab-content hidden" id="services">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div class="p-4 bg-blue-50 rounded-lg">
+                                        <div class="flex items-center gap-3 mb-3">
+                                            <div class="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center">
+                                                <i class="fas fa-car text-white"></i>
+                                            </div>
+                                            <h4 class="font-semibold text-secondary-900">Продажа новых автомобилей</h4>
+                                        </div>
+                                        <p class="text-gray-600 text-sm">Полная линейка новых автомобилей BMW с официальной гарантией</p>
+                                    </div>
+
+                                    <div class="p-4 bg-green-50 rounded-lg">
+                                        <div class="flex items-center gap-3 mb-3">
+                                            <div class="w-10 h-10 bg-green-500 rounded-lg flex items-center justify-center">
+                                                <i class="fas fa-wrench text-white"></i>
+                                            </div>
+                                            <h4 class="font-semibold text-secondary-900">Сервисное обслуживание</h4>
+                                        </div>
+                                        <p class="text-gray-600 text-sm">Профессиональное ТО и ремонт автомобилей BMW</p>
+                                    </div>
+
+                                    <div class="p-4 bg-purple-50 rounded-lg">
+                                        <div class="flex items-center gap-3 mb-3">
+                                            <div class="w-10 h-10 bg-purple-500 rounded-lg flex items-center justify-center">
+                                                <i class="fas fa-cog text-white"></i>
+                                            </div>
+                                            <h4 class="font-semibold text-secondary-900">Оригинальные запчасти</h4>
+                                        </div>
+                                        <p class="text-gray-600 text-sm">Поставка и установка оригинальных запчастей BMW</p>
+                                    </div>
+
+                                    <div class="p-4 bg-yellow-50 rounded-lg">
+                                        <div class="flex items-center gap-3 mb-3">
+                                            <div class="w-10 h-10 bg-yellow-500 rounded-lg flex items-center justify-center">
+                                                <i class="fas fa-credit-card text-white"></i>
+                                            </div>
+                                            <h4 class="font-semibold text-secondary-900">Финансовые услуги</h4>
+                                        </div>
+                                        <p class="text-gray-600 text-sm">Кредитование, лизинг и страхование автомобилей</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Sidebar -->
+                <div class="space-y-6">
+                    <!-- Contact Card -->
+                    <div class="card p-6">
+                        <h3 class="text-lg font-semibold text-secondary-900 mb-4">Контактная информация</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-start gap-3">
+                                <i class="fas fa-map-marker-alt text-primary-500 mt-1"></i>
+                                <div>
+                                    <div class="font-medium text-secondary-900">Адрес</div>
+                                    <div class="text-gray-600 text-sm">ул. Сатпаева, 90, Алматы, Казахстан</div>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i class="fas fa-phone text-primary-500 mt-1"></i>
+                                <div>
+                                    <div class="font-medium text-secondary-900">Телефон</div>
+                                    <div class="text-gray-600 text-sm">+7 (727) 123-45-67</div>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i class="fas fa-envelope text-primary-500 mt-1"></i>
+                                <div>
+                                    <div class="font-medium text-secondary-900">Email</div>
+                                    <div class="text-gray-600 text-sm">info@bmw-almaty.kz</div>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i class="fas fa-clock text-primary-500 mt-1"></i>
+                                <div>
+                                    <div class="font-medium text-secondary-900">Время работы</div>
+                                    <div class="text-gray-600 text-sm">
+                                        Пн-Пт: 09:00 - 19:00<br>
+                                        Сб: 10:00 - 18:00<br>
+                                        Вс: 10:00 - 16:00
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 pt-6 border-t border-gray-100">
+                            <button class="btn btn-primary w-full mb-3" onclick="contactDealer()">
+                                <i class="fas fa-phone mr-2"></i>
+                                Позвонить сейчас
+                            </button>
+                            <button class="btn btn-outline w-full" onclick="requestCallback()">
+                                <i class="fas fa-callback mr-2"></i>
+                                Заказать звонок
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Map placeholder -->
+                    <div class="card p-6">
+                        <h3 class="text-lg font-semibold text-secondary-900 mb-4">Расположение</h3>
+                        <div class="bg-gray-200 rounded-lg h-48 flex items-center justify-center">
+                            <div class="text-center text-gray-500">
+                                <i class="fas fa-map text-2xl mb-2"></i>
+                                <p class="text-sm">Интерактивная карта</p>
+                                <button class="btn btn-outline mt-2 text-xs" onclick="showOnMap()">
+                                    Открыть в картах
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Statistics -->
+                    <div class="card p-6">
+                        <h3 class="text-lg font-semibold text-secondary-900 mb-4">Статистика</h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-600">Автомобилей в наличии</span>
+                                <span class="font-semibold text-secondary-900">127</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-600">Продано в этом месяце</span>
+                                <span class="font-semibold text-secondary-900">23</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-600">Средний рейтинг</span>
+                                <span class="font-semibold text-secondary-900">4.9/5</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-600">Лет на рынке</span>
+                                <span class="font-semibold text-secondary-900">9</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3 class="text-white font-semibold mb-4">АвтоМаркет</h3>
+                <p class="text-gray-300">Маркет-плейс автомобилей, мото- и спецтехники в Казахстане</p>
+            </div>
+            <div class="footer-section">
+                <h4 class="text-white font-semibold mb-4">Покупателям</h4>
+                <ul class="space-y-2">
+                    <li><a href="how-it-works-tailwind.html" class="text-gray-300 hover:text-white transition-colors duration-200">Как это работает</a></li>
+                    <li><a href="catalog-tailwind.html" class="text-gray-300 hover:text-white transition-colors duration-200">Каталог</a></li>
+                    <li><a href="dealers-tailwind.html" class="text-gray-300 hover:text-white transition-colors duration-200">Дилеры</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4 class="text-white font-semibold mb-4">Продавцам</h4>
+                <ul class="space-y-2">
+                    <li><a href="add-car-tailwind.html" class="text-gray-300 hover:text-white transition-colors duration-200">Разместить объявление</a></li>
+                    <li><a href="register-tailwind.html" class="text-gray-300 hover:text-white transition-colors duration-200">Регистрация</a></li>
+                    <li><a href="login-tailwind.html" class="text-gray-300 hover:text-white transition-colors duration-200">Вход</a></li>
+                    <li><a href="dealers-tailwind.html" class="text-gray-300 hover:text-white transition-colors duration-200">Для дилеров</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4 class="text-white font-semibold mb-4">Контакты</h4>
+                <ul class="space-y-2">
+                    <li class="flex items-center gap-2">
+                        <i class="fas fa-phone w-4"></i>
+                        <span class="text-gray-300">+7 (777) 123-45-67</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <i class="fas fa-envelope w-4"></i>
+                        <span class="text-gray-300">info@automarket.kz</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container-constrained">
+                <p class="text-center text-gray-400">&copy; 2024 АвтоМаркет. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const mobileNav = document.getElementById('mobileNav');
+            const icon = this.querySelector('i');
+            
+            if (mobileNav.classList.contains('hidden')) {
+                mobileNav.classList.remove('hidden');
+                icon.className = 'fas fa-times text-gray-600';
+            } else {
+                mobileNav.classList.add('hidden');
+                icon.className = 'fas fa-bars text-gray-600';
+            }
+        });
+
+        // Tab functionality
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+        
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const targetTab = button.dataset.tab;
+                
+                // Remove active class from all buttons
+                tabButtons.forEach(btn => {
+                    btn.classList.remove('border-primary-500', 'text-primary-600');
+                    btn.classList.add('border-transparent', 'text-gray-500');
+                });
+                
+                // Add active class to clicked button
+                button.classList.remove('border-transparent', 'text-gray-500');
+                button.classList.add('border-primary-500', 'text-primary-600');
+                
+                // Hide all tab contents
+                tabContents.forEach(content => {
+                    content.classList.add('hidden');
+                    content.classList.remove('active');
+                });
+                
+                // Show target tab content
+                const targetContent = document.getElementById(targetTab);
+                targetContent.classList.remove('hidden');
+                targetContent.classList.add('active');
+            });
+        });
+
+        // Dealer actions
+        function contactDealer() {
+            showNotification('Соединяем с дилером...', 'info');
+            // Simulate phone call
+            setTimeout(() => {
+                showNotification('Звонок завершен', 'success');
+            }, 3000);
+        }
+
+        function showOnMap() {
+            showNotification('Открытие карты...', 'info');
+            // Open maps
+            setTimeout(() => {
+                window.open('https://maps.google.com/?q=BMW+Almaty', '_blank');
+            }, 500);
+        }
+
+        function requestCallback() {
+            showNotification('Заявка на обратный звонок отправлена', 'success');
+        }
+
+        function contactAboutCar(carId) {
+            showNotification(`Запрос о ${carId} отправлен дилеру`, 'success');
+        }
+
+        function toggleFavorite(button) {
+            const icon = button.querySelector('i');
+            if (icon.classList.contains('far')) {
+                icon.className = 'fas fa-heart text-red-500';
+                showNotification('Добавлено в избранное', 'success');
+            } else {
+                icon.className = 'far fa-heart';
+                showNotification('Удалено из избранного', 'info');
+            }
+        }
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        // Parse URL parameters to show specific dealer
+        function loadDealerFromURL() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const dealerId = urlParams.get('id');
+            
+            if (dealerId) {
+                // Update page content based on dealer ID
+                console.log('Loading dealer:', dealerId);
+                // This would normally fetch dealer data from API
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            loadDealerFromURL();
+        });
+    </script>
+</body>
+</html>

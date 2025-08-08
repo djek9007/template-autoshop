@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>АвтоМаркет - Маркет-плейс автомобилей в Казахстане</title>
+    <link rel="stylesheet" href="dist/output.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <a href="home-tailwind.html" class="flex items-center gap-2 text-xl font-bold text-secondary-900 hover:text-primary-600 transition-colors duration-200">
+                    <i class="fas fa-car text-primary-500"></i>
+                    <span>Авто-Маркет</span>
+                </a>
+            </div>
+            
+            <nav class="hidden md:flex items-center gap-2">
+                <a href="home-tailwind.html" class="nav-link active">Главная</a>
+                <a href="catalog.html" class="nav-link">Каталог</a>
+                <a href="dealers.html" class="nav-link">Дилеры</a>
+                <a href="how-it-works.html" class="nav-link">Как это работает</a>
+            </nav>
+            
+            <div class="flex items-center gap-3">
+                <button class="btn-icon">
+                    <i class="fas fa-heart text-gray-600"></i>
+                </button>
+                <a href="login.html" class="btn-icon">
+                    <i class="fas fa-user text-gray-600"></i>
+                </a>
+                <a href="add_car_improved.html" class="btn btn-primary">
+                    <i class="fas fa-plus mr-2"></i>
+                    Разместить объявление
+                </a>
+                
+                <!-- Mobile menu button -->
+                <button class="md:hidden btn-icon" id="mobileMenuBtn">
+                    <i class="fas fa-bars text-gray-600"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Navigation -->
+        <nav class="md:hidden bg-white border-t border-gray-100 hidden" id="mobileNav">
+            <div class="container-constrained py-4 space-y-2">
+                <a href="home-tailwind.html" class="block nav-link active">Главная</a>
+                <a href="catalog.html" class="block nav-link">Каталог</a>
+                <a href="dealers.html" class="block nav-link">Дилеры</a>
+                <a href="how-it-works.html" class="block nav-link">Как это работает</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative bg-gradient-to-br from-primary-600 via-primary-700 to-secondary-800 text-white py-16 md:py-24 overflow-hidden">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute inset-0" style="background-image: url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23ffffff" fill-opacity="0.1"%3E%3Ccircle cx="30" cy="30" r="2"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+        </div>
+        
+        <div class="container-constrained relative z-10">
+            <div class="text-center mb-12">
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 text-shadow-lg">
+                    Найдите свой идеальный автомобиль
+                </h1>
+                <p class="text-xl md:text-2xl text-primary-100 mb-8 max-w-2xl mx-auto">
+                    Маркет-плейс автомобилей, мото- и спецтехники в Казахстане
+                </p>
+            </div>
+            
+            <!-- Search Form -->
+            <div class="search-form max-w-6xl mx-auto">
+                <form class="space-y-6" id="heroSearchForm">
+                    <!-- Basic Search Row -->
+                    <div class="search-row">
+                        <div class="form-group">
+                            <label for="region" class="block text-sm font-medium text-secondary-700 mb-2">Регион</label>
+                            <select id="region" name="region" class="input appearance-none bg-white">
+                                <option value="">Все регионы</option>
+                                <option value="almaty-city">г. Алматы</option>
+                                <option value="astana-city">г. Астана</option>
+                                <option value="shymkent-city">г. Шымкент</option>
+                                <option value="almaty-region">Алматинская область</option>
+                                <option value="astana-region">Акмолинская область</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="city" class="block text-sm font-medium text-secondary-700 mb-2">Город</label>
+                            <select id="city" name="city" class="input appearance-none bg-white" disabled>
+                                <option value="">Все города</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="brand" class="block text-sm font-medium text-secondary-700 mb-2">Марка</label>
+                            <select id="brand" name="brand" class="input appearance-none bg-white">
+                                <option value="">Все марки</option>
+                                <option value="toyota">Toyota</option>
+                                <option value="bmw">BMW</option>
+                                <option value="mercedes">Mercedes-Benz</option>
+                                <option value="audi">Audi</option>
+                                <option value="lexus">Lexus</option>
+                                <option value="volkswagen">Volkswagen</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="model" class="block text-sm font-medium text-secondary-700 mb-2">Модель</label>
+                            <select id="model" name="model" class="input appearance-none bg-white" disabled>
+                                <option value="">Все модели</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="year-from" class="block text-sm font-medium text-secondary-700 mb-2">Год от</label>
+                            <input type="number" id="year-from" name="year-from" placeholder="2020" min="1990" max="2024" class="input">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="price-to" class="block text-sm font-medium text-secondary-700 mb-2">Цена до</label>
+                            <input type="number" id="price-to" name="price-to" placeholder="5 000 000" min="0" step="100000" class="input">
+                        </div>
+                    </div>
+                    
+                    <!-- Search Actions -->
+                    <div class="search-actions">
+                        <button type="submit" class="btn btn-primary text-lg px-8 py-3">
+                            <i class="fas fa-search mr-2"></i>
+                            Найти автомобиль
+                        </button>
+                        <button type="button" class="btn btn-secondary" id="advancedFiltersBtn">
+                            <i class="fas fa-filter mr-2"></i>
+                            Расширенный поиск
+                        </button>
+                        <button type="button" class="btn btn-outline bg-white text-secondary-700 border-gray-300 hover:bg-gray-50" id="clearFiltersBtn">
+                            <i class="fas fa-times mr-2"></i>
+                            Очистить
+                        </button>
+                    </div>
+                    
+                    <!-- Advanced Filters (Hidden by default) -->
+                    <div class="bg-gray-50 rounded-lg p-6 hidden" id="advancedFilters">
+                        <h3 class="text-lg font-semibold text-secondary-900 mb-4">Дополнительные фильтры</h3>
+                        <div class="search-row">
+                            <div class="form-group">
+                                <label for="body-type" class="block text-sm font-medium text-secondary-700 mb-2">Тип кузова</label>
+                                <select id="body-type" name="body-type" class="input appearance-none bg-white">
+                                    <option value="">Все типы</option>
+                                    <option value="sedan">Седан</option>
+                                    <option value="hatchback">Хэтчбек</option>
+                                    <option value="suv">Внедорожник</option>
+                                    <option value="wagon">Универсал</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="fuel-type" class="block text-sm font-medium text-secondary-700 mb-2">Тип топлива</label>
+                                <select id="fuel-type" name="fuel-type" class="input appearance-none bg-white">
+                                    <option value="">Все типы</option>
+                                    <option value="petrol">Бензин</option>
+                                    <option value="diesel">Дизель</option>
+                                    <option value="hybrid">Гибрид</option>
+                                    <option value="electric">Электро</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="transmission" class="block text-sm font-medium text-secondary-700 mb-2">Коробка передач</label>
+                                <select id="transmission" name="transmission" class="input appearance-none bg-white">
+                                    <option value="">Все</option>
+                                    <option value="automatic">Автомат</option>
+                                    <option value="manual">Механика</option>
+                                    <option value="robot">Робот</option>
+                                    <option value="variator">Вариатор</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="condition" class="block text-sm font-medium text-secondary-700 mb-2">Состояние</label>
+                                <select id="condition" name="condition" class="input appearance-none bg-white">
+                                    <option value="">Любое</option>
+                                    <option value="new">Новый</option>
+                                    <option value="used">С пробегом</option>
+                                    <option value="damaged">Поврежденный</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-number" data-count="50000">50,000+</div>
+                <div class="stat-label">Автомобилей в продаже</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" data-count="1500">1,500+</div>
+                <div class="stat-label">Дилерских центров</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" data-count="100000">100,000+</div>
+                <div class="stat-label">Довольных клиентов</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">Поддержка клиентов</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Cars -->
+    <section class="py-16">
+        <div class="container-constrained">
+            <div class="flex items-center justify-between mb-8">
+                <h2 class="text-3xl font-bold text-secondary-900">Популярные автомобили</h2>
+                <a href="catalog.html" class="btn btn-outline group">
+                    Посмотреть все 
+                    <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform duration-200"></i>
+                </a>
+            </div>
+            
+            <div class="results-grid">
+                <!-- Car Card 1 -->
+                <div class="car-card group">
+                    <div class="car-image relative">
+                        <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=400&h=300&fit=crop" alt="BMW X5" class="w-full h-48 object-cover">
+                        <button class="btn-favorite absolute top-3 right-3 w-10 h-10 bg-white/80 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white transition-all duration-200">
+                            <i class="far fa-heart"></i>
+                        </button>
+                        <div class="badge badge-new absolute top-3 left-3">Новое</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-secondary-900 mb-2 group-hover:text-primary-600 transition-colors duration-200">BMW X5 xDrive40i</h3>
+                        <div class="flex items-center gap-4 text-sm text-gray-600 mb-4">
+                            <span class="flex items-center gap-1">
+                                <i class="fas fa-calendar w-4"></i>
+                                2023
+                            </span>
+                            <span class="flex items-center gap-1">
+                                <i class="fas fa-road w-4"></i>
+                                15 000 км
+                            </span>
+                            <span class="flex items-center gap-1">
+                                <i class="fas fa-gas-pump w-4"></i>
+                                Бензин
+                            </span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="text-2xl font-bold text-secondary-900">25 000 000 ₸</div>
+                            <div class="text-sm text-gray-500 flex items-center gap-1">
+                                <i class="fas fa-map-marker-alt w-3"></i>
+                                Алматы
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Car Card 2 -->
+                <div class="car-card group">
+                    <div class="car-image relative">
+                        <img src="https://images.unsplash.com/photo-1617814076367-b759c7d7e738?w=400&h=300&fit=crop" alt="Mercedes-Benz" class="w-full h-48 object-cover">
+                        <button class="btn-favorite absolute top-3 right-3 w-10 h-10 bg-white/80 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white transition-all duration-200">
+                            <i class="far fa-heart"></i>
+                        </button>
+                        <div class="badge badge-premium absolute top-3 left-3">Премиум</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-secondary-900 mb-2 group-hover:text-primary-600 transition-colors duration-200">Mercedes-Benz C-Class</h3>
+                        <div class="flex items-center gap-4 text-sm text-gray-600 mb-4">
+                            <span class="flex items-center gap-1">
+                                <i class="fas fa-calendar w-4"></i>
+                                2022
+                            </span>
+                            <span class="flex items-center gap-1">
+                                <i class="fas fa-road w-4"></i>
+                                25 000 км
+                            </span>
+                            <span class="flex items-center gap-1">
+                                <i class="fas fa-gas-pump w-4"></i>
+                                Бензин
+                            </span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="text-2xl font-bold text-secondary-900">18 500 000 ₸</div>
+                            <div class="text-sm text-gray-500 flex items-center gap-1">
+                                <i class="fas fa-map-marker-alt w-3"></i>
+                                Астана
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Car Card 3 -->
+                <div class="car-card group">
+                    <div class="car-image relative">
+                        <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=400&h=300&fit=crop" alt="Toyota Camry" class="w-full h-48 object-cover">
+                        <button class="btn-favorite absolute top-3 right-3 w-10 h-10 bg-white/80 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white transition-all duration-200">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-secondary-900 mb-2 group-hover:text-primary-600 transition-colors duration-200">Toyota Camry 2.5</h3>
+                        <div class="flex items-center gap-4 text-sm text-gray-600 mb-4">
+                            <span class="flex items-center gap-1">
+                                <i class="fas fa-calendar w-4"></i>
+                                2023
+                            </span>
+                            <span class="flex items-center gap-1">
+                                <i class="fas fa-road w-4"></i>
+                                8 000 км
+                            </span>
+                            <span class="flex items-center gap-1">
+                                <i class="fas fa-gas-pump w-4"></i>
+                                Гибрид
+                            </span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="text-2xl font-bold text-secondary-900">12 800 000 ₸</div>
+                            <div class="text-sm text-gray-500 flex items-center gap-1">
+                                <i class="fas fa-map-marker-alt w-3"></i>
+                                Шымкент
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="py-16 bg-white">
+        <div class="container-constrained">
+            <h2 class="text-3xl font-bold text-center text-secondary-900 mb-12">Категории автомобилей</h2>
+            <div class="categories-grid">
+                <div class="category-card">
+                    <i class="fas fa-car text-4xl text-primary-500 mb-4 group-hover:scale-110 transition-transform duration-300"></i>
+                    <h3 class="text-lg font-semibold text-secondary-900 mb-2">Легковые автомобили</h3>
+                    <p class="text-gray-600 mb-4">Седаны, хэтчбеки, универсалы и купе</p>
+                    <a href="catalog.html?category=sedan" class="category-link">
+                        Посмотреть <i class="fas fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+                
+                <div class="category-card">
+                    <i class="fas fa-truck text-4xl text-primary-500 mb-4 group-hover:scale-110 transition-transform duration-300"></i>
+                    <h3 class="text-lg font-semibold text-secondary-900 mb-2">Внедорожники</h3>
+                    <p class="text-gray-600 mb-4">SUV, кроссоверы и пикапы</p>
+                    <a href="catalog.html?category=suv" class="category-link">
+                        Посмотреть <i class="fas fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+                
+                <div class="category-card">
+                    <i class="fas fa-motorcycle text-4xl text-primary-500 mb-4 group-hover:scale-110 transition-transform duration-300"></i>
+                    <h3 class="text-lg font-semibold text-secondary-900 mb-2">Мотоциклы</h3>
+                    <p class="text-gray-600 mb-4">Спортивные, туристические и классические</p>
+                    <a href="catalog.html?category=motorcycle" class="category-link">
+                        Посмотреть <i class="fas fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+                
+                <div class="category-card">
+                    <i class="fas fa-truck-pickup text-4xl text-primary-500 mb-4 group-hover:scale-110 transition-transform duration-300"></i>
+                    <h3 class="text-lg font-semibold text-secondary-900 mb-2">Спецтехника</h3>
+                    <p class="text-gray-600 mb-4">Грузовики, автобусы и строительная техника</p>
+                    <a href="catalog.html?category=special" class="category-link">
+                        Посмотреть <i class="fas fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container-constrained">
+            <h2 class="text-3xl font-bold mb-4">Продаете автомобиль?</h2>
+            <p class="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">Разместите объявление и найдите покупателя быстро и безопасно</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="add_car_improved.html" class="btn bg-white text-secondary-900 hover:bg-gray-100 text-lg px-8 py-3">
+                    <i class="fas fa-plus mr-2"></i>
+                    Разместить объявление
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3 class="text-white font-semibold mb-4">АвтоМаркет</h3>
+                <p class="text-gray-300">Маркет-плейс автомобилей, мото- и спецтехники в Казахстане</p>
+            </div>
+            <div class="footer-section">
+                <h4 class="text-white font-semibold mb-4">Покупателям</h4>
+                <ul class="space-y-2">
+                    <li><a href="how-it-works.html" class="text-gray-300 hover:text-white transition-colors duration-200">Как это работает</a></li>
+                    <li><a href="catalog.html" class="text-gray-300 hover:text-white transition-colors duration-200">Каталог</a></li>
+                    <li><a href="dealers.html" class="text-gray-300 hover:text-white transition-colors duration-200">Дилеры</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4 class="text-white font-semibold mb-4">Продавцам</h4>
+                <ul class="space-y-2">
+                    <li><a href="add_car_improved.html" class="text-gray-300 hover:text-white transition-colors duration-200">Разместить объявление</a></li>
+                    <li><a href="register.html" class="text-gray-300 hover:text-white transition-colors duration-200">Регистрация</a></li>
+                    <li><a href="login.html" class="text-gray-300 hover:text-white transition-colors duration-200">Вход</a></li>
+                    <li><a href="dealers.html" class="text-gray-300 hover:text-white transition-colors duration-200">Для дилеров</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4 class="text-white font-semibold mb-4">Контакты</h4>
+                <ul class="space-y-2">
+                    <li class="flex items-center gap-2">
+                        <i class="fas fa-phone w-4"></i>
+                        <span class="text-gray-300">+7 (777) 123-45-67</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <i class="fas fa-envelope w-4"></i>
+                        <span class="text-gray-300">info@automarket.kz</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container-constrained">
+                <p class="text-center text-gray-400">&copy; 2024 АвтоМаркет. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Мобильное меню
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const mobileNav = document.getElementById('mobileNav');
+            const icon = this.querySelector('i');
+            
+            if (mobileNav.classList.contains('hidden')) {
+                mobileNav.classList.remove('hidden');
+                icon.className = 'fas fa-times text-gray-600';
+            } else {
+                mobileNav.classList.add('hidden');
+                icon.className = 'fas fa-bars text-gray-600';
+            }
+        });
+
+        // Расширенные фильтры
+        document.getElementById('advancedFiltersBtn').addEventListener('click', function() {
+            const advancedFilters = document.getElementById('advancedFilters');
+            const icon = this.querySelector('i');
+            
+            if (advancedFilters.classList.contains('hidden')) {
+                advancedFilters.classList.remove('hidden');
+                this.innerHTML = '<i class="fas fa-filter mr-2"></i>Скрыть фильтры';
+            } else {
+                advancedFilters.classList.add('hidden');
+                this.innerHTML = '<i class="fas fa-filter mr-2"></i>Расширенный поиск';
+            }
+        });
+
+        // Очистка фильтров
+        document.getElementById('clearFiltersBtn').addEventListener('click', function() {
+            document.getElementById('heroSearchForm').reset();
+            document.getElementById('advancedFilters').classList.add('hidden');
+            document.getElementById('advancedFiltersBtn').innerHTML = '<i class="fas fa-filter mr-2"></i>Расширенный поиск';
+        });
+
+        // Избранное
+        document.querySelectorAll('.btn-favorite').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                
+                const icon = this.querySelector('i');
+                if (icon.classList.contains('far')) {
+                    icon.className = 'fas fa-heart text-red-500';
+                    this.classList.add('active');
+                } else {
+                    icon.className = 'far fa-heart';
+                    this.classList.remove('active');
+                }
+            });
+        });
+
+        // Анимация счетчиков
+        function animateCounters() {
+            document.querySelectorAll('[data-count]').forEach(counter => {
+                const target = parseInt(counter.dataset.count);
+                const increment = target / 100;
+                let current = 0;
+
+                const updateCounter = () => {
+                    if (current < target) {
+                        current += increment;
+                        counter.textContent = Math.ceil(current).toLocaleString() + '+';
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.textContent = target.toLocaleString() + '+';
+                    }
+                };
+
+                updateCounter();
+            });
+        }
+
+        // Intersection Observer для анимации счетчиков
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounters();
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        });
+
+        const statsSection = document.querySelector('.stats');
+        if (statsSection) {
+            statsObserver.observe(statsSection);
+        }
+    </script>
+</body>
+</html>

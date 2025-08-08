@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Разместить объявление - АвтоМаркет</title>
+    <link rel="stylesheet" href="dist/output.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <a href="home-tailwind.html" class="flex items-center gap-2 text-xl font-bold text-secondary-900 hover:text-primary-600 transition-colors duration-200">
+                    <i class="fas fa-car text-primary-500"></i>
+                    <span>Авто-Маркет</span>
+                </a>
+            </div>
+            
+            <nav class="hidden md:flex items-center gap-2">
+                <a href="home-tailwind.html" class="nav-link">Главная</a>
+                <a href="catalog-tailwind.html" class="nav-link">Каталог</a>
+                <a href="dealers.html" class="nav-link">Дилеры</a>
+                <a href="how-it-works.html" class="nav-link">Как это работает</a>
+            </nav>
+            
+            <div class="flex items-center gap-3">
+                <button class="btn-icon">
+                    <i class="fas fa-heart text-gray-600"></i>
+                </button>
+                <a href="login.html" class="btn-icon">
+                    <i class="fas fa-user text-gray-600"></i>
+                </a>
+                
+                <!-- Mobile menu button -->
+                <button class="md:hidden btn-icon" id="mobileMenuBtn">
+                    <i class="fas fa-bars text-gray-600"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Navigation -->
+        <nav class="md:hidden bg-white border-t border-gray-100 hidden" id="mobileNav">
+            <div class="container-constrained py-4 space-y-2">
+                <a href="home-tailwind.html" class="block nav-link">Главная</a>
+                <a href="catalog-tailwind.html" class="block nav-link">Каталог</a>
+                <a href="dealers.html" class="block nav-link">Дилеры</a>
+                <a href="how-it-works.html" class="block nav-link">Как это работает</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Breadcrumbs -->
+    <div class="breadcrumbs">
+        <div class="container-constrained">
+            <nav class="breadcrumb-nav">
+                <a href="home-tailwind.html">Главная</a>
+                <span class="separator">/</span>
+                <span class="current">Разместить объявление</span>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Form -->
+    <div class="py-8">
+        <div class="container-constrained max-w-4xl">
+            <div class="text-center mb-8">
+                <h1 class="text-3xl font-bold text-secondary-900 mb-4">Разместить объявление</h1>
+                <p class="text-gray-600">Заполните форму ниже, чтобы разместить объявление о продаже автомобиля</p>
+            </div>
+            
+            <!-- Progress Steps -->
+            <div class="flex items-center justify-center mb-8">
+                <div class="flex items-center gap-4">
+                    <div class="step step-active" data-step="1">
+                        <div class="step-number">1</div>
+                        <div class="step-label">Основная информация</div>
+                    </div>
+                    <div class="w-12 h-px bg-gray-300"></div>
+                    <div class="step" data-step="2">
+                        <div class="step-number">2</div>
+                        <div class="step-label">Фотографии</div>
+                    </div>
+                    <div class="w-12 h-px bg-gray-300"></div>
+                    <div class="step" data-step="3">
+                        <div class="step-number">3</div>
+                        <div class="step-label">Контакты</div>
+                    </div>
+                </div>
+            </div>
+            
+            <form id="carForm" class="space-y-8">
+                <!-- Step 1: Basic Information -->
+                <div class="form-step active" data-step="1">
+                    <div class="card p-8">
+                        <h2 class="text-2xl font-semibold text-secondary-900 mb-6">Основная информация об автомобиле</h2>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Brand -->
+                            <div class="form-group">
+                                <label for="brand" class="block text-sm font-medium text-secondary-700 mb-2">Марка автомобиля <span class="text-red-500">*</span></label>
+                                <select id="brand" name="brand" required class="input appearance-none bg-white">
+                                    <option value="">Выберите марку</option>
+                                    <option value="audi">Audi</option>
+                                    <option value="bmw">BMW</option>
+                                    <option value="mercedes">Mercedes-Benz</option>
+                                    <option value="toyota">Toyota</option>
+                                    <option value="lexus">Lexus</option>
+                                    <option value="volkswagen">Volkswagen</option>
+                                    <option value="hyundai">Hyundai</option>
+                                    <option value="kia">KIA</option>
+                                    <option value="nissan">Nissan</option>
+                                    <option value="honda">Honda</option>
+                                </select>
+                            </div>
+                            
+                            <!-- Model -->
+                            <div class="form-group">
+                                <label for="model" class="block text-sm font-medium text-secondary-700 mb-2">Модель <span class="text-red-500">*</span></label>
+                                <select id="model" name="model" required disabled class="input appearance-none bg-white">
+                                    <option value="">Сначала выберите марку</option>
+                                </select>
+                            </div>
+                            
+                            <!-- Year -->
+                            <div class="form-group">
+                                <label for="year" class="block text-sm font-medium text-secondary-700 mb-2">Год выпуска <span class="text-red-500">*</span></label>
+                                <select id="year" name="year" required class="input appearance-none bg-white">
+                                    <option value="">Выберите год</option>
+                                    <option value="2024">2024</option>
+                                    <option value="2023">2023</option>
+                                    <option value="2022">2022</option>
+                                    <option value="2021">2021</option>
+                                    <option value="2020">2020</option>
+                                    <option value="2019">2019</option>
+                                    <option value="2018">2018</option>
+                                    <option value="2017">2017</option>
+                                    <option value="2016">2016</option>
+                                    <option value="2015">2015</option>
+                                </select>
+                            </div>
+                            
+                            <!-- Body Type -->
+                            <div class="form-group">
+                                <label for="bodyType" class="block text-sm font-medium text-secondary-700 mb-2">Тип кузова <span class="text-red-500">*</span></label>
+                                <select id="bodyType" name="bodyType" required class="input appearance-none bg-white">
+                                    <option value="">Выберите тип кузова</option>
+                                    <option value="sedan">Седан</option>
+                                    <option value="hatchback">Хэтчбек</option>
+                                    <option value="suv">Внедорожник</option>
+                                    <option value="wagon">Универсал</option>
+                                    <option value="coupe">Купе</option>
+                                    <option value="convertible">Кабриолет</option>
+                                    <option value="pickup">Пикап</option>
+                                    <option value="minivan">Минивэн</option>
+                                </select>
+                            </div>
+                            
+                            <!-- Engine Volume -->
+                            <div class="form-group">
+                                <label for="engineVolume" class="block text-sm font-medium text-secondary-700 mb-2">Объем двигателя (л) <span class="text-red-500">*</span></label>
+                                <input type="number" id="engineVolume" name="engineVolume" step="0.1" min="0.8" max="8.0" required class="input" placeholder="2.0">
+                            </div>
+                            
+                            <!-- Fuel Type -->
+                            <div class="form-group">
+                                <label for="fuelType" class="block text-sm font-medium text-secondary-700 mb-2">Тип топлива <span class="text-red-500">*</span></label>
+                                <select id="fuelType" name="fuelType" required class="input appearance-none bg-white">
+                                    <option value="">Выберите тип топлива</option>
+                                    <option value="petrol">Бензин</option>
+                                    <option value="diesel">Дизель</option>
+                                    <option value="hybrid">Гибрид</option>
+                                    <option value="electric">Электро</option>
+                                    <option value="gas">Газ</option>
+                                </select>
+                            </div>
+                            
+                            <!-- Transmission -->
+                            <div class="form-group">
+                                <label for="transmission" class="block text-sm font-medium text-secondary-700 mb-2">Коробка передач <span class="text-red-500">*</span></label>
+                                <select id="transmission" name="transmission" required class="input appearance-none bg-white">
+                                    <option value="">Выберите КПП</option>
+                                    <option value="automatic">Автомат</option>
+                                    <option value="manual">Механика</option>
+                                    <option value="robot">Робот</option>
+                                    <option value="variator">Вариатор</option>
+                                </select>
+                            </div>
+                            
+                            <!-- Drive Type -->
+                            <div class="form-group">
+                                <label for="driveType" class="block text-sm font-medium text-secondary-700 mb-2">Привод <span class="text-red-500">*</span></label>
+                                <select id="driveType" name="driveType" required class="input appearance-none bg-white">
+                                    <option value="">Выберите привод</option>
+                                    <option value="front">Передний</option>
+                                    <option value="rear">Задний</option>
+                                    <option value="all">Полный</option>
+                                </select>
+                            </div>
+                            
+                            <!-- Mileage -->
+                            <div class="form-group">
+                                <label for="mileage" class="block text-sm font-medium text-secondary-700 mb-2">Пробег (км) <span class="text-red-500">*</span></label>
+                                <input type="number" id="mileage" name="mileage" min="0" required class="input" placeholder="50000">
+                            </div>
+                            
+                            <!-- Condition -->
+                            <div class="form-group">
+                                <label for="condition" class="block text-sm font-medium text-secondary-700 mb-2">Состояние <span class="text-red-500">*</span></label>
+                                <select id="condition" name="condition" required class="input appearance-none bg-white">
+                                    <option value="">Выберите состояние</option>
+                                    <option value="new">Новый</option>
+                                    <option value="excellent">Отличное</option>
+                                    <option value="good">Хорошее</option>
+                                    <option value="fair">Удовлетворительное</option>
+                                    <option value="poor">Требует ремонта</option>
+                                </select>
+                            </div>
+                            
+                            <!-- Price -->
+                            <div class="form-group">
+                                <label for="price" class="block text-sm font-medium text-secondary-700 mb-2">Цена (₸) <span class="text-red-500">*</span></label>
+                                <input type="number" id="price" name="price" min="0" required class="input" placeholder="5000000">
+                            </div>
+                            
+                            <!-- Color -->
+                            <div class="form-group">
+                                <label for="color" class="block text-sm font-medium text-secondary-700 mb-2">Цвет</label>
+                                <input type="text" id="color" name="color" class="input" placeholder="Черный">
+                            </div>
+                        </div>
+                        
+                        <!-- Equipment -->
+                        <div class="mt-8">
+                            <h3 class="text-lg font-semibold text-secondary-900 mb-4">Комплектация и опции</h3>
+                            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" name="equipment[]" value="air-conditioning" class="rounded border-gray-300 text-primary-600 focus:ring-primary-500">
+                                    <span class="text-sm text-gray-700">Кондиционер</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" name="equipment[]" value="climate-control" class="rounded border-gray-300 text-primary-600 focus:ring-primary-500">
+                                    <span class="text-sm text-gray-700">Климат-контроль</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" name="equipment[]" value="leather-seats" class="rounded border-gray-300 text-primary-600 focus:ring-primary-500">
+                                    <span class="text-sm text-gray-700">Кожаный салон</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" name="equipment[]" value="cruise-control" class="rounded border-gray-300 text-primary-600 focus:ring-primary-500">
+                                    <span class="text-sm text-gray-700">Круиз-контроль</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" name="equipment[]" value="parking-sensors" class="rounded border-gray-300 text-primary-600 focus:ring-primary-500">
+                                    <span class="text-sm text-gray-700">Парктроники</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" name="equipment[]" value="rear-camera" class="rounded border-gray-300 text-primary-600 focus:ring-primary-500">
+                                    <span class="text-sm text-gray-700">Камера заднего вида</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" name="equipment[]" value="navigation" class="rounded border-gray-300 text-primary-600 focus:ring-primary-500">
+                                    <span class="text-sm text-gray-700">Навигация</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" name="equipment[]" value="bluetooth" class="rounded border-gray-300 text-primary-600 focus:ring-primary-500">
+                                    <span class="text-sm text-gray-700">Bluetooth</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- Description -->
+                        <div class="mt-8">
+                            <div class="form-group">
+                                <label for="description" class="block text-sm font-medium text-secondary-700 mb-2">Описание</label>
+                                <textarea id="description" name="description" rows="4" class="input resize-y min-h-[100px]" placeholder="Дополнительная информация об автомобиле, его состоянии, истории обслуживания..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Step 2: Photos -->
+                <div class="form-step" data-step="2">
+                    <div class="card p-8">
+                        <h2 class="text-2xl font-semibold text-secondary-900 mb-6">Фотографии автомобиля</h2>
+                        <p class="text-gray-600 mb-6">Добавьте качественные фотографии вашего автомобиля. Объявления с фотографиями получают в 5 раз больше откликов.</p>
+                        
+                        <!-- Photo Upload Area -->
+                        <div class="photo-upload-area border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-primary-500 transition-colors duration-200" id="photoUploadArea">
+                            <div class="max-w-md mx-auto">
+                                <i class="fas fa-cloud-upload-alt text-4xl text-gray-400 mb-4"></i>
+                                <h3 class="text-lg font-medium text-secondary-900 mb-2">Загрузите фотографии</h3>
+                                <p class="text-gray-600 mb-4">Перетащите файлы сюда или нажмите для выбора</p>
+                                <button type="button" class="btn btn-outline" onclick="document.getElementById('photoInput').click()">
+                                    <i class="fas fa-plus mr-2"></i>
+                                    Выбрать файлы
+                                </button>
+                                <input type="file" id="photoInput" accept="image/*" multiple class="hidden">
+                                <div class="text-xs text-gray-500 mt-4">
+                                    Поддерживаемые форматы: JPG, PNG, WebP. Максимум 10 фотографий.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Photo Preview Grid -->
+                        <div id="photoPreviewGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mt-6 hidden">
+                            <!-- Photos will be inserted here by JavaScript -->
+                        </div>
+                        
+                        <!-- Photo Tips -->
+                        <div class="mt-8 bg-blue-50 rounded-lg p-6">
+                            <h4 class="font-semibold text-blue-900 mb-3">
+                                <i class="fas fa-lightbulb mr-2"></i>
+                                Советы для лучших фотографий
+                            </h4>
+                            <ul class="text-sm text-blue-800 space-y-1">
+                                <li>• Фотографируйте в хорошем освещении (лучше днем)</li>
+                                <li>• Сделайте фото со всех сторон: спереди, сзади, сбоку</li>
+                                <li>• Обязательно сфотографируйте салон и приборную панель</li>
+                                <li>• Покажите любые повреждения или особенности</li>
+                                <li>• Первое фото станет главным в объявлении</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Step 3: Contact Information -->
+                <div class="form-step" data-step="3">
+                    <div class="card p-8">
+                        <h2 class="text-2xl font-semibold text-secondary-900 mb-6">Контактная информация</h2>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Seller Type -->
+                            <div class="form-group md:col-span-2">
+                                <label class="block text-sm font-medium text-secondary-700 mb-3">Тип продавца <span class="text-red-500">*</span></label>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <label class="relative cursor-pointer">
+                                        <input type="radio" name="sellerType" value="individual" class="sr-only" required>
+                                        <div class="seller-type-card p-4 border-2 border-gray-200 rounded-lg hover:border-primary-500 transition-colors duration-200">
+                                            <div class="flex items-center gap-3">
+                                                <i class="fas fa-user text-2xl text-gray-400"></i>
+                                                <div>
+                                                    <div class="font-semibold text-secondary-900">Частное лицо</div>
+                                                    <div class="text-sm text-gray-600">Продаю собственный автомобиль</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </label>
+                                    <label class="relative cursor-pointer">
+                                        <input type="radio" name="sellerType" value="dealer" class="sr-only" required>
+                                        <div class="seller-type-card p-4 border-2 border-gray-200 rounded-lg hover:border-primary-500 transition-colors duration-200">
+                                            <div class="flex items-center gap-3">
+                                                <i class="fas fa-building text-2xl text-gray-400"></i>
+                                                <div>
+                                                    <div class="font-semibold text-secondary-900">Дилер</div>
+                                                    <div class="text-sm text-gray-600">Автосалон или дилерский центр</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <!-- Name -->
+                            <div class="form-group">
+                                <label for="sellerName" class="block text-sm font-medium text-secondary-700 mb-2">Имя <span class="text-red-500">*</span></label>
+                                <input type="text" id="sellerName" name="sellerName" required class="input" placeholder="Ваше имя">
+                            </div>
+                            
+                            <!-- Phone -->
+                            <div class="form-group">
+                                <label for="phone" class="block text-sm font-medium text-secondary-700 mb-2">Телефон <span class="text-red-500">*</span></label>
+                                <input type="tel" id="phone" name="phone" required class="input" placeholder="+7 (777) 123-45-67">
+                            </div>
+                            
+                            <!-- Email -->
+                            <div class="form-group">
+                                <label for="email" class="block text-sm font-medium text-secondary-700 mb-2">Email</label>
+                                <input type="email" id="email" name="email" class="input" placeholder="your@email.com">
+                            </div>
+                            
+                            <!-- Location -->
+                            <div class="form-group">
+                                <label for="location" class="block text-sm font-medium text-secondary-700 mb-2">Город <span class="text-red-500">*</span></label>
+                                <select id="location" name="location" required class="input appearance-none bg-white">
+                                    <option value="">Выберите город</option>
+                                    <option value="almaty">Алматы</option>
+                                    <option value="nur-sultan">Нур-Султан</option>
+                                    <option value="shymkent">Шымкент</option>
+                                    <option value="aktobe">Актобе</option>
+                                    <option value="taraz">Тараз</option>
+                                    <option value="pavlodar">Павлодар</option>
+                                    <option value="ust-kamenogorsk">Усть-Каменогорск</option>
+                                    <option value="karaganda">Караганда</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <!-- Additional options -->
+                        <div class="mt-8 space-y-4">
+                            <h3 class="text-lg font-semibold text-secondary-900">Дополнительные опции</h3>
+                            <div class="space-y-3">
+                                <label class="flex items-center gap-3 cursor-pointer">
+                                    <input type="checkbox" name="options[]" value="urgent" class="rounded border-gray-300 text-primary-600 focus:ring-primary-500">
+                                    <div class="flex-1">
+                                        <div class="font-medium text-secondary-900">Срочная продажа</div>
+                                        <div class="text-sm text-gray-600">Выделить объявление как срочное (+500 ₸)</div>
+                                    </div>
+                                </label>
+                                <label class="flex items-center gap-3 cursor-pointer">
+                                    <input type="checkbox" name="options[]" value="top" class="rounded border-gray-300 text-primary-600 focus:ring-primary-500">
+                                    <div class="flex-1">
+                                        <div class="font-medium text-secondary-900">ТОП объявление</div>
+                                        <div class="text-sm text-gray-600">Показ в топе результатов поиска (+2000 ₸/неделя)</div>
+                                    </div>
+                                </label>
+                                <label class="flex items-center gap-3 cursor-pointer">
+                                    <input type="checkbox" name="options[]" value="social" class="rounded border-gray-300 text-primary-600 focus:ring-primary-500">
+                                    <div class="flex-1">
+                                        <div class="font-medium text-secondary-900">Публикация в соцсетях</div>
+                                        <div class="text-sm text-gray-600">Автоматическая публикация в Instagram и Facebook (+1000 ₸)</div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- Terms -->
+                        <div class="mt-8 pt-6 border-t border-gray-200">
+                            <label class="flex items-start gap-3 cursor-pointer">
+                                <input type="checkbox" id="terms" name="terms" required class="mt-1 rounded border-gray-300 text-primary-600 focus:ring-primary-500">
+                                <div class="text-sm text-gray-700">
+                                    Я соглашаюсь с <a href="#" class="text-primary-600 hover:text-primary-700">условиями использования</a> и <a href="#" class="text-primary-600 hover:text-primary-700">политикой конфиденциальности</a>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Navigation Buttons -->
+                <div class="flex items-center justify-between pt-6">
+                    <button type="button" id="prevStepBtn" class="btn btn-outline hidden">
+                        <i class="fas fa-chevron-left mr-2"></i>
+                        Назад
+                    </button>
+                    <div class="flex-1"></div>
+                    <button type="button" id="nextStepBtn" class="btn btn-primary">
+                        Далее
+                        <i class="fas fa-chevron-right ml-2"></i>
+                    </button>
+                    <button type="submit" id="submitBtn" class="btn btn-primary hidden">
+                        <i class="fas fa-check mr-2"></i>
+                        Опубликовать объявление
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3 class="text-white font-semibold mb-4">АвтоМаркет</h3>
+                <p class="text-gray-300">Маркет-плейс автомобилей, мото- и спецтехники в Казахстане</p>
+            </div>
+            <div class="footer-section">
+                <h4 class="text-white font-semibold mb-4">Покупателям</h4>
+                <ul class="space-y-2">
+                    <li><a href="how-it-works.html" class="text-gray-300 hover:text-white transition-colors duration-200">Как это работает</a></li>
+                    <li><a href="catalog-tailwind.html" class="text-gray-300 hover:text-white transition-colors duration-200">Каталог</a></li>
+                    <li><a href="dealers.html" class="text-gray-300 hover:text-white transition-colors duration-200">Дилеры</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4 class="text-white font-semibold mb-4">Продавцам</h4>
+                <ul class="space-y-2">
+                    <li><a href="add-car-tailwind.html" class="text-gray-300 hover:text-white transition-colors duration-200">Разместить объявление</a></li>
+                    <li><a href="register.html" class="text-gray-300 hover:text-white transition-colors duration-200">Регистрация</a></li>
+                    <li><a href="login.html" class="text-gray-300 hover:text-white transition-colors duration-200">Вход</a></li>
+                    <li><a href="dealers.html" class="text-gray-300 hover:text-white transition-colors duration-200">Для дилеров</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4 class="text-white font-semibold mb-4">Контакты</h4>
+                <ul class="space-y-2">
+                    <li class="flex items-center gap-2">
+                        <i class="fas fa-phone w-4"></i>
+                        <span class="text-gray-300">+7 (777) 123-45-67</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <i class="fas fa-envelope w-4"></i>
+                        <span class="text-gray-300">info@automarket.kz</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container-constrained">
+                <p class="text-center text-gray-400">&copy; 2024 АвтоМаркет. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <style>
+        /* Step styles */
+        .step {
+            @apply flex flex-col items-center gap-2 text-center;
+        }
+        
+        .step-number {
+            @apply w-10 h-10 rounded-full bg-gray-200 text-gray-600 flex items-center justify-center font-semibold text-sm;
+        }
+        
+        .step-label {
+            @apply text-xs text-gray-600 font-medium;
+        }
+        
+        .step-active .step-number {
+            @apply bg-primary-500 text-white;
+        }
+        
+        .step-active .step-label {
+            @apply text-primary-600;
+        }
+        
+        .step-completed .step-number {
+            @apply bg-green-500 text-white;
+        }
+        
+        .step-completed .step-label {
+            @apply text-green-600;
+        }
+        
+        /* Form step styles */
+        .form-step {
+            @apply hidden;
+        }
+        
+        .form-step.active {
+            @apply block;
+        }
+        
+        /* Seller type cards */
+        .seller-type-card {
+            @apply transition-all duration-200;
+        }
+        
+        input[type="radio"]:checked + .seller-type-card {
+            @apply border-primary-500 bg-primary-50;
+        }
+        
+        /* Photo upload styles */
+        .photo-upload-area.dragover {
+            @apply border-primary-500 bg-primary-50;
+        }
+        
+        .photo-preview {
+            @apply relative group;
+        }
+        
+        .photo-preview img {
+            @apply w-full h-32 object-cover rounded-lg;
+        }
+        
+        .photo-preview-actions {
+            @apply absolute inset-0 bg-black bg-opacity-50 rounded-lg flex items-center justify-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200;
+        }
+        
+        .photo-preview-btn {
+            @apply w-8 h-8 bg-white text-gray-700 rounded-full flex items-center justify-center hover:bg-gray-100 transition-colors duration-200;
+        }
+    </style>
+
+    <script>
+        // Form steps management
+        let currentStep = 1;
+        const totalSteps = 3;
+        
+        function showStep(step) {
+            // Hide all steps
+            document.querySelectorAll('.form-step').forEach(stepEl => {
+                stepEl.classList.remove('active');
+            });
+            
+            // Show current step
+            document.querySelector(`.form-step[data-step="${step}"]`).classList.add('active');
+            
+            // Update step indicators
+            document.querySelectorAll('.step').forEach((stepEl, index) => {
+                const stepNumber = index + 1;
+                stepEl.classList.remove('step-active', 'step-completed');
+                
+                if (stepNumber < step) {
+                    stepEl.classList.add('step-completed');
+                } else if (stepNumber === step) {
+                    stepEl.classList.add('step-active');
+                }
+            });
+            
+            // Update navigation buttons
+            const prevBtn = document.getElementById('prevStepBtn');
+            const nextBtn = document.getElementById('nextStepBtn');
+            const submitBtn = document.getElementById('submitBtn');
+            
+            if (step === 1) {
+                prevBtn.classList.add('hidden');
+            } else {
+                prevBtn.classList.remove('hidden');
+            }
+            
+            if (step === totalSteps) {
+                nextBtn.classList.add('hidden');
+                submitBtn.classList.remove('hidden');
+            } else {
+                nextBtn.classList.remove('hidden');
+                submitBtn.classList.add('hidden');
+            }
+            
+            currentStep = step;
+        }
+        
+        // Navigation buttons
+        document.getElementById('nextStepBtn').addEventListener('click', () => {
+            if (validateCurrentStep() && currentStep < totalSteps) {
+                showStep(currentStep + 1);
+            }
+        });
+        
+        document.getElementById('prevStepBtn').addEventListener('click', () => {
+            if (currentStep > 1) {
+                showStep(currentStep - 1);
+            }
+        });
+        
+        // Form validation
+        function validateCurrentStep() {
+            const currentStepEl = document.querySelector(`.form-step[data-step="${currentStep}"]`);
+            const requiredFields = currentStepEl.querySelectorAll('[required]');
+            let isValid = true;
+            
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    field.classList.add('border-red-500');
+                    isValid = false;
+                } else {
+                    field.classList.remove('border-red-500');
+                }
+            });
+            
+            if (!isValid) {
+                showNotification('Пожалуйста, заполните все обязательные поля', 'error');
+            }
+            
+            return isValid;
+        }
+        
+        // Brand/Model dependency
+        const brandModelMap = {
+            bmw: ['X5', 'X3', 'X7', '3 Series', '5 Series', '7 Series'],
+            mercedes: ['C-Class', 'E-Class', 'S-Class', 'GLC', 'GLE', 'GLS'],
+            audi: ['A3', 'A4', 'A6', 'A8', 'Q3', 'Q5', 'Q7', 'Q8'],
+            toyota: ['Camry', 'Corolla', 'RAV4', 'Highlander', 'Land Cruiser', 'Prius'],
+            lexus: ['ES', 'IS', 'LS', 'NX', 'RX', 'LX', 'GX'],
+            volkswagen: ['Golf', 'Passat', 'Tiguan', 'Touareg', 'Polo', 'Jetta'],
+            hyundai: ['Elantra', 'Sonata', 'Tucson', 'Santa Fe', 'Creta', 'Solaris'],
+            kia: ['Rio', 'Cerato', 'Optima', 'Sportage', 'Sorento', 'Seltos'],
+            nissan: ['Sentra', 'Altima', 'Qashqai', 'X-Trail', 'Pathfinder', 'Patrol'],
+            honda: ['Civic', 'Accord', 'CR-V', 'Pilot', 'HR-V', 'Fit']
+        };
+        
+        document.getElementById('brand').addEventListener('change', function() {
+            const modelSelect = document.getElementById('model');
+            const selectedBrand = this.value;
+            
+            // Clear previous options
+            modelSelect.innerHTML = '<option value="">Выберите модель</option>';
+            
+            if (selectedBrand && brandModelMap[selectedBrand]) {
+                modelSelect.disabled = false;
+                brandModelMap[selectedBrand].forEach(model => {
+                    const option = document.createElement('option');
+                    option.value = model.toLowerCase().replace(/\s+/g, '-');
+                    option.textContent = model;
+                    modelSelect.appendChild(option);
+                });
+            } else {
+                modelSelect.disabled = true;
+            }
+        });
+        
+        // Photo upload functionality
+        const photoInput = document.getElementById('photoInput');
+        const photoUploadArea = document.getElementById('photoUploadArea');
+        const photoPreviewGrid = document.getElementById('photoPreviewGrid');
+        let uploadedPhotos = [];
+        
+        // File input change
+        photoInput.addEventListener('change', handlePhotoUpload);
+        
+        // Drag and drop
+        photoUploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            photoUploadArea.classList.add('dragover');
+        });
+        
+        photoUploadArea.addEventListener('dragleave', () => {
+            photoUploadArea.classList.remove('dragover');
+        });
+        
+        photoUploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            photoUploadArea.classList.remove('dragover');
+            
+            const files = Array.from(e.dataTransfer.files);
+            handlePhotoUpload({ target: { files } });
+        });
+        
+        function handlePhotoUpload(event) {
+            const files = Array.from(event.target.files);
+            
+            files.forEach(file => {
+                if (uploadedPhotos.length >= 10) {
+                    showNotification('Максимум 10 фотографий', 'warning');
+                    return;
+                }
+                
+                if (!file.type.startsWith('image/')) {
+                    showNotification('Можно загружать только изображения', 'error');
+                    return;
+                }
+                
+                if (file.size > 5 * 1024 * 1024) {
+                    showNotification('Размер файла не должен превышать 5 МБ', 'error');
+                    return;
+                }
+                
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const photo = {
+                        id: Date.now() + Math.random(),
+                        file: file,
+                        url: e.target.result,
+                        name: file.name
+                    };
+                    
+                    uploadedPhotos.push(photo);
+                    renderPhotoPreview();
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+        
+        function renderPhotoPreview() {
+            if (uploadedPhotos.length === 0) {
+                photoPreviewGrid.classList.add('hidden');
+                return;
+            }
+            
+            photoPreviewGrid.classList.remove('hidden');
+            photoPreviewGrid.innerHTML = '';
+            
+            uploadedPhotos.forEach((photo, index) => {
+                const photoDiv = document.createElement('div');
+                photoDiv.className = 'photo-preview';
+                
+                photoDiv.innerHTML = `
+                    <img src="${photo.url}" alt="${photo.name}">
+                    <div class="photo-preview-actions">
+                        <button type="button" class="photo-preview-btn" onclick="movePhoto(${index}, -1)" ${index === 0 ? 'disabled' : ''}>
+                            <i class="fas fa-chevron-left text-xs"></i>
+                        </button>
+                        <button type="button" class="photo-preview-btn" onclick="removePhoto(${index})">
+                            <i class="fas fa-trash text-xs"></i>
+                        </button>
+                        <button type="button" class="photo-preview-btn" onclick="movePhoto(${index}, 1)" ${index === uploadedPhotos.length - 1 ? 'disabled' : ''}>
+                            <i class="fas fa-chevron-right text-xs"></i>
+                        </button>
+                    </div>
+                    ${index === 0 ? '<div class="absolute -top-2 -left-2 bg-primary-500 text-white text-xs px-2 py-1 rounded-full">Главное</div>' : ''}
+                `;
+                
+                photoPreviewGrid.appendChild(photoDiv);
+            });
+        }
+        
+        function removePhoto(index) {
+            uploadedPhotos.splice(index, 1);
+            renderPhotoPreview();
+        }
+        
+        function movePhoto(index, direction) {
+            const newIndex = index + direction;
+            if (newIndex >= 0 && newIndex < uploadedPhotos.length) {
+                [uploadedPhotos[index], uploadedPhotos[newIndex]] = [uploadedPhotos[newIndex], uploadedPhotos[index]];
+                renderPhotoPreview();
+            }
+        }
+        
+        // Mobile menu
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const mobileNav = document.getElementById('mobileNav');
+            const icon = this.querySelector('i');
+            
+            if (mobileNav.classList.contains('hidden')) {
+                mobileNav.classList.remove('hidden');
+                icon.className = 'fas fa-times text-gray-600';
+            } else {
+                mobileNav.classList.add('hidden');
+                icon.className = 'fas fa-bars text-gray-600';
+            }
+        });
+        
+        // Form submission
+        document.getElementById('carForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (!validateCurrentStep()) {
+                return;
+            }
+            
+            // Show loading state
+            const submitBtn = document.getElementById('submitBtn');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Публикуем...';
+            submitBtn.disabled = true;
+            
+            // Simulate form submission
+            setTimeout(() => {
+                showNotification('Объявление успешно опубликовано!', 'success');
+                
+                // Reset form after a delay
+                setTimeout(() => {
+                    window.location.href = 'catalog-tailwind.html';
+                }, 2000);
+            }, 2000);
+        });
+        
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+        
+        // Initialize form
+        document.addEventListener('DOMContentLoaded', () => {
+            showStep(1);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дилеры - АвтоМаркет</title>
+    <link rel="stylesheet" href="dist/output.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <a href="home-tailwind.html" class="flex items-center gap-2 text-xl font-bold text-secondary-900 hover:text-primary-600 transition-colors duration-200">
+                    <i class="fas fa-car text-primary-500"></i>
+                    <span>Авто-Маркет</span>
+                </a>
+            </div>
+            
+            <nav class="hidden md:flex items-center gap-2">
+                <a href="home-tailwind.html" class="nav-link">Главная</a>
+                <a href="catalog-tailwind.html" class="nav-link">Каталог</a>
+                <a href="dealers-tailwind.html" class="nav-link active">Дилеры</a>
+                <a href="how-it-works.html" class="nav-link">Как это работает</a>
+            </nav>
+            
+            <div class="flex items-center gap-3">
+                <button class="btn-icon">
+                    <i class="fas fa-heart text-gray-600"></i>
+                </button>
+                <a href="login-tailwind.html" class="btn-icon">
+                    <i class="fas fa-user text-gray-600"></i>
+                </a>
+                <a href="add-car-tailwind.html" class="btn btn-primary">
+                    <i class="fas fa-plus mr-2"></i>
+                    Разместить объявление
+                </a>
+                
+                <!-- Mobile menu button -->
+                <button class="md:hidden btn-icon" id="mobileMenuBtn">
+                    <i class="fas fa-bars text-gray-600"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Navigation -->
+        <nav class="md:hidden bg-white border-t border-gray-100 hidden" id="mobileNav">
+            <div class="container-constrained py-4 space-y-2">
+                <a href="home-tailwind.html" class="block nav-link">Главная</a>
+                <a href="catalog-tailwind.html" class="block nav-link">Каталог</a>
+                <a href="dealers-tailwind.html" class="block nav-link active">Дилеры</a>
+                <a href="how-it-works.html" class="block nav-link">Как это работает</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Breadcrumbs -->
+    <div class="breadcrumbs">
+        <div class="container-constrained">
+            <nav class="breadcrumb-nav">
+                <a href="home-tailwind.html">Главная</a>
+                <span class="separator">/</span>
+                <span class="current">Дилеры</span>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-r from-primary-500 to-primary-600 text-white py-16">
+        <div class="container-constrained text-center">
+            <h1 class="text-4xl font-bold mb-4">Официальные дилеры</h1>
+            <p class="text-xl text-primary-100 mb-8 max-w-2xl mx-auto">
+                Найдите надежного дилера в вашем городе. Официальные представители ведущих автомобильных брендов.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center max-w-md mx-auto">
+                <input 
+                    type="text" 
+                    placeholder="Поиск дилера или бренда..." 
+                    class="input text-secondary-900 flex-1"
+                    id="dealerSearch"
+                >
+                <button class="btn bg-white text-primary-600 hover:bg-gray-100 whitespace-nowrap">
+                    <i class="fas fa-search mr-2"></i>
+                    Найти
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filters -->
+    <section class="bg-white border-b border-gray-200 py-6">
+        <div class="container-constrained">
+            <div class="flex flex-col md:flex-row gap-4 items-center">
+                <div class="flex flex-wrap gap-2 flex-1">
+                    <select class="input text-sm min-w-[120px]" id="cityFilter">
+                        <option value="">Все города</option>
+                        <option value="almaty">Алматы</option>
+                        <option value="astana">Астана</option>
+                        <option value="shymkent">Шымкент</option>
+                        <option value="aktobe">Актобе</option>
+                    </select>
+                    <select class="input text-sm min-w-[120px]" id="brandFilter">
+                        <option value="">Все бренды</option>
+                        <option value="toyota">Toyota</option>
+                        <option value="bmw">BMW</option>
+                        <option value="mercedes">Mercedes-Benz</option>
+                        <option value="audi">Audi</option>
+                        <option value="lexus">Lexus</option>
+                    </select>
+                    <select class="input text-sm min-w-[120px]" id="serviceFilter">
+                        <option value="">Все услуги</option>
+                        <option value="new">Новые авто</option>
+                        <option value="used">С пробегом</option>
+                        <option value="service">Сервис</option>
+                        <option value="parts">Запчасти</option>
+                        <option value="credit">Кредитование</option>
+                    </select>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="text-sm text-gray-600">Сортировка:</span>
+                    <select class="input text-sm min-w-[140px]" id="sortFilter">
+                        <option value="rating">По рейтингу</option>
+                        <option value="name">По названию</option>
+                        <option value="reviews">По отзывам</option>
+                        <option value="distance">По расстоянию</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dealers Grid -->
+    <section class="py-8">
+        <div class="container-constrained">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold text-secondary-900">Найдено 24 дилера</h2>
+                <div class="flex items-center gap-2">
+                    <button class="btn-icon" id="gridView" title="Сетка">
+                        <i class="fas fa-th text-primary-600"></i>
+                    </button>
+                    <button class="btn-icon" id="listView" title="Список">
+                        <i class="fas fa-list text-gray-400"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="dealers-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="dealersGrid">
+                <!-- Dealer Card 1 -->
+                <div class="dealer-card card overflow-hidden hover:shadow-xl transition-all duration-300 cursor-pointer group" onclick="openDealerDetails('bmw-almaty')">
+                    <div class="relative h-48 bg-gradient-to-br from-blue-500 to-blue-600">
+                        <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=400&h=300&fit=crop" alt="BMW Almaty" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-black/20"></div>
+                        <div class="absolute top-4 left-4">
+                            <div class="bg-white rounded-lg px-3 py-1 flex items-center gap-2">
+                                <div class="w-6 h-6 bg-blue-600 rounded text-white text-xs font-bold flex items-center justify-center">BMW</div>
+                                <span class="text-sm font-medium text-secondary-900">Официальный дилер</span>
+                            </div>
+                        </div>
+                        <div class="absolute top-4 right-4">
+                            <button class="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-white/30 transition-colors duration-200" onclick="event.stopPropagation(); toggleFavorite(this)">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <h3 class="text-xl font-bold text-white mb-1">BMW Almaty</h3>
+                            <p class="text-blue-100 text-sm">Официальный дилерский центр BMW</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="flex items-center gap-1">
+                                <div class="flex text-yellow-400">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span class="text-sm font-medium text-secondary-900 ml-1">4.9</span>
+                            </div>
+                            <span class="text-sm text-gray-500">(247 отзывов)</span>
+                        </div>
+                        
+                        <div class="space-y-2 mb-4">
+                            <div class="flex items-center gap-2 text-sm text-gray-600">
+                                <i class="fas fa-map-marker-alt w-4"></i>
+                                <span>ул. Сатпаева, 90, Алматы</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-sm text-gray-600">
+                                <i class="fas fa-phone w-4"></i>
+                                <span>+7 (727) 123-45-67</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-sm text-gray-600">
+                                <i class="fas fa-clock w-4"></i>
+                                <span>Открыто: 09:00 - 19:00</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex flex-wrap gap-1 mb-4">
+                            <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded">Новые авто</span>
+                            <span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded">Сервис</span>
+                            <span class="px-2 py-1 bg-purple-100 text-purple-800 text-xs rounded">Запчасти</span>
+                            <span class="px-2 py-1 bg-orange-100 text-orange-800 text-xs rounded">Кредит</span>
+                        </div>
+                        
+                        <div class="flex gap-2">
+                            <button class="btn btn-primary flex-1 text-sm" onclick="event.stopPropagation(); contactDealer('bmw-almaty')">
+                                <i class="fas fa-phone mr-1"></i>
+                                Связаться
+                            </button>
+                            <button class="btn btn-outline text-sm px-3" onclick="event.stopPropagation(); showOnMap('bmw-almaty')">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dealer Card 2 -->
+                <div class="dealer-card card overflow-hidden hover:shadow-xl transition-all duration-300 cursor-pointer group" onclick="openDealerDetails('mercedes-astana')">
+                    <div class="relative h-48 bg-gradient-to-br from-gray-700 to-gray-800">
+                        <img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=400&h=300&fit=crop" alt="Mercedes-Benz Astana" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-black/20"></div>
+                        <div class="absolute top-4 left-4">
+                            <div class="bg-white rounded-lg px-3 py-1 flex items-center gap-2">
+                                <div class="w-6 h-6 bg-gray-800 rounded text-white text-xs font-bold flex items-center justify-center">MB</div>
+                                <span class="text-sm font-medium text-secondary-900">Официальный дилер</span>
+                            </div>
+                        </div>
+                        <div class="absolute top-4 right-4">
+                            <button class="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-white/30 transition-colors duration-200" onclick="event.stopPropagation(); toggleFavorite(this)">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <h3 class="text-xl font-bold text-white mb-1">Mercedes-Benz Astana</h3>
+                            <p class="text-gray-200 text-sm">Официальный дилерский центр Mercedes-Benz</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="flex items-center gap-1">
+                                <div class="flex text-yellow-400">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <span class="text-sm font-medium text-secondary-900 ml-1">4.7</span>
+                            </div>
+                            <span class="text-sm text-gray-500">(189 отзывов)</span>
+                        </div>
+                        
+                        <div class="space-y-2 mb-4">
+                            <div class="flex items-center gap-2 text-sm text-gray-600">
+                                <i class="fas fa-map-marker-alt w-4"></i>
+                                <span>пр. Туран, 45, Астана</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-sm text-gray-600">
+                                <i class="fas fa-phone w-4"></i>
+                                <span>+7 (717) 234-56-78</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-sm text-gray-600">
+                                <i class="fas fa-clock w-4"></i>
+                                <span>Открыто: 09:00 - 18:00</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex flex-wrap gap-1 mb-4">
+                            <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded">Новые авто</span>
+                            <span class="px-2 py-1 bg-gray-100 text-gray-800 text-xs rounded">С пробегом</span>
+                            <span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded">Сервис</span>
+                            <span class="px-2 py-1 bg-orange-100 text-orange-800 text-xs rounded">Кредит</span>
+                        </div>
+                        
+                        <div class="flex gap-2">
+                            <button class="btn btn-primary flex-1 text-sm" onclick="event.stopPropagation(); contactDealer('mercedes-astana')">
+                                <i class="fas fa-phone mr-1"></i>
+                                Связаться
+                            </button>
+                            <button class="btn btn-outline text-sm px-3" onclick="event.stopPropagation(); showOnMap('mercedes-astana')">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dealer Card 3 -->
+                <div class="dealer-card card overflow-hidden hover:shadow-xl transition-all duration-300 cursor-pointer group" onclick="openDealerDetails('toyota-shymkent')">
+                    <div class="relative h-48 bg-gradient-to-br from-red-500 to-red-600">
+                        <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=400&h=300&fit=crop" alt="Toyota Shymkent" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-black/20"></div>
+                        <div class="absolute top-4 left-4">
+                            <div class="bg-white rounded-lg px-3 py-1 flex items-center gap-2">
+                                <div class="w-6 h-6 bg-red-600 rounded text-white text-xs font-bold flex items-center justify-center">T</div>
+                                <span class="text-sm font-medium text-secondary-900">Официальный дилер</span>
+                            </div>
+                        </div>
+                        <div class="absolute top-4 right-4">
+                            <button class="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-white/30 transition-colors duration-200" onclick="event.stopPropagation(); toggleFavorite(this)">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <h3 class="text-xl font-bold text-white mb-1">Toyota Shymkent</h3>
+                            <p class="text-red-100 text-sm">Официальный дилерский центр Toyota</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="flex items-center gap-1">
+                                <div class="flex text-yellow-400">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span class="text-sm font-medium text-secondary-900 ml-1">4.8</span>
+                            </div>
+                            <span class="text-sm text-gray-500">(156 отзывов)</span>
+                        </div>
+                        
+                        <div class="space-y-2 mb-4">
+                            <div class="flex items-center gap-2 text-sm text-gray-600">
+                                <i class="fas fa-map-marker-alt w-4"></i>
+                                <span>ул. Момышулы, 12, Шымкент</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-sm text-gray-600">
+                                <i class="fas fa-phone w-4"></i>
+                                <span>+7 (725) 345-67-89</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-sm text-gray-600">
+                                <i class="fas fa-clock w-4"></i>
+                                <span>Открыто: 08:00 - 20:00</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex flex-wrap gap-1 mb-4">
+                            <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded">Новые авто</span>
+                            <span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded">Сервис</span>
+                            <span class="px-2 py-1 bg-purple-100 text-purple-800 text-xs rounded">Запчасти</span>
+                            <span class="px-2 py-1 bg-yellow-100 text-yellow-800 text-xs rounded">Гарантия</span>
+                        </div>
+                        
+                        <div class="flex gap-2">
+                            <button class="btn btn-primary flex-1 text-sm" onclick="event.stopPropagation(); contactDealer('toyota-shymkent')">
+                                <i class="fas fa-phone mr-1"></i>
+                                Связаться
+                            </button>
+                            <button class="btn btn-outline text-sm px-3" onclick="event.stopPropagation(); showOnMap('toyota-shymkent')">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- More dealer cards... -->
+                <div class="dealer-card card overflow-hidden hover:shadow-xl transition-all duration-300 cursor-pointer group opacity-75">
+                    <div class="relative h-48 bg-gradient-to-br from-purple-500 to-purple-600">
+                        <div class="absolute inset-0 bg-black/20"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="text-center text-white">
+                                <i class="fas fa-plus text-4xl mb-2"></i>
+                                <p class="text-lg font-medium">Еще 21 дилер</p>
+                                <p class="text-sm text-purple-100">Загружаем остальные...</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="animate-pulse space-y-3">
+                            <div class="h-4 bg-gray-200 rounded w-3/4"></div>
+                            <div class="h-3 bg-gray-200 rounded w-1/2"></div>
+                            <div class="h-3 bg-gray-200 rounded w-2/3"></div>
+                            <div class="h-8 bg-gray-200 rounded"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Load More -->
+            <div class="text-center mt-8">
+                <button class="btn btn-outline" id="loadMoreBtn">
+                    <i class="fas fa-chevron-down mr-2"></i>
+                    Показать еще
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="bg-gradient-to-r from-secondary-800 to-secondary-900 text-white py-16">
+        <div class="container-constrained text-center">
+            <h2 class="text-3xl font-bold mb-4">Станьте нашим партнером</h2>
+            <p class="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
+                Присоединяйтесь к сети официальных дилеров АвтоМаркет и получите доступ к миллионам покупателей
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="register-tailwind.html?type=dealer" class="btn bg-white text-secondary-800 hover:bg-gray-100">
+                    <i class="fas fa-handshake mr-2"></i>
+                    Стать дилером
+                </a>
+                <a href="#" class="btn border border-white text-white hover:bg-white hover:text-secondary-800">
+                    <i class="fas fa-info-circle mr-2"></i>
+                    Узнать больше
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3 class="text-white font-semibold mb-4">АвтоМаркет</h3>
+                <p class="text-gray-300">Маркет-плейс автомобилей, мото- и спецтехники в Казахстане</p>
+            </div>
+            <div class="footer-section">
+                <h4 class="text-white font-semibold mb-4">Покупателям</h4>
+                <ul class="space-y-2">
+                    <li><a href="how-it-works.html" class="text-gray-300 hover:text-white transition-colors duration-200">Как это работает</a></li>
+                    <li><a href="catalog-tailwind.html" class="text-gray-300 hover:text-white transition-colors duration-200">Каталог</a></li>
+                    <li><a href="dealers-tailwind.html" class="text-gray-300 hover:text-white transition-colors duration-200">Дилеры</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4 class="text-white font-semibold mb-4">Продавцам</h4>
+                <ul class="space-y-2">
+                    <li><a href="add-car-tailwind.html" class="text-gray-300 hover:text-white transition-colors duration-200">Разместить объявление</a></li>
+                    <li><a href="register-tailwind.html" class="text-gray-300 hover:text-white transition-colors duration-200">Регистрация</a></li>
+                    <li><a href="login-tailwind.html" class="text-gray-300 hover:text-white transition-colors duration-200">Вход</a></li>
+                    <li><a href="dealers-tailwind.html" class="text-gray-300 hover:text-white transition-colors duration-200">Для дилеров</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4 class="text-white font-semibold mb-4">Контакты</h4>
+                <ul class="space-y-2">
+                    <li class="flex items-center gap-2">
+                        <i class="fas fa-phone w-4"></i>
+                        <span class="text-gray-300">+7 (777) 123-45-67</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <i class="fas fa-envelope w-4"></i>
+                        <span class="text-gray-300">info@automarket.kz</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container-constrained">
+                <p class="text-center text-gray-400">&copy; 2024 АвтоМаркет. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const mobileNav = document.getElementById('mobileNav');
+            const icon = this.querySelector('i');
+            
+            if (mobileNav.classList.contains('hidden')) {
+                mobileNav.classList.remove('hidden');
+                icon.className = 'fas fa-times text-gray-600';
+            } else {
+                mobileNav.classList.add('hidden');
+                icon.className = 'fas fa-bars text-gray-600';
+            }
+        });
+
+        // Search functionality
+        document.getElementById('dealerSearch').addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            // Implement search logic here
+            console.log('Searching for:', searchTerm);
+        });
+
+        // Filter functionality
+        const filters = ['cityFilter', 'brandFilter', 'serviceFilter', 'sortFilter'];
+        filters.forEach(filterId => {
+            document.getElementById(filterId).addEventListener('change', function() {
+                console.log(`Filter ${filterId} changed to:`, this.value);
+                // Implement filter logic here
+            });
+        });
+
+        // View toggle
+        document.getElementById('gridView').addEventListener('click', function() {
+            this.querySelector('i').className = 'fas fa-th text-primary-600';
+            document.getElementById('listView').querySelector('i').className = 'fas fa-list text-gray-400';
+            document.getElementById('dealersGrid').className = 'dealers-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6';
+        });
+
+        document.getElementById('listView').addEventListener('click', function() {
+            this.querySelector('i').className = 'fas fa-list text-primary-600';
+            document.getElementById('gridView').querySelector('i').className = 'fas fa-th text-gray-400';
+            document.getElementById('dealersGrid').className = 'dealers-grid grid grid-cols-1 gap-4';
+        });
+
+        // Dealer actions
+        function openDealerDetails(dealerId) {
+            console.log('Opening dealer details for:', dealerId);
+            // Navigate to dealer details page
+            window.location.href = `dealer-details-tailwind.html?id=${dealerId}`;
+        }
+
+        function contactDealer(dealerId) {
+            console.log('Contacting dealer:', dealerId);
+            showNotification('Контакты дилера отображены', 'info');
+        }
+
+        function showOnMap(dealerId) {
+            console.log('Showing dealer on map:', dealerId);
+            showNotification('Показано на карте', 'info');
+        }
+
+        function toggleFavorite(button) {
+            const icon = button.querySelector('i');
+            if (icon.classList.contains('far')) {
+                icon.className = 'fas fa-heart text-red-500';
+                showNotification('Дилер добавлен в избранное', 'success');
+            } else {
+                icon.className = 'far fa-heart';
+                showNotification('Дилер удален из избранного', 'info');
+            }
+        }
+
+        // Load more dealers
+        document.getElementById('loadMoreBtn').addEventListener('click', function() {
+            const btn = this;
+            const originalText = btn.innerHTML;
+            
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Загрузка...';
+            btn.disabled = true;
+            
+            // Simulate loading
+            setTimeout(() => {
+                showNotification('Загружено еще 6 дилеров', 'success');
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }, 1500);
+        });
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

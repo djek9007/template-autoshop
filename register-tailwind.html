@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация - АвтоМаркет</title>
+    <link rel="stylesheet" href="dist/output.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <a href="home-tailwind.html" class="flex items-center gap-2 text-xl font-bold text-secondary-900 hover:text-primary-600 transition-colors duration-200">
+                    <i class="fas fa-car text-primary-500"></i>
+                    <span>Авто-Маркет</span>
+                </a>
+            </div>
+            
+            <nav class="hidden md:flex items-center gap-2">
+                <a href="home-tailwind.html" class="nav-link">Главная</a>
+                <a href="catalog-tailwind.html" class="nav-link">Каталог</a>
+                <a href="dealers.html" class="nav-link">Дилеры</a>
+                <a href="how-it-works.html" class="nav-link">Как это работает</a>
+            </nav>
+            
+            <div class="flex items-center gap-3">
+                <button class="btn-icon">
+                    <i class="fas fa-heart text-gray-600"></i>
+                </button>
+                <a href="login-tailwind.html" class="btn-icon">
+                    <i class="fas fa-user text-gray-600"></i>
+                </a>
+                <a href="add-car-tailwind.html" class="btn btn-primary">
+                    <i class="fas fa-plus mr-2"></i>
+                    Разместить объявление
+                </a>
+                
+                <!-- Mobile menu button -->
+                <button class="md:hidden btn-icon" id="mobileMenuBtn">
+                    <i class="fas fa-bars text-gray-600"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Navigation -->
+        <nav class="md:hidden bg-white border-t border-gray-100 hidden" id="mobileNav">
+            <div class="container-constrained py-4 space-y-2">
+                <a href="home-tailwind.html" class="block nav-link">Главная</a>
+                <a href="catalog-tailwind.html" class="block nav-link">Каталог</a>
+                <a href="dealers.html" class="block nav-link">Дилеры</a>
+                <a href="how-it-works.html" class="block nav-link">Как это работает</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Register Section -->
+    <section class="py-12 px-4">
+        <div class="max-w-2xl mx-auto">
+            <!-- Header -->
+            <div class="text-center mb-8">
+                <div class="mx-auto h-16 w-16 flex items-center justify-center rounded-full bg-primary-100 mb-6">
+                    <i class="fas fa-user-plus text-2xl text-primary-600"></i>
+                </div>
+                <h1 class="text-3xl font-bold text-secondary-900 mb-2">Регистрация</h1>
+                <p class="text-gray-600">Создайте аккаунт для покупки и продажи автомобилей</p>
+            </div>
+
+            <!-- Progress Steps -->
+            <div class="flex items-center justify-center mb-8">
+                <div class="flex items-center gap-4">
+                    <div class="step step-active" data-step="1">
+                        <div class="step-number">1</div>
+                        <div class="step-label">Тип аккаунта</div>
+                    </div>
+                    <div class="w-12 h-px bg-gray-300"></div>
+                    <div class="step" data-step="2">
+                        <div class="step-number">2</div>
+                        <div class="step-label">Личные данные</div>
+                    </div>
+                    <div class="w-12 h-px bg-gray-300"></div>
+                    <div class="step" data-step="3">
+                        <div class="step-number">3</div>
+                        <div class="step-label">Завершение</div>
+                    </div>
+                </div>
+            </div>
+
+            <form id="registerForm" class="space-y-8">
+                <!-- Step 1: User Type Selection -->
+                <div class="form-step active" data-step="1">
+                    <div class="card p-8">
+                        <h2 class="text-xl font-semibold text-secondary-900 mb-6 text-center">Выберите тип аккаунта</h2>
+                        
+                        <div class="grid grid-cols-1 gap-6">
+                            <label class="relative cursor-pointer">
+                                <input type="radio" name="userType" value="individual" class="sr-only" checked>
+                                <div class="user-type-card p-6 border-2 border-gray-200 rounded-xl hover:border-primary-500 transition-all duration-200">
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center">
+                                            <i class="fas fa-user text-2xl text-blue-600"></i>
+                                        </div>
+                                        <div class="flex-1">
+                                            <div class="font-semibold text-secondary-900 text-lg mb-1">Частное лицо</div>
+                                            <div class="text-gray-600 mb-2">Покупка и продажа личных автомобилей</div>
+                                            <ul class="text-sm text-gray-500 space-y-1">
+                                                <li>• Размещение до 3 объявлений бесплатно</li>
+                                                <li>• Просмотр контактов продавцов</li>
+                                                <li>• Создание списка избранного</li>
+                                            </ul>
+                                        </div>
+                                        <div class="w-6 h-6 border-2 border-gray-300 rounded-full relative">
+                                            <div class="radio-dot absolute inset-1 bg-primary-500 rounded-full opacity-100 transition-opacity duration-200"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </label>
+                            
+                            <label class="relative cursor-pointer">
+                                <input type="radio" name="userType" value="dealer" class="sr-only">
+                                <div class="user-type-card p-6 border-2 border-gray-200 rounded-xl hover:border-primary-500 transition-all duration-200">
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center">
+                                            <i class="fas fa-building text-2xl text-purple-600"></i>
+                                        </div>
+                                        <div class="flex-1">
+                                            <div class="font-semibold text-secondary-900 text-lg mb-1">Дилер / Автосалон</div>
+                                            <div class="text-gray-600 mb-2">Профессиональная торговля автомобилями</div>
+                                            <ul class="text-sm text-gray-500 space-y-1">
+                                                <li>• Неограниченное количество объявлений</li>
+                                                <li>• Промо-размещения и реклама</li>
+                                                <li>• Статистика и аналитика</li>
+                                                <li>• Персональный менеджер</li>
+                                            </ul>
+                                        </div>
+                                        <div class="w-6 h-6 border-2 border-gray-300 rounded-full relative">
+                                            <div class="radio-dot absolute inset-1 bg-primary-500 rounded-full opacity-0 transition-opacity duration-200"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Personal Information -->
+                <div class="form-step" data-step="2">
+                    <div class="card p-8">
+                        <h2 class="text-xl font-semibold text-secondary-900 mb-6">Личные данные</h2>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- First Name -->
+                            <div class="form-group">
+                                <label for="firstName" class="block text-sm font-medium text-secondary-700 mb-2">
+                                    Имя <span class="text-red-500">*</span>
+                                </label>
+                                <input 
+                                    type="text" 
+                                    id="firstName" 
+                                    name="firstName" 
+                                    required 
+                                    class="input" 
+                                    placeholder="Введите ваше имя"
+                                    autocomplete="given-name"
+                                >
+                            </div>
+
+                            <!-- Last Name -->
+                            <div class="form-group">
+                                <label for="lastName" class="block text-sm font-medium text-secondary-700 mb-2">
+                                    Фамилия <span class="text-red-500">*</span>
+                                </label>
+                                <input 
+                                    type="text" 
+                                    id="lastName" 
+                                    name="lastName" 
+                                    required 
+                                    class="input" 
+                                    placeholder="Введите вашу фамилию"
+                                    autocomplete="family-name"
+                                >
+                            </div>
+
+                            <!-- Email -->
+                            <div class="form-group">
+                                <label for="email" class="block text-sm font-medium text-secondary-700 mb-2">
+                                    Email <span class="text-red-500">*</span>
+                                </label>
+                                <input 
+                                    type="email" 
+                                    id="email" 
+                                    name="email" 
+                                    required 
+                                    class="input" 
+                                    placeholder="your@email.com"
+                                    autocomplete="email"
+                                >
+                            </div>
+
+                            <!-- Phone -->
+                            <div class="form-group">
+                                <label for="phone" class="block text-sm font-medium text-secondary-700 mb-2">
+                                    Телефон <span class="text-red-500">*</span>
+                                </label>
+                                <input 
+                                    type="tel" 
+                                    id="phone" 
+                                    name="phone" 
+                                    required 
+                                    class="input" 
+                                    placeholder="+7 (777) 123-45-67"
+                                    autocomplete="tel"
+                                >
+                            </div>
+
+                            <!-- City -->
+                            <div class="form-group">
+                                <label for="city" class="block text-sm font-medium text-secondary-700 mb-2">
+                                    Город <span class="text-red-500">*</span>
+                                </label>
+                                <select id="city" name="city" required class="input appearance-none bg-white">
+                                    <option value="">Выберите город</option>
+                                    <option value="almaty">Алматы</option>
+                                    <option value="nur-sultan">Нур-Султан</option>
+                                    <option value="shymkent">Шымкент</option>
+                                    <option value="aktobe">Актобе</option>
+                                    <option value="taraz">Тараз</option>
+                                    <option value="pavlodar">Павлодар</option>
+                                    <option value="ust-kamenogorsk">Усть-Каменогорск</option>
+                                    <option value="karaganda">Караганда</option>
+                                </select>
+                            </div>
+
+                            <!-- Password -->
+                            <div class="form-group">
+                                <label for="password" class="block text-sm font-medium text-secondary-700 mb-2">
+                                    Пароль <span class="text-red-500">*</span>
+                                </label>
+                                <div class="relative">
+                                    <input 
+                                        type="password" 
+                                        id="password" 
+                                        name="password" 
+                                        required 
+                                        class="input pr-10" 
+                                        placeholder="Минимум 8 символов"
+                                        autocomplete="new-password"
+                                        minlength="8"
+                                    >
+                                    <button 
+                                        type="button" 
+                                        class="absolute inset-y-0 right-0 pr-3 flex items-center"
+                                        id="togglePassword"
+                                    >
+                                        <i class="fas fa-eye text-gray-400 hover:text-gray-600 transition-colors duration-200"></i>
+                                    </button>
+                                </div>
+                                <div class="mt-2">
+                                    <div class="text-xs text-gray-500">Пароль должен содержать:</div>
+                                    <ul class="text-xs text-gray-500 mt-1 space-y-1">
+                                        <li id="lengthCheck" class="flex items-center gap-1">
+                                            <i class="fas fa-times text-red-500"></i>
+                                            Минимум 8 символов
+                                        </li>
+                                        <li id="upperCheck" class="flex items-center gap-1">
+                                            <i class="fas fa-times text-red-500"></i>
+                                            Одну заглавную букву
+                                        </li>
+                                        <li id="numberCheck" class="flex items-center gap-1">
+                                            <i class="fas fa-times text-red-500"></i>
+                                            Одну цифру
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Company Info (only for dealers) -->
+                        <div id="companyInfo" class="mt-8 p-6 bg-gray-50 rounded-lg hidden">
+                            <h3 class="text-lg font-semibold text-secondary-900 mb-4">Информация о компании</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="form-group">
+                                    <label for="companyName" class="block text-sm font-medium text-secondary-700 mb-2">
+                                        Название компании <span class="text-red-500">*</span>
+                                    </label>
+                                    <input 
+                                        type="text" 
+                                        id="companyName" 
+                                        name="companyName" 
+                                        class="input" 
+                                        placeholder="ООО Автосалон"
+                                    >
+                                </div>
+                                <div class="form-group">
+                                    <label for="bin" class="block text-sm font-medium text-secondary-700 mb-2">
+                                        БИН <span class="text-red-500">*</span>
+                                    </label>
+                                    <input 
+                                        type="text" 
+                                        id="bin" 
+                                        name="bin" 
+                                        class="input" 
+                                        placeholder="123456789012"
+                                    >
+                                </div>
+                                <div class="form-group md:col-span-2">
+                                    <label for="address" class="block text-sm font-medium text-secondary-700 mb-2">
+                                        Адрес
+                                    </label>
+                                    <input 
+                                        type="text" 
+                                        id="address" 
+                                        name="address" 
+                                        class="input" 
+                                        placeholder="ул. Примерная, д. 123"
+                                    >
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Terms and Privacy -->
+                        <div class="mt-8 space-y-4">
+                            <label class="flex items-start gap-3 cursor-pointer">
+                                <input type="checkbox" name="terms" required class="mt-1 rounded border-gray-300 text-primary-600 focus:ring-primary-500">
+                                <div class="text-sm text-gray-700">
+                                    Я соглашаюсь с <a href="#" class="text-primary-600 hover:text-primary-700 font-medium">условиями использования</a> и <a href="#" class="text-primary-600 hover:text-primary-700 font-medium">политикой конфиденциальности</a>
+                                </div>
+                            </label>
+                            <label class="flex items-start gap-3 cursor-pointer">
+                                <input type="checkbox" name="newsletter" class="mt-1 rounded border-gray-300 text-primary-600 focus:ring-primary-500">
+                                <div class="text-sm text-gray-700">
+                                    Получать новости и специальные предложения по email
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Confirmation -->
+                <div class="form-step" data-step="3">
+                    <div class="card p-8 text-center">
+                        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-check text-2xl text-green-600"></i>
+                        </div>
+                        <h2 class="text-2xl font-semibold text-secondary-900 mb-4">Регистрация завершена!</h2>
+                        <p class="text-gray-600 mb-6">На ваш email отправлено письмо с подтверждением. Пожалуйста, перейдите по ссылке в письме для активации аккаунта.</p>
+                        
+                        <div class="space-y-4">
+                            <a href="login-tailwind.html" class="btn btn-primary w-full md:w-auto">
+                                <i class="fas fa-sign-in-alt mr-2"></i>
+                                Войти в систему
+                            </a>
+                            <div class="text-sm text-gray-500">
+                                Не получили письмо? <a href="#" class="text-primary-600 hover:text-primary-700 font-medium">Отправить повторно</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Buttons -->
+                <div class="flex items-center justify-between pt-6">
+                    <button type="button" id="prevStepBtn" class="btn btn-outline hidden">
+                        <i class="fas fa-chevron-left mr-2"></i>
+                        Назад
+                    </button>
+                    <div class="flex-1"></div>
+                    <button type="button" id="nextStepBtn" class="btn btn-primary">
+                        Далее
+                        <i class="fas fa-chevron-right ml-2"></i>
+                    </button>
+                    <button type="submit" id="submitBtn" class="btn btn-primary hidden">
+                        <i class="fas fa-user-plus mr-2"></i>
+                        Зарегистрироваться
+                    </button>
+                </div>
+            </form>
+
+            <!-- Login Link -->
+            <div class="text-center mt-8">
+                <p class="text-sm text-gray-600">
+                    Уже есть аккаунт? 
+                    <a href="login-tailwind.html" class="font-medium text-primary-600 hover:text-primary-700">
+                        Войти в систему
+                    </a>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3 class="text-white font-semibold mb-4">АвтоМаркет</h3>
+                <p class="text-gray-300">Маркет-плейс автомобилей, мото- и спецтехники в Казахстане</p>
+            </div>
+            <div class="footer-section">
+                <h4 class="text-white font-semibold mb-4">Покупателям</h4>
+                <ul class="space-y-2">
+                    <li><a href="how-it-works.html" class="text-gray-300 hover:text-white transition-colors duration-200">Как это работает</a></li>
+                    <li><a href="catalog-tailwind.html" class="text-gray-300 hover:text-white transition-colors duration-200">Каталог</a></li>
+                    <li><a href="dealers.html" class="text-gray-300 hover:text-white transition-colors duration-200">Дилеры</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4 class="text-white font-semibold mb-4">Продавцам</h4>
+                <ul class="space-y-2">
+                    <li><a href="add-car-tailwind.html" class="text-gray-300 hover:text-white transition-colors duration-200">Разместить объявление</a></li>
+                    <li><a href="register-tailwind.html" class="text-gray-300 hover:text-white transition-colors duration-200">Регистрация</a></li>
+                    <li><a href="login-tailwind.html" class="text-gray-300 hover:text-white transition-colors duration-200">Вход</a></li>
+                    <li><a href="dealers.html" class="text-gray-300 hover:text-white transition-colors duration-200">Для дилеров</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4 class="text-white font-semibold mb-4">Контакты</h4>
+                <ul class="space-y-2">
+                    <li class="flex items-center gap-2">
+                        <i class="fas fa-phone w-4"></i>
+                        <span class="text-gray-300">+7 (777) 123-45-67</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <i class="fas fa-envelope w-4"></i>
+                        <span class="text-gray-300">info@automarket.kz</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container-constrained">
+                <p class="text-center text-gray-400">&copy; 2024 АвтоМаркет. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <style>
+        /* Step styles */
+        .step {
+            @apply flex flex-col items-center gap-2 text-center;
+        }
+        
+        .step-number {
+            @apply w-10 h-10 rounded-full bg-gray-200 text-gray-600 flex items-center justify-center font-semibold text-sm;
+        }
+        
+        .step-label {
+            @apply text-xs text-gray-600 font-medium;
+        }
+        
+        .step-active .step-number {
+            @apply bg-primary-500 text-white;
+        }
+        
+        .step-active .step-label {
+            @apply text-primary-600;
+        }
+        
+        .step-completed .step-number {
+            @apply bg-green-500 text-white;
+        }
+        
+        .step-completed .step-label {
+            @apply text-green-600;
+        }
+        
+        /* Form step styles */
+        .form-step {
+            @apply hidden;
+        }
+        
+        .form-step.active {
+            @apply block;
+        }
+        
+        /* User type cards */
+        input[type="radio"]:checked + .user-type-card {
+            @apply border-primary-500 bg-primary-50;
+        }
+        
+        input[type="radio"]:checked + .user-type-card .radio-dot {
+            @apply opacity-100;
+        }
+        
+        input[type="radio"]:not(:checked) + .user-type-card .radio-dot {
+            @apply opacity-0;
+        }
+        
+        /* Password validation styles */
+        .valid-check i {
+            @apply text-green-500;
+        }
+        
+        .invalid-check i {
+            @apply text-red-500;
+        }
+    </style>
+
+    <script>
+        // Form steps management
+        let currentStep = 1;
+        const totalSteps = 3;
+        
+        function showStep(step) {
+            // Hide all steps
+            document.querySelectorAll('.form-step').forEach(stepEl => {
+                stepEl.classList.remove('active');
+            });
+            
+            // Show current step
+            document.querySelector(`.form-step[data-step="${step}"]`).classList.add('active');
+            
+            // Update step indicators
+            document.querySelectorAll('.step').forEach((stepEl, index) => {
+                const stepNumber = index + 1;
+                stepEl.classList.remove('step-active', 'step-completed');
+                
+                if (stepNumber < step) {
+                    stepEl.classList.add('step-completed');
+                } else if (stepNumber === step) {
+                    stepEl.classList.add('step-active');
+                }
+            });
+            
+            // Update navigation buttons
+            const prevBtn = document.getElementById('prevStepBtn');
+            const nextBtn = document.getElementById('nextStepBtn');
+            const submitBtn = document.getElementById('submitBtn');
+            
+            if (step === 1) {
+                prevBtn.classList.add('hidden');
+            } else {
+                prevBtn.classList.remove('hidden');
+            }
+            
+            if (step === 2) {
+                nextBtn.classList.remove('hidden');
+                submitBtn.classList.add('hidden');
+            } else if (step === 3) {
+                nextBtn.classList.add('hidden');
+                submitBtn.classList.add('hidden');
+            } else {
+                nextBtn.classList.remove('hidden');
+                submitBtn.classList.add('hidden');
+            }
+            
+            if (step === 2) {
+                nextBtn.innerHTML = '<i class="fas fa-user-plus mr-2"></i>Зарегистрироваться';
+            } else {
+                nextBtn.innerHTML = 'Далее<i class="fas fa-chevron-right ml-2"></i>';
+            }
+            
+            currentStep = step;
+        }
+        
+        // Navigation buttons
+        document.getElementById('nextStepBtn').addEventListener('click', () => {
+            if (currentStep === 2) {
+                // Submit form on step 2
+                submitForm();
+            } else if (validateCurrentStep() && currentStep < totalSteps) {
+                showStep(currentStep + 1);
+            }
+        });
+        
+        document.getElementById('prevStepBtn').addEventListener('click', () => {
+            if (currentStep > 1) {
+                showStep(currentStep - 1);
+            }
+        });
+        
+        // User type selection
+        const userTypeInputs = document.querySelectorAll('input[name="userType"]');
+        userTypeInputs.forEach(input => {
+            input.addEventListener('change', function() {
+                const companyInfo = document.getElementById('companyInfo');
+                const companyInputs = companyInfo.querySelectorAll('input');
+                
+                if (this.value === 'dealer') {
+                    companyInfo.classList.remove('hidden');
+                    companyInputs.forEach(input => input.required = true);
+                } else {
+                    companyInfo.classList.add('hidden');
+                    companyInputs.forEach(input => {
+                        input.required = false;
+                        input.value = '';
+                    });
+                }
+            });
+        });
+        
+        // Password validation
+        const passwordInput = document.getElementById('password');
+        const lengthCheck = document.getElementById('lengthCheck');
+        const upperCheck = document.getElementById('upperCheck');
+        const numberCheck = document.getElementById('numberCheck');
+        
+        passwordInput.addEventListener('input', function() {
+            const password = this.value;
+            
+            // Length check
+            if (password.length >= 8) {
+                lengthCheck.className = 'flex items-center gap-1 valid-check';
+                lengthCheck.querySelector('i').className = 'fas fa-check text-green-500';
+            } else {
+                lengthCheck.className = 'flex items-center gap-1 invalid-check';
+                lengthCheck.querySelector('i').className = 'fas fa-times text-red-500';
+            }
+            
+            // Uppercase check
+            if (/[A-Z]/.test(password)) {
+                upperCheck.className = 'flex items-center gap-1 valid-check';
+                upperCheck.querySelector('i').className = 'fas fa-check text-green-500';
+            } else {
+                upperCheck.className = 'flex items-center gap-1 invalid-check';
+                upperCheck.querySelector('i').className = 'fas fa-times text-red-500';
+            }
+            
+            // Number check
+            if (/\d/.test(password)) {
+                numberCheck.className = 'flex items-center gap-1 valid-check';
+                numberCheck.querySelector('i').className = 'fas fa-check text-green-500';
+            } else {
+                numberCheck.className = 'flex items-center gap-1 invalid-check';
+                numberCheck.querySelector('i').className = 'fas fa-times text-red-500';
+            }
+        });
+        
+        // Password visibility toggle
+        document.getElementById('togglePassword').addEventListener('click', function() {
+            const passwordInput = document.getElementById('password');
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            
+            const icon = this.querySelector('i');
+            if (type === 'password') {
+                icon.className = 'fas fa-eye text-gray-400 hover:text-gray-600 transition-colors duration-200';
+            } else {
+                icon.className = 'fas fa-eye-slash text-gray-400 hover:text-gray-600 transition-colors duration-200';
+            }
+        });
+        
+        // Form validation
+        function validateCurrentStep() {
+            const currentStepEl = document.querySelector(`.form-step[data-step="${currentStep}"]`);
+            const requiredFields = currentStepEl.querySelectorAll('[required]');
+            let isValid = true;
+            
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    field.classList.add('border-red-500');
+                    isValid = false;
+                } else {
+                    field.classList.remove('border-red-500');
+                }
+            });
+            
+            if (currentStep === 2) {
+                // Additional validation for step 2
+                const email = document.getElementById('email').value;
+                const phone = document.getElementById('phone').value;
+                const password = document.getElementById('password').value;
+                
+                if (email && !validateEmail(email)) {
+                    document.getElementById('email').classList.add('border-red-500');
+                    showNotification('Введите корректный email', 'error');
+                    isValid = false;
+                }
+                
+                if (phone && !validatePhone(phone)) {
+                    document.getElementById('phone').classList.add('border-red-500');
+                    showNotification('Введите корректный номер телефона', 'error');
+                    isValid = false;
+                }
+                
+                if (password && !validatePassword(password)) {
+                    document.getElementById('password').classList.add('border-red-500');
+                    showNotification('Пароль не соответствует требованиям', 'error');
+                    isValid = false;
+                }
+            }
+            
+            if (!isValid) {
+                showNotification('Пожалуйста, заполните все обязательные поля', 'error');
+            }
+            
+            return isValid;
+        }
+        
+        function validateEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+        
+        function validatePhone(phone) {
+            const phoneRegex = /^\+?[7|8][\s\-]?\(?[\d]{3}\)?\s?[\d]{3}[\s\-]?[\d]{2}[\s\-]?[\d]{2}$/;
+            return phoneRegex.test(phone);
+        }
+        
+        function validatePassword(password) {
+            return password.length >= 8 && /[A-Z]/.test(password) && /\d/.test(password);
+        }
+        
+        // Form submission
+        function submitForm() {
+            if (!validateCurrentStep()) {
+                return;
+            }
+            
+            const nextBtn = document.getElementById('nextStepBtn');
+            const originalText = nextBtn.innerHTML;
+            
+            nextBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Регистрация...';
+            nextBtn.disabled = true;
+            
+            // Simulate registration process
+            setTimeout(() => {
+                showStep(3);
+                
+                const userType = document.querySelector('input[name="userType"]:checked').value;
+                const firstName = document.getElementById('firstName').value;
+                
+                showNotification(`Добро пожаловать, ${firstName}! Регистрация завершена.`, 'success');
+            }, 2000);
+        }
+        
+        // Mobile menu
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const mobileNav = document.getElementById('mobileNav');
+            const icon = this.querySelector('i');
+            
+            if (mobileNav.classList.contains('hidden')) {
+                mobileNav.classList.remove('hidden');
+                icon.className = 'fas fa-times text-gray-600';
+            } else {
+                mobileNav.classList.add('hidden');
+                icon.className = 'fas fa-bars text-gray-600';
+            }
+        });
+        
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+        
+        // Initialize form
+        document.addEventListener('DOMContentLoaded', () => {
+            showStep(1);
+        });
+    </script>
+</body>
+</html>

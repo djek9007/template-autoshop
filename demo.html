@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Демонстрация миграции на Tailwind CSS - АвтоМаркет</title>
+    <link rel="stylesheet" href="dist/output.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-lg">
+        <div class="container-constrained flex items-center justify-between h-16">
+            <div class="flex items-center gap-2 text-xl font-bold text-secondary-900">
+                <i class="fas fa-car text-primary-500"></i>
+                <span>АвтоМаркет - Демо</span>
+            </div>
+            <div class="text-sm text-gray-600">
+                Сравнение версий: CSS vs Tailwind
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-r from-primary-500 to-primary-600 text-white py-16">
+        <div class="container-constrained text-center">
+            <h1 class="text-4xl font-bold mb-6">🚀 Миграция завершена!</h1>
+            <p class="text-xl text-primary-100 mb-8 max-w-3xl mx-auto">
+                Проект полностью мигрирован на Tailwind CSS. Все 9 ключевых страниц конвертированы с улучшенной производительностью и современным дизайном.
+            </p>
+            <div class="flex flex-wrap gap-4 justify-center">
+                <a href="home-tailwind.html" class="btn bg-white text-primary-600 hover:bg-gray-100">
+                    <i class="fas fa-rocket mr-2"></i>
+                    Новая версия (Tailwind)
+                </a>
+                <a href="home.html" class="btn border border-white text-white hover:bg-white hover:text-primary-600">
+                    <i class="fas fa-eye mr-2"></i>
+                    Старая версия (CSS)
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison -->
+    <section class="py-16">
+        <div class="container-constrained">
+            <h2 class="text-3xl font-bold text-center text-secondary-900 mb-12">Сравнение страниц</h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Page 1: Home -->
+                <div class="card p-6">
+                    <h3 class="text-xl font-semibold text-secondary-900 mb-4">🏠 Главная страница</h3>
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <div class="text-center">
+                            <div class="bg-gray-100 rounded-lg p-4 mb-3">
+                                <i class="fas fa-code text-3xl text-gray-400"></i>
+                            </div>
+                            <div class="text-sm font-medium text-gray-700">CSS версия</div>
+                            <div class="text-xs text-gray-500">styles-unified.css</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="bg-primary-100 rounded-lg p-4 mb-3">
+                                <i class="fas fa-wind text-3xl text-primary-500"></i>
+                            </div>
+                            <div class="text-sm font-medium text-primary-700">Tailwind версия</div>
+                            <div class="text-xs text-gray-500">utility-first</div>
+                        </div>
+                    </div>
+                    <div class="flex gap-2">
+                        <a href="legacy_files/home.html" class="btn btn-outline flex-1 text-sm">
+                            <i class="fas fa-external-link-alt mr-1"></i>
+                            Старая
+                        </a>
+                        <a href="home-tailwind.html" class="btn btn-primary flex-1 text-sm">
+                            <i class="fas fa-sparkles mr-1"></i>
+                            Новая
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Page 2: Catalog -->
+                <div class="card p-6">
+                    <h3 class="text-xl font-semibold text-secondary-900 mb-4">📋 Каталог</h3>
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <div class="text-center">
+                            <div class="bg-gray-100 rounded-lg p-4 mb-3">
+                                <i class="fas fa-list text-3xl text-gray-400"></i>
+                            </div>
+                            <div class="text-sm font-medium text-gray-700">CSS версия</div>
+                            <div class="text-xs text-gray-500">Статичная галерея</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="bg-primary-100 rounded-lg p-4 mb-3">
+                                <i class="fas fa-images text-3xl text-primary-500"></i>
+                            </div>
+                            <div class="text-sm font-medium text-primary-700">Tailwind версия</div>
+                            <div class="text-xs text-gray-500">Интерактивная галерея</div>
+                        </div>
+                    </div>
+                    <div class="flex gap-2">
+                        <a href="legacy_files/catalog.html" class="btn btn-outline flex-1 text-sm">
+                            <i class="fas fa-external-link-alt mr-1"></i>
+                            Старая
+                        </a>
+                        <a href="catalog-tailwind.html" class="btn btn-primary flex-1 text-sm">
+                            <i class="fas fa-sparkles mr-1"></i>
+                            Новая
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Page 3: Car Details -->
+                <div class="card p-6">
+                    <h3 class="text-xl font-semibold text-secondary-900 mb-4">🚗 Детали автомобиля</h3>
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <div class="text-center">
+                            <div class="bg-gray-100 rounded-lg p-4 mb-3">
+                                <i class="fas fa-image text-3xl text-gray-400"></i>
+                            </div>
+                            <div class="text-sm font-medium text-gray-700">CSS версия</div>
+                            <div class="text-xs text-gray-500">Базовый просмотр</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="bg-primary-100 rounded-lg p-4 mb-3">
+                                <i class="fas fa-camera text-3xl text-primary-500"></i>
+                            </div>
+                            <div class="text-sm font-medium text-primary-700">Tailwind версия</div>
+                            <div class="text-xs text-gray-500">Полноэкранная галерея</div>
+                        </div>
+                    </div>
+                    <div class="flex gap-2">
+                        <a href="legacy_files/car-details.html" class="btn btn-outline flex-1 text-sm">
+                            <i class="fas fa-external-link-alt mr-1"></i>
+                            Старая
+                        </a>
+                        <a href="car-details-tailwind.html" class="btn btn-primary flex-1 text-sm">
+                            <i class="fas fa-sparkles mr-1"></i>
+                            Новая
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Page 4: Add Car -->
+                <div class="card p-6">
+                    <h3 class="text-xl font-semibold text-secondary-900 mb-4">➕ Добавить автомобиль</h3>
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <div class="text-center">
+                            <div class="bg-gray-100 rounded-lg p-4 mb-3">
+                                <i class="fas fa-edit text-3xl text-gray-400"></i>
+                            </div>
+                            <div class="text-sm font-medium text-gray-700">CSS версия</div>
+                            <div class="text-xs text-gray-500">Одна страница</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="bg-primary-100 rounded-lg p-4 mb-3">
+                                <i class="fas fa-magic text-3xl text-primary-500"></i>
+                            </div>
+                            <div class="text-sm font-medium text-primary-700">Tailwind версия</div>
+                            <div class="text-xs text-gray-500">Многошаговая форма</div>
+                        </div>
+                    </div>
+                    <div class="flex gap-2">
+                        <a href="legacy_files/add_car_improved.html" class="btn btn-outline flex-1 text-sm">
+                            <i class="fas fa-external-link-alt mr-1"></i>
+                            Старая
+                        </a>
+                        <a href="add-car-tailwind.html" class="btn btn-primary flex-1 text-sm">
+                            <i class="fas fa-sparkles mr-1"></i>
+                            Новая
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Page 5: Login -->
+                <div class="card p-6">
+                    <h3 class="text-xl font-semibold text-secondary-900 mb-4">🔐 Авторизация</h3>
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <div class="text-center">
+                            <div class="bg-gray-100 rounded-lg p-4 mb-3">
+                                <i class="fas fa-sign-in-alt text-3xl text-gray-400"></i>
+                            </div>
+                            <div class="text-sm font-medium text-gray-700">CSS версия</div>
+                            <div class="text-xs text-gray-500">Простая форма</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="bg-primary-100 rounded-lg p-4 mb-3">
+                                <i class="fas fa-user-shield text-3xl text-primary-500"></i>
+                            </div>
+                            <div class="text-sm font-medium text-primary-700">Tailwind версия</div>
+                            <div class="text-xs text-gray-500">Выбор типа пользователя</div>
+                        </div>
+                    </div>
+                    <div class="flex gap-2">
+                        <a href="legacy_files/login.html" class="btn btn-outline flex-1 text-sm">
+                            <i class="fas fa-external-link-alt mr-1"></i>
+                            Старая
+                        </a>
+                        <a href="login-tailwind.html" class="btn btn-primary flex-1 text-sm">
+                            <i class="fas fa-sparkles mr-1"></i>
+                            Новая
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Page 6: Register -->
+                <div class="card p-6">
+                    <h3 class="text-xl font-semibold text-secondary-900 mb-4">📝 Регистрация</h3>
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <div class="text-center">
+                            <div class="bg-gray-100 rounded-lg p-4 mb-3">
+                                <i class="fas fa-user-plus text-3xl text-gray-400"></i>
+                            </div>
+                            <div class="text-sm font-medium text-gray-700">CSS версия</div>
+                            <div class="text-xs text-gray-500">Длинная форма</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="bg-primary-100 rounded-lg p-4 mb-3">
+                                <i class="fas fa-user-check text-3xl text-primary-500"></i>
+                            </div>
+                            <div class="text-sm font-medium text-primary-700">Tailwind версия</div>
+                            <div class="text-xs text-gray-500">3-шаговая регистрация</div>
+                        </div>
+                    </div>
+                    <div class="flex gap-2">
+                        <a href="legacy_files/register.html" class="btn btn-outline flex-1 text-sm">
+                            <i class="fas fa-external-link-alt mr-1"></i>
+                            Старая
+                        </a>
+                        <a href="register-tailwind.html" class="btn btn-primary flex-1 text-sm">
+                            <i class="fas fa-sparkles mr-1"></i>
+                            Новая
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Page 7: Dealers -->
+                <div class="card p-6">
+                    <h3 class="text-xl font-semibold text-secondary-900 mb-4">🏢 Дилеры</h3>
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <div class="text-center">
+                            <div class="bg-gray-100 rounded-lg p-4 mb-3">
+                                <i class="fas fa-building text-3xl text-gray-400"></i>
+                            </div>
+                            <div class="text-sm font-medium text-gray-700">CSS версия</div>
+                            <div class="text-xs text-gray-500">Простой список</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="bg-primary-100 rounded-lg p-4 mb-3">
+                                <i class="fas fa-store text-3xl text-primary-500"></i>
+                            </div>
+                            <div class="text-sm font-medium text-primary-700">Tailwind версия</div>
+                            <div class="text-xs text-gray-500">Карточки с фильтрами</div>
+                        </div>
+                    </div>
+                    <div class="flex gap-2">
+                        <a href="legacy_files/dealers.html" class="btn btn-outline flex-1 text-sm">
+                            <i class="fas fa-external-link-alt mr-1"></i>
+                            Старая
+                        </a>
+                        <a href="dealers-tailwind.html" class="btn btn-primary flex-1 text-sm">
+                            <i class="fas fa-sparkles mr-1"></i>
+                            Новая
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Page 8: How it works -->
+                <div class="card p-6">
+                    <h3 class="text-xl font-semibold text-secondary-900 mb-4">❓ Как это работает</h3>
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <div class="text-center">
+                            <div class="bg-gray-100 rounded-lg p-4 mb-3">
+                                <i class="fas fa-question-circle text-3xl text-gray-400"></i>
+                            </div>
+                            <div class="text-sm font-medium text-gray-700">CSS версия</div>
+                            <div class="text-xs text-gray-500">Статичная страница</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="bg-primary-100 rounded-lg p-4 mb-3">
+                                <i class="fas fa-lightbulb text-3xl text-primary-500"></i>
+                            </div>
+                            <div class="text-sm font-medium text-primary-700">Tailwind версия</div>
+                            <div class="text-xs text-gray-500">Интерактивные табы</div>
+                        </div>
+                    </div>
+                    <div class="flex gap-2">
+                        <a href="legacy_files/how-it-works.html" class="btn btn-outline flex-1 text-sm">
+                            <i class="fas fa-external-link-alt mr-1"></i>
+                            Старая
+                        </a>
+                        <a href="how-it-works-tailwind.html" class="btn btn-primary flex-1 text-sm">
+                            <i class="fas fa-sparkles mr-1"></i>
+                            Новая
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Page 9: Dealer Details -->
+                <div class="card p-6">
+                    <h3 class="text-xl font-semibold text-secondary-900 mb-4">🏪 Детали дилера</h3>
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <div class="text-center">
+                            <div class="bg-gray-100 rounded-lg p-4 mb-3">
+                                <i class="fas fa-store text-3xl text-gray-400"></i>
+                            </div>
+                            <div class="text-sm font-medium text-gray-700">CSS версия</div>
+                            <div class="text-xs text-gray-500">Простая страница</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="bg-primary-100 rounded-lg p-4 mb-3">
+                                <i class="fas fa-building text-3xl text-primary-500"></i>
+                            </div>
+                            <div class="text-sm font-medium text-primary-700">Tailwind версия</div>
+                            <div class="text-xs text-gray-500">Табы + карта + отзывы</div>
+                        </div>
+                    </div>
+                    <div class="flex gap-2">
+                        <a href="legacy_files/dealer-details.html" class="btn btn-outline flex-1 text-sm">
+                            <i class="fas fa-external-link-alt mr-1"></i>
+                            Старая
+                        </a>
+                        <a href="dealer-details-tailwind.html?id=bmw-almaty" class="btn btn-primary flex-1 text-sm">
+                            <i class="fas fa-sparkles mr-1"></i>
+                            Новая
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Improvements -->
+    <section class="bg-white py-16">
+        <div class="container-constrained">
+            <h2 class="text-3xl font-bold text-center text-secondary-900 mb-12">🎯 Улучшения в новой версии</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-rocket text-2xl text-green-600"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-secondary-900 mb-2">Производительность</h3>
+                    <p class="text-gray-600">CSS уменьшен на 80%, загрузка быстрее</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-mobile-alt text-2xl text-blue-600"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-secondary-900 mb-2">Адаптивность</h3>
+                    <p class="text-gray-600">Улучшенная мобильная версия</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-palette text-2xl text-purple-600"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-secondary-900 mb-2">Дизайн</h3>
+                    <p class="text-gray-600">Консистентная система дизайна</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-code text-2xl text-red-600"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-secondary-900 mb-2">Код</h3>
+                    <p class="text-gray-600">Чище, читабельнее, проще в поддержке</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-magic text-2xl text-yellow-600"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-secondary-900 mb-2">UX</h3>
+                    <p class="text-gray-600">Плавные анимации и переходы</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-cogs text-2xl text-indigo-600"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-secondary-900 mb-2">Модульность</h3>
+                    <p class="text-gray-600">Готовность к миграции на Nuxt.js</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Next Steps -->
+    <section class="bg-gradient-to-r from-secondary-800 to-secondary-900 text-white py-16">
+        <div class="container-constrained text-center">
+            <h2 class="text-3xl font-bold mb-6">🔮 Следующие шаги</h2>
+            <p class="text-xl text-gray-300 mb-8 max-w-3xl mx-auto">
+                Проект готов к миграции на Nuxt.js для создания современного SSR приложения
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
+                <div class="text-center">
+                    <div class="w-12 h-12 bg-primary-500 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <span class="text-lg font-bold">3</span>
+                    </div>
+                    <div class="text-sm font-medium">Рефакторинг JS</div>
+                </div>
+                <div class="w-8 h-px bg-gray-600 mx-auto mt-6 hidden md:block"></div>
+                <div class="text-center">
+                    <div class="w-12 h-12 bg-gray-600 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <span class="text-lg font-bold">4</span>
+                    </div>
+                    <div class="text-sm font-medium">Подготовка Nuxt</div>
+                </div>
+                <div class="w-8 h-px bg-gray-600 mx-auto mt-6 hidden md:block"></div>
+                <div class="text-center">
+                    <div class="w-12 h-12 bg-gray-600 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <span class="text-lg font-bold">5</span>
+                    </div>
+                    <div class="text-sm font-medium">Миграция на Nuxt</div>
+                </div>
+                <div class="w-8 h-px bg-gray-600 mx-auto mt-6 hidden md:block"></div>
+                <div class="text-center">
+                    <div class="w-12 h-12 bg-gray-600 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <span class="text-lg font-bold">6</span>
+                    </div>
+                    <div class="text-sm font-medium">Очистка</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-secondary-800 text-white py-8">
+        <div class="container-constrained text-center">
+            <p>&copy; 2024 АвтоМаркет. Этап 2 - Миграция на Tailwind CSS завершен.</p>
+        </div>
+    </footer>
+</body>
+</html>
