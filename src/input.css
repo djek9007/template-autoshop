@@ -4,6 +4,88 @@
 
 /* Базовые стили для проекта */
 @layer base {
+  /* CSS переменные для темной темы */
+  :root {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8fafc;
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+    --border-primary: #e2e8f0;
+  }
+  
+  [data-theme="dark"] {
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --border-primary: #334155;
+  }
+
+  /* Темная тема для всех элементов */
+  [data-theme="dark"] body {
+    @apply bg-gray-900 text-gray-100;
+  }
+
+  [data-theme="dark"] .bg-white {
+    @apply bg-gray-800 !important;
+  }
+
+  [data-theme="dark"] .bg-gray-50 {
+    @apply bg-gray-900 !important;
+  }
+
+  [data-theme="dark"] .bg-gray-100 {
+    @apply bg-gray-800 !important;
+  }
+
+  [data-theme="dark"] .text-gray-600 {
+    @apply text-gray-300 !important;
+  }
+
+  [data-theme="dark"] .text-gray-700 {
+    @apply text-gray-200 !important;
+  }
+
+  [data-theme="dark"] .text-secondary-900 {
+    @apply text-gray-100 !important;
+  }
+
+  [data-theme="dark"] .border-gray-100 {
+    @apply border-gray-700 !important;
+  }
+
+  [data-theme="dark"] .border-gray-200 {
+    @apply border-gray-600 !important;
+  }
+
+  [data-theme="dark"] .border-gray-300 {
+    @apply border-gray-600 !important;
+  }
+
+  [data-theme="dark"] .card {
+    @apply bg-gray-800 border-gray-700 !important;
+  }
+
+  [data-theme="dark"] .header {
+    @apply bg-gray-800 !important;
+  }
+
+  [data-theme="dark"] .input {
+    @apply bg-gray-800 border-gray-600 text-gray-100 !important;
+  }
+
+  [data-theme="dark"] .input:focus {
+    @apply border-primary-500 !important;
+  }
+
+  [data-theme="dark"] .breadcrumbs {
+    @apply bg-gray-800 !important;
+  }
+
+  [data-theme="dark"] .footer {
+    @apply bg-gray-900 !important;
+  }
+
   html {
     font-family: 'Inter', system-ui, sans-serif;
     scroll-behavior: smooth;
@@ -12,10 +94,21 @@
   body {
     @apply text-secondary-700 bg-gray-50;
     line-height: 1.6;
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
   }
   
   * {
     box-sizing: border-box;
+  }
+
+  /* Уважение к предпочтениям пользователя */
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
   
   /* Скрытие скроллбаров в webkit браузерах */
@@ -32,7 +125,7 @@
 /* Компоненты для автомобильного маркетплейса */
 @layer components {
   
-  /* Кнопки */
+  /* Кнопки - улучшенные варианты */
   .btn-icon {
     @apply w-10 h-10 rounded-full flex items-center justify-center transition-all duration-200 hover:bg-gray-100;
   }
@@ -44,14 +137,70 @@
   .btn-favorite.active {
     @apply text-red-500;
   }
+
+  .btn-ghost {
+    @apply text-primary-600 hover:bg-primary-50 border-transparent bg-transparent;
+  }
+
+  .btn-destructive {
+    @apply bg-red-500 text-white hover:bg-red-600 focus:ring-red-500;
+  }
+
+  .btn-success {
+    @apply bg-green-500 text-white hover:bg-green-600 focus:ring-green-500;
+  }
+
+  .btn-accent {
+    @apply bg-accent-500 text-white hover:bg-accent-600 focus:ring-accent-500;
+  }
+
+  /* Размеры кнопок */
+  .btn-xs { @apply px-2 py-1 text-xs; }
+  .btn-sm { @apply px-3 py-1.5 text-sm; }
+  .btn-lg { @apply px-6 py-3 text-lg; }
+  .btn-xl { @apply px-8 py-4 text-xl; }
+
+  /* Touch-friendly элементы */
+  .touch-target {
+    @apply min-h-[44px] min-w-[44px];
+  }
+
+  .mobile-friendly {
+    @apply touch-target p-3 text-base;
+  }
   
-  /* Карточки автомобилей */
+  /* Карточки автомобилей - улучшенные */
   .car-card {
-    @apply card hover:shadow-xl transition-all duration-300 cursor-pointer;
+    @apply card hover:shadow-xl transition-all duration-300 cursor-pointer overflow-hidden;
   }
   
   .car-card:hover {
     transform: translateY(-2px);
+  }
+
+  .car-card-featured {
+    @apply car-card ring-2 ring-primary-500 ring-opacity-20;
+  }
+
+  .car-card-premium {
+    @apply car-card bg-gradient-to-br from-yellow-50 to-orange-50 border-yellow-200;
+  }
+
+  /* Дополнительные варианты карточек */
+  .card-elevated {
+    @apply shadow-2xl border-0;
+  }
+
+  .card-interactive {
+    @apply hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer;
+  }
+
+  .card-featured {
+    @apply ring-2 ring-primary-500 ring-opacity-20;
+  }
+
+  .card-glass {
+    @apply bg-white/80 backdrop-blur-sm border border-white/20;
   }
   
   .car-image {
@@ -116,6 +265,67 @@
   .form-group textarea {
     @apply input resize-y min-h-[100px];
   }
+
+  /* Улучшенные формы */
+  .input-group {
+    @apply relative;
+  }
+
+  .input-icon {
+    @apply absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 pointer-events-none;
+  }
+
+  .input-with-icon {
+    @apply pl-10;
+  }
+
+  .input-error {
+    @apply border-red-500 focus:border-red-500 focus:ring-red-500;
+  }
+
+  .input-success {
+    @apply border-green-500 focus:border-green-500 focus:ring-green-500;
+  }
+
+  .input-floating {
+    @apply pt-6 pb-2;
+  }
+
+  .label-floating {
+    @apply absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 transition-all duration-200 pointer-events-none;
+  }
+
+  .input-floating:focus ~ .label-floating,
+  .input-floating:not(:placeholder-shown) ~ .label-floating {
+    @apply text-xs top-2 translate-y-0;
+  }
+
+  /* Индикаторы состояния */
+  .status-indicator {
+    @apply w-2 h-2 rounded-full inline-block;
+  }
+
+  .status-online { @apply bg-green-400; }
+  .status-offline { @apply bg-gray-400; }
+  .status-busy { @apply bg-red-400; }
+  .status-away { @apply bg-yellow-400; }
+
+  /* Skeleton загрузка */
+  .skeleton {
+    @apply animate-pulse bg-gray-200 rounded;
+  }
+
+  .skeleton-text {
+    @apply skeleton h-4 mb-2;
+  }
+
+  .skeleton-avatar {
+    @apply skeleton w-12 h-12 rounded-full;
+  }
+
+  .skeleton-card {
+    @apply skeleton h-48 rounded-lg;
+  }
   
   /* Навигация */
   .nav-link {
@@ -132,7 +342,17 @@
   }
   
   .header-content {
-    @apply container-constrained flex items-center justify-between h-16;
+    @apply container-constrained;
+    min-height: 4rem; /* 64px - h-16 equivalent */
+    padding: 0.75rem 0; /* py-3 for mobile spacing */
+  }
+  
+  /* Desktop header height */
+  @media (min-width: 768px) {
+    .header-content {
+      @apply flex items-center justify-between h-16;
+      padding: 0;
+    }
   }
   
   .logo {
@@ -308,10 +528,31 @@
     @apply text-xl text-gray-300 mb-8;
   }
   
-  /* Уведомления */
+  /* Улучшенные уведомления */
   .notification {
     @apply fixed top-4 right-4 px-4 py-3 rounded-lg text-white font-medium shadow-lg z-50 max-w-sm;
     animation: slideInRight 0.3s ease-out;
+  }
+
+  .toast {
+    @apply fixed top-4 right-4 max-w-sm bg-white border border-gray-200 rounded-lg shadow-lg p-4 z-50;
+    animation: slideInRight 0.3s ease-out;
+  }
+
+  .toast-success {
+    @apply toast border-l-4 border-l-green-500;
+  }
+
+  .toast-error {
+    @apply toast border-l-4 border-l-red-500;
+  }
+
+  .toast-warning {
+    @apply toast border-l-4 border-l-yellow-500;
+  }
+
+  .toast-info {
+    @apply toast border-l-4 border-l-blue-500;
   }
   
   .notification-success {
@@ -328,6 +569,20 @@
   
   .notification-info {
     @apply bg-primary-500;
+  }
+
+  /* Улучшенная навигация */
+  .nav-tab {
+    @apply px-4 py-2 rounded-md text-sm font-medium transition-all duration-200;
+    @apply text-gray-600 hover:text-gray-900 hover:bg-white;
+  }
+
+  .nav-tab.active {
+    @apply bg-white text-primary-600 shadow-sm;
+  }
+
+  .nav-pills {
+    @apply flex space-x-1 bg-gray-100 p-1 rounded-lg;
   }
   
   /* Загрузка */

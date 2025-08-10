@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Демонстрация улучшенного дизайна - АвтоМаркет</title>
+    <link rel="stylesheet" href="dist/output.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <a href="demo.html" class="flex items-center gap-2 text-xl font-bold text-secondary-900 hover:text-primary-600 transition-colors duration-200">
+                    <i class="fas fa-car text-primary-500"></i>
+                    <span>Дизайн Демо</span>
+                </a>
+            </div>
+            
+            <div class="flex items-center gap-3">
+                <button class="btn btn-ghost" onclick="toggleTheme()">
+                    <i class="fas fa-moon mr-2"></i>
+                    Темная тема
+                </button>
+                <a href="demo.html" class="btn btn-outline">
+                    <i class="fas fa-arrow-left mr-2"></i>
+                    Назад к демо
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-r from-primary-500 to-accent-500 text-white py-16">
+        <div class="container-constrained text-center">
+            <h1 class="text-4xl font-bold mb-4">🎨 Улучшенная дизайн-система</h1>
+            <p class="text-xl text-primary-100 mb-8 max-w-3xl mx-auto">
+                Демонстрация новых компонентов, цветов и интерактивных элементов
+            </p>
+            <div class="flex flex-wrap gap-4 justify-center">
+                <button class="btn btn-accent btn-lg">
+                    <i class="fas fa-rocket mr-2"></i>
+                    Новые возможности
+                </button>
+                <button class="btn bg-white/20 border border-white/30 text-white hover:bg-white hover:text-primary-600 btn-lg">
+                    <i class="fas fa-palette mr-2"></i>
+                    Дизайн-система
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Color Palette -->
+    <section class="py-16">
+        <div class="container-constrained">
+            <h2 class="text-3xl font-bold text-center text-secondary-900 mb-12">🎨 Обновленная цветовая палитра</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                <!-- Primary Colors -->
+                <div class="card p-6">
+                    <h3 class="text-lg font-semibold mb-4">Primary (Синий)</h3>
+                    <div class="space-y-2">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 bg-primary-300 rounded"></div>
+                            <span class="text-sm">300 - #93c5fd</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 bg-primary-500 rounded"></div>
+                            <span class="text-sm font-medium">500 - #3b82f6 (основной)</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 bg-primary-700 rounded"></div>
+                            <span class="text-sm">700 - #1d4ed8</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accent Colors -->
+                <div class="card p-6">
+                    <h3 class="text-lg font-semibold mb-4">Accent (Циан) <span class="badge bg-green-100 text-green-800">Новый</span></h3>
+                    <div class="space-y-2">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 bg-accent-300 rounded"></div>
+                            <span class="text-sm">300 - #67e8f9</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 bg-accent-500 rounded"></div>
+                            <span class="text-sm font-medium">500 - #06b6d4 (основной)</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 bg-accent-700 rounded"></div>
+                            <span class="text-sm">700 - #0e7490</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Status Colors -->
+                <div class="card p-6">
+                    <h3 class="text-lg font-semibold mb-4">Статусы</h3>
+                    <div class="space-y-2">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 bg-green-500 rounded"></div>
+                            <span class="text-sm">Success - #22c55e</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 bg-yellow-500 rounded"></div>
+                            <span class="text-sm">Warning - #f59e0b</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 bg-red-500 rounded"></div>
+                            <span class="text-sm">Error - #ef4444</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Buttons Showcase -->
+    <section class="py-16 bg-white">
+        <div class="container-constrained">
+            <h2 class="text-3xl font-bold text-center text-secondary-900 mb-12">🔘 Новые варианты кнопок</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Button Variants -->
+                <div class="space-y-4">
+                    <h3 class="text-lg font-semibold">Варианты</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <button class="btn btn-primary">Primary</button>
+                        <button class="btn btn-secondary">Secondary</button>
+                        <button class="btn btn-accent">Accent <span class="badge bg-green-100 text-green-800 ml-2">New</span></button>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button class="btn btn-success">Success <span class="badge bg-green-100 text-green-800 ml-2">New</span></button>
+                        <button class="btn btn-destructive">Delete <span class="badge bg-green-100 text-green-800 ml-2">New</span></button>
+                        <button class="btn btn-ghost">Ghost <span class="badge bg-green-100 text-green-800 ml-2">New</span></button>
+                    </div>
+                </div>
+
+                <!-- Button Sizes -->
+                <div class="space-y-4">
+                    <h3 class="text-lg font-semibold">Размеры</h3>
+                    <div class="flex flex-col items-start gap-2">
+                        <button class="btn btn-primary btn-xs">Extra Small</button>
+                        <button class="btn btn-primary btn-sm">Small</button>
+                        <button class="btn btn-primary">Medium (default)</button>
+                        <button class="btn btn-primary btn-lg">Large</button>
+                        <button class="btn btn-primary btn-xl">Extra Large</button>
+                    </div>
+                </div>
+
+                <!-- Icon Buttons -->
+                <div class="space-y-4">
+                    <h3 class="text-lg font-semibold">С иконками</h3>
+                    <div class="space-y-2">
+                        <button class="btn btn-primary mobile-friendly">
+                            <i class="fas fa-heart mr-2"></i>
+                            Touch Friendly <span class="badge bg-green-100 text-green-800 ml-2">New</span>
+                        </button>
+                        <button class="btn btn-accent">
+                            <i class="fas fa-download mr-2"></i>
+                            Скачать
+                        </button>
+                        <button class="btn btn-ghost">
+                            <i class="fas fa-share mr-2"></i>
+                            Поделиться
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cards Showcase -->
+    <section class="py-16">
+        <div class="container-constrained">
+            <h2 class="text-3xl font-bold text-center text-secondary-900 mb-12">🃏 Улучшенные карточки</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Standard Card -->
+                <div class="card p-6">
+                    <h3 class="text-lg font-semibold mb-2">Обычная карточка</h3>
+                    <p class="text-gray-600 mb-4">Стандартная карточка с тенью и скругленными углами</p>
+                    <button class="btn btn-primary btn-sm">Действие</button>
+                </div>
+
+                <!-- Interactive Card -->
+                <div class="card-interactive p-6">
+                    <h3 class="text-lg font-semibold mb-2">Интерактивная <span class="badge bg-green-100 text-green-800">New</span></h3>
+                    <p class="text-gray-600 mb-4">Карточка с hover эффектом - поднимается при наведении</p>
+                    <button class="btn btn-accent btn-sm">Попробовать</button>
+                </div>
+
+                <!-- Featured Card -->
+                <div class="card-featured p-6">
+                    <h3 class="text-lg font-semibold mb-2">Выделенная <span class="badge bg-green-100 text-green-800">New</span></h3>
+                    <p class="text-gray-600 mb-4">Карточка с цветным кольцом для важного контента</p>
+                    <button class="btn btn-primary btn-sm">Узнать больше</button>
+                </div>
+
+                <!-- Elevated Card -->
+                <div class="card-elevated p-6">
+                    <h3 class="text-lg font-semibold mb-2">Поднятая <span class="badge bg-green-100 text-green-800">New</span></h3>
+                    <p class="text-gray-600 mb-4">Карточка с увеличенной тенью для драматического эффекта</p>
+                    <button class="btn btn-secondary btn-sm">Посмотреть</button>
+                </div>
+
+                <!-- Glass Card -->
+                <div class="card-glass p-6" style="background-image: linear-gradient(45deg, #667eea, #764ba2);">
+                    <h3 class="text-lg font-semibold mb-2 text-white">Стеклянная <span class="badge bg-white/20 text-white">New</span></h3>
+                    <p class="text-white/80 mb-4">Карточка с эффектом матового стекла</p>
+                    <button class="btn bg-white/20 border border-white/30 text-white hover:bg-white hover:text-secondary-800 btn-sm">
+                        Стильно
+                    </button>
+                </div>
+
+                <!-- Premium Card -->
+                <div class="car-card-premium p-6">
+                    <h3 class="text-lg font-semibold mb-2">Премиум <span class="badge bg-yellow-100 text-yellow-800">New</span></h3>
+                    <p class="text-gray-600 mb-4">Карточка с золотистым градиентом для особого контента</p>
+                    <button class="btn btn-secondary btn-sm">Премиум функции</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Forms Showcase -->
+    <section class="py-16 bg-white">
+        <div class="container-constrained">
+            <h2 class="text-3xl font-bold text-center text-secondary-900 mb-12">📝 Улучшенные формы</h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Enhanced Forms -->
+                <div class="card p-6">
+                    <h3 class="text-lg font-semibold mb-6">Новые возможности форм</h3>
+                    
+                    <!-- Input with Icon -->
+                    <div class="input-group mb-4">
+                        <i class="input-icon fas fa-search"></i>
+                        <input type="text" class="input input-with-icon" placeholder="Поиск с иконкой...">
+                    </div>
+
+                    <!-- Floating Label -->
+                    <div class="input-group mb-4">
+                        <input type="text" class="input input-floating" placeholder=" ">
+                        <label class="label-floating">Floating Label</label>
+                    </div>
+
+                    <!-- Error State -->
+                    <div class="input-group mb-4">
+                        <input type="email" class="input input-error" value="invalid-email" placeholder="Email с ошибкой">
+                        <p class="text-red-500 text-sm mt-1">Некорректный формат email</p>
+                    </div>
+
+                    <!-- Success State -->
+                    <div class="input-group mb-4">
+                        <input type="text" class="input input-success" value="Правильные данные" readonly>
+                        <p class="text-green-500 text-sm mt-1">Данные проверены успешно</p>
+                    </div>
+
+                    <button class="btn btn-primary w-full">
+                        <i class="fas fa-check mr-2"></i>
+                        Отправить форму
+                    </button>
+                </div>
+
+                <!-- Status Indicators & Navigation -->
+                <div class="space-y-6">
+                    <!-- Status Indicators -->
+                    <div class="card p-6">
+                        <h3 class="text-lg font-semibold mb-4">Индикаторы состояния</h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-3">
+                                <span class="status-indicator status-online"></span>
+                                <span>Дилер онлайн</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="status-indicator status-away"></span>
+                                <span>Дилер отошел</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="status-indicator status-busy"></span>
+                                <span>Дилер занят</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="status-indicator status-offline"></span>
+                                <span>Дилер оффлайн</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Enhanced Navigation -->
+                    <div class="card p-6">
+                        <h3 class="text-lg font-semibold mb-4">Улучшенная навигация</h3>
+                        <div class="nav-pills">
+                            <button class="nav-tab active">Все</button>
+                            <button class="nav-tab">Новые</button>
+                            <button class="nav-tab">Б/У</button>
+                            <button class="nav-tab">Премиум</button>
+                        </div>
+                    </div>
+
+                    <!-- Loading States -->
+                    <div class="card p-6">
+                        <h3 class="text-lg font-semibold mb-4">Состояния загрузки</h3>
+                        <div class="space-y-4">
+                            <div class="skeleton-card"></div>
+                            <div class="flex items-center gap-3">
+                                <div class="skeleton-avatar"></div>
+                                <div class="flex-1 space-y-2">
+                                    <div class="skeleton-text w-3/4"></div>
+                                    <div class="skeleton-text w-1/2"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Demo -->
+    <section class="py-16">
+        <div class="container-constrained">
+            <h2 class="text-3xl font-bold text-center text-secondary-900 mb-12">🎮 Интерактивные элементы</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Notification Demo -->
+                <div class="card p-6 text-center">
+                    <i class="fas fa-bell text-3xl text-primary-500 mb-4"></i>
+                    <h3 class="font-semibold mb-2">Уведомления</h3>
+                    <p class="text-sm text-gray-600 mb-4">Попробуйте новые стили уведомлений</p>
+                    <div class="space-y-2">
+                        <button class="btn btn-success btn-sm w-full" onclick="showToast('success')">Успех</button>
+                        <button class="btn btn-destructive btn-sm w-full" onclick="showToast('error')">Ошибка</button>
+                        <button class="btn btn-accent btn-sm w-full" onclick="showToast('info')">Инфо</button>
+                    </div>
+                </div>
+
+                <!-- Theme Toggle -->
+                <div class="card p-6 text-center">
+                    <i class="fas fa-palette text-3xl text-accent-500 mb-4"></i>
+                    <h3 class="font-semibold mb-2">Темная тема</h3>
+                    <p class="text-sm text-gray-600 mb-4">Переключение между светлой и темной темой</p>
+                    <button class="btn btn-ghost btn-sm w-full" onclick="toggleTheme()">
+                        <i class="fas fa-moon mr-2"></i>
+                        Переключить
+                    </button>
+                </div>
+
+                <!-- Animation Demo -->
+                <div class="card p-6 text-center">
+                    <i class="fas fa-magic text-3xl text-yellow-500 mb-4"></i>
+                    <h3 class="font-semibold mb-2">Анимации</h3>
+                    <p class="text-sm text-gray-600 mb-4">Плавные анимации и переходы</p>
+                    <button class="btn btn-primary btn-sm w-full" onclick="animateCard(this)" id="animateBtn">
+                        <i class="fas fa-play mr-2"></i>
+                        Анимировать
+                    </button>
+                </div>
+
+                <!-- Accessibility Demo -->
+                <div class="card p-6 text-center">
+                    <i class="fas fa-universal-access text-3xl text-green-500 mb-4"></i>
+                    <h3 class="font-semibold mb-2">Доступность</h3>
+                    <p class="text-sm text-gray-600 mb-4">Touch-friendly и keyboard navigation</p>
+                    <button class="btn btn-accent btn-sm w-full mobile-friendly" tabindex="0">
+                        <i class="fas fa-hand-pointer mr-2"></i>
+                        44px высота
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3 class="text-white font-semibold mb-4">Дизайн Демо</h3>
+                <p class="text-gray-300">Демонстрация улучшенной дизайн-системы для АвтоМаркет</p>
+            </div>
+            <div class="footer-section">
+                <h4 class="text-white font-semibold mb-4">Новые компоненты</h4>
+                <ul class="space-y-2">
+                    <li class="text-gray-300">✅ Улучшенные кнопки</li>
+                    <li class="text-gray-300">✅ Новые карточки</li>
+                    <li class="text-gray-300">✅ Состояния форм</li>
+                    <li class="text-gray-300">✅ Темная тема</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4 class="text-white font-semibold mb-4">Улучшения</h4>
+                <ul class="space-y-2">
+                    <li class="text-gray-300">⚡ Производительность</li>
+                    <li class="text-gray-300">📱 Мобильность</li>
+                    <li class="text-gray-300">♿ Доступность</li>
+                    <li class="text-gray-300">🎨 Современность</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4 class="text-white font-semibold mb-4">Навигация</h4>
+                <ul class="space-y-2">
+                    <li><a href="demo.html" class="text-gray-300 hover:text-white transition-colors duration-200">Основное демо</a></li>
+                    <li><a href="home-tailwind.html" class="text-gray-300 hover:text-white transition-colors duration-200">Главная страница</a></li>
+                    <li><a href="catalog-tailwind.html" class="text-gray-300 hover:text-white transition-colors duration-200">Каталог</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container-constrained">
+                <p class="text-center text-gray-400">&copy; 2024 АвтоМаркет. Демонстрация дизайна.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Theme Toggle
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            if (newTheme === 'dark') {
+                html.setAttribute('data-theme', 'dark');
+                html.classList.add('dark');
+                showToast('info', 'Включена темная тема');
+            } else {
+                html.removeAttribute('data-theme');
+                html.classList.remove('dark');
+                showToast('info', 'Включена светлая тема');
+            }
+            
+            localStorage.setItem('theme', newTheme);
+        }
+
+        // Toast Notifications
+        function showToast(type, message = null) {
+            const messages = {
+                success: 'Операция выполнена успешно!',
+                error: 'Произошла ошибка. Попробуйте снова.',
+                warning: 'Внимание! Проверьте введенные данные.',
+                info: message || 'Новая информация доступна.'
+            };
+
+            const toast = document.createElement('div');
+            toast.className = `toast-${type}`;
+            toast.innerHTML = `
+                <div class="flex items-start gap-3">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : type === 'warning' ? 'exclamation-triangle' : 'info-circle'} text-lg mt-0.5"></i>
+                    <div class="flex-1">
+                        <div class="font-medium">${type.charAt(0).toUpperCase() + type.slice(1)}</div>
+                        <div class="text-sm text-gray-600">${messages[type]}</div>
+                    </div>
+                    <button onclick="this.parentElement.parentElement.remove()" class="text-gray-400 hover:text-gray-600">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            `;
+            
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => {
+                    if (toast.parentElement) {
+                        document.body.removeChild(toast);
+                    }
+                }, 300);
+            }, 4000);
+        }
+
+        // Card Animation
+        function animateCard(button) {
+            const card = button.closest('.card');
+            const icon = button.querySelector('i');
+            
+            // Добавляем анимацию
+            card.style.transform = 'scale(1.05) rotateY(5deg)';
+            icon.className = 'fas fa-spinner fa-spin mr-2';
+            button.disabled = true;
+            
+            setTimeout(() => {
+                card.style.transform = '';
+                icon.className = 'fas fa-check mr-2';
+                button.textContent = '';
+                button.appendChild(icon);
+                button.appendChild(document.createTextNode('Готово!'));
+                
+                setTimeout(() => {
+                    icon.className = 'fas fa-play mr-2';
+                    button.textContent = '';
+                    button.appendChild(icon);
+                    button.appendChild(document.createTextNode('Анимировать'));
+                    button.disabled = false;
+                }, 1000);
+            }, 1000);
+        }
+
+        // Tab Navigation
+        document.querySelectorAll('.nav-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Remove active from all tabs
+                this.parentElement.querySelectorAll('.nav-tab').forEach(t => {
+                    t.classList.remove('active');
+                });
+                
+                // Add active to clicked tab
+                this.classList.add('active');
+                
+                showToast('info', `Переключено на: ${this.textContent}`);
+            });
+        });
+
+        // Initialize theme from localStorage
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                document.documentElement.classList.add('dark');
+            }
+        });
+
+        // Keyboard navigation support
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Tab') {
+                document.body.classList.add('keyboard-navigation');
+            }
+        });
+
+        document.addEventListener('mousedown', () => {
+            document.body.classList.remove('keyboard-navigation');
+        });
+    </script>
+
+    <style>
+        /* Дополнительные стили для демо */
+        .keyboard-navigation *:focus {
+            outline: 2px solid #3b82f6 !important;
+            outline-offset: 2px !important;
+        }
+
+        [data-theme="dark"] {
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+
+        [data-theme="dark"] .card {
+            background-color: var(--bg-primary);
+            border-color: var(--border-primary);
+        }
+
+        [data-theme="dark"] .bg-white {
+            background-color: var(--bg-primary) !important;
+        }
+
+        [data-theme="dark"] .text-gray-600 {
+            color: var(--text-secondary) !important;
+        }
+
+        [data-theme="dark"] .border-gray-200 {
+            border-color: var(--border-primary) !important;
+        }
+    </style>
+</body>
+</html>

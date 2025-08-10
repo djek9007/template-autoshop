@@ -11,37 +11,69 @@
 <body class="bg-gray-50">
     <!-- Header -->
     <header class="header">
-        <div class="header-content">
-            <div class="logo">
-                <a href="home-tailwind.html" class="flex items-center gap-2 text-xl font-bold text-secondary-900 hover:text-primary-600 transition-colors duration-200">
-                    <i class="fas fa-car text-primary-500"></i>
-                    <span>Авто-Маркет</span>
-                </a>
+        <div class="header-content" style="display: block !important;">
+            <style>
+                @media (min-width: 768px) {
+                    .header-content {
+                        display: flex !important;
+                        align-items: center !important;
+                        justify-content: space-between !important;
+                        height: 4rem !important;
+                    }
+                }
+            </style>
+            <!-- Top row: Logo, Navigation, Icons -->
+            <div class="flex items-center justify-between w-full mb-2 md:mb-0">
+                <div class="logo">
+                    <a href="home-tailwind.html" class="flex items-center gap-2 text-xl font-bold text-secondary-900 hover:text-primary-600 transition-colors duration-200">
+                        <i class="fas fa-car text-primary-500"></i>
+                        <span>Авто-Маркет</span>
+                    </a>
+                </div>
+                
+                <nav class="hidden md:flex items-center gap-2">
+                    <a href="home-tailwind.html" class="nav-link">Главная</a>
+                    <a href="catalog-tailwind.html" class="nav-link active">Каталог</a>
+                    <a href="dealers-tailwind.html" class="nav-link">Дилеры</a>
+                    <a href="how-it-works-tailwind.html" class="nav-link">Как это работает</a>
+                </nav>
+                
+                <!-- Desktop actions -->
+                <div class="hidden md:flex items-center gap-3">
+                    <button class="btn-icon">
+                        <i class="fas fa-heart text-gray-600"></i>
+                    </button>
+                    <a href="login-tailwind.html" class="btn-icon">
+                        <i class="fas fa-user text-gray-600"></i>
+                    </a>
+                    <a href="add-car-tailwind.html" class="btn btn-primary">
+                        <i class="fas fa-plus mr-2"></i>
+                        Разместить объявление
+                    </a>
+                </div>
+                
+                <!-- Mobile icons (without add car button) -->
+                <div class="flex md:hidden items-center gap-3">
+                    <button class="btn-icon">
+                        <i class="fas fa-heart text-gray-600"></i>
+                    </button>
+                    <a href="login-tailwind.html" class="btn-icon">
+                        <i class="fas fa-user text-gray-600"></i>
+                    </a>
+                    
+                    <!-- Mobile menu button -->
+                    <button class="btn-icon" id="mobileMenuBtn">
+                        <i class="fas fa-bars text-gray-600"></i>
+                    </button>
+                </div>
             </div>
             
-            <nav class="hidden md:flex items-center gap-2">
-                <a href="home-tailwind.html" class="nav-link">Главная</a>
-                <a href="catalog-tailwind.html" class="nav-link active">Каталог</a>
-                <a href="dealers.html" class="nav-link">Дилеры</a>
-                <a href="how-it-works.html" class="nav-link">Как это работает</a>
-            </nav>
-            
-            <div class="flex items-center gap-3">
-                <button class="btn-icon">
-                    <i class="fas fa-heart text-gray-600"></i>
-                </button>
-                <a href="login.html" class="btn-icon">
-                    <i class="fas fa-user text-gray-600"></i>
-                </a>
-                <a href="add_car_improved.html" class="btn btn-primary">
+            <!-- Mobile: Add car button on second row -->
+            <div class="md:hidden flex justify-center w-full">
+                <a href="add-car-tailwind.html" class="btn btn-primary text-sm px-6 py-2.5 w-full max-w-xs">
                     <i class="fas fa-plus mr-2"></i>
                     Разместить объявление
                 </a>
-                
-                <!-- Mobile menu button -->
-                <button class="md:hidden btn-icon" id="mobileMenuBtn">
-                    <i class="fas fa-bars text-gray-600"></i>
-                </button>
             </div>
         </div>
         
@@ -50,8 +82,8 @@
             <div class="container-constrained py-4 space-y-2">
                 <a href="home-tailwind.html" class="block nav-link">Главная</a>
                 <a href="catalog-tailwind.html" class="block nav-link active">Каталог</a>
-                <a href="dealers.html" class="block nav-link">Дилеры</a>
-                <a href="how-it-works.html" class="block nav-link">Как это работает</a>
+                <a href="dealers-tailwind.html" class="block nav-link">Дилеры</a>
+                <a href="how-it-works-tailwind.html" class="block nav-link">Как это работает</a>
             </div>
         </nav>
     </header>
@@ -80,6 +112,20 @@
                             <option value="almaty-city">г. Алматы</option>
                             <option value="astana-city">г. Астана</option>
                             <option value="shymkent-city">г. Шымкент</option>
+                            <option value="almaty-region">Алматинская область</option>
+                            <option value="akmola-region">Акмолинская область</option>
+                            <option value="aktobe-region">Актюбинская область</option>
+                            <option value="atyrau-region">Атырауская область</option>
+                            <option value="west-kazakhstan">Западно-Казахстанская область</option>
+                            <option value="zhambyl-region">Жамбылская область</option>
+                            <option value="karaganda-region">Карагандинская область</option>
+                            <option value="kostanay-region">Костанайская область</option>
+                            <option value="kyzylorda-region">Кызылординская область</option>
+                            <option value="mangystau-region">Мангистауская область</option>
+                            <option value="south-kazakhstan">Туркестанская область</option>
+                            <option value="north-kazakhstan">Северо-Казахстанская область</option>
+                            <option value="pavlodar-region">Павлодарская область</option>
+                            <option value="east-kazakhstan">Восточно-Казахстанская область</option>
                         </select>
                     </div>
                     
@@ -100,6 +146,24 @@
                             <option value="audi">Audi</option>
                             <option value="lexus">Lexus</option>
                             <option value="volkswagen">Volkswagen</option>
+                            <option value="honda">Honda</option>
+                            <option value="nissan">Nissan</option>
+                            <option value="hyundai">Hyundai</option>
+                            <option value="kia">Kia</option>
+                            <option value="mazda">Mazda</option>
+                            <option value="mitsubishi">Mitsubishi</option>
+                            <option value="subaru">Subaru</option>
+                            <option value="ford">Ford</option>
+                            <option value="chevrolet">Chevrolet</option>
+                            <option value="opel">Opel</option>
+                            <option value="skoda">Skoda</option>
+                            <option value="renault">Renault</option>
+                            <option value="peugeot">Peugeot</option>
+                            <option value="citroen">Citroen</option>
+                            <option value="lada">Lada</option>
+                            <option value="geely">Geely</option>
+                            <option value="chery">Chery</option>
+                            <option value="byd">BYD</option>
                         </select>
                     </div>
                     
@@ -139,16 +203,53 @@
                 
                 <!-- Advanced Filters (Hidden by default) -->
                 <div class="bg-gray-50 rounded-lg p-6 hidden" id="advancedFilters">
-                    <h3 class="text-lg font-semibold text-secondary-900 mb-4">Дополнительные фильтры</h3>
-                    <div class="search-row">
+                    <h3 class="text-lg font-semibold text-secondary-900 mb-4">
+                        <i class="fas fa-filter mr-2 text-primary-500"></i>
+                        Расширенный поиск
+                    </h3>
+                    
+                    <!-- Row 1: Price and Year Range -->
+                    <div class="search-row mb-4">
+                        <div class="form-group">
+                            <label for="price-from" class="block text-sm font-medium text-secondary-700 mb-2">Цена от (₸)</label>
+                            <input type="number" id="price-from" name="price-from" placeholder="1 000 000" min="0" step="100000" class="input">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="year-to" class="block text-sm font-medium text-secondary-700 mb-2">Год до</label>
+                            <input type="number" id="year-to" name="year-to" placeholder="2024" min="1990" max="2024" class="input">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="mileage" class="block text-sm font-medium text-secondary-700 mb-2">Пробег до (км)</label>
+                            <input type="number" id="mileage" name="mileage" placeholder="100 000" min="0" step="1000" class="input">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="seller-type" class="block text-sm font-medium text-secondary-700 mb-2">Тип продавца</label>
+                            <select id="seller-type" name="seller-type" class="input appearance-none bg-white">
+                                <option value="">Все</option>
+                                <option value="dealer">Дилер</option>
+                                <option value="private">Частное лицо</option>
+                                <option value="company">Компания</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Row 2: Vehicle Specifications -->
+                    <div class="search-row mb-4">
                         <div class="form-group">
                             <label for="body-type" class="block text-sm font-medium text-secondary-700 mb-2">Тип кузова</label>
                             <select id="body-type" name="body-type" class="input appearance-none bg-white">
                                 <option value="">Все типы</option>
                                 <option value="sedan">Седан</option>
                                 <option value="hatchback">Хэтчбек</option>
-                                <option value="suv">Внедорожник</option>
                                 <option value="wagon">Универсал</option>
+                                <option value="suv">Внедорожник</option>
+                                <option value="coupe">Купе</option>
+                                <option value="convertible">Кабриолет</option>
+                                <option value="pickup">Пикап</option>
+                                <option value="minivan">Минивэн</option>
                             </select>
                         </div>
                         
@@ -160,6 +261,7 @@
                                 <option value="diesel">Дизель</option>
                                 <option value="hybrid">Гибрид</option>
                                 <option value="electric">Электро</option>
+                                <option value="gas">Газ</option>
                             </select>
                         </div>
                         
@@ -175,13 +277,172 @@
                         </div>
                         
                         <div class="form-group">
+                            <label for="drive" class="block text-sm font-medium text-secondary-700 mb-2">Привод</label>
+                            <select id="drive" name="drive" class="input appearance-none bg-white">
+                                <option value="">Все</option>
+                                <option value="front">Передний</option>
+                                <option value="rear">Задний</option>
+                                <option value="all">Полный</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Row 3: Engine and Appearance -->
+                    <div class="search-row mb-4">
+                        <div class="form-group">
+                            <label for="engine-volume-from" class="block text-sm font-medium text-secondary-700 mb-2">Объем двигателя от (л)</label>
+                            <input type="number" id="engine-volume-from" name="engine-volume-from" placeholder="1.6" min="0.8" max="8.0" step="0.1" class="input">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="engine-volume-to" class="block text-sm font-medium text-secondary-700 mb-2">Объем двигателя до (л)</label>
+                            <input type="number" id="engine-volume-to" name="engine-volume-to" placeholder="3.0" min="0.8" max="8.0" step="0.1" class="input">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="color" class="block text-sm font-medium text-secondary-700 mb-2">Цвет</label>
+                            <select id="color" name="color" class="input appearance-none bg-white">
+                                <option value="">Любой</option>
+                                <option value="white">Белый</option>
+                                <option value="black">Черный</option>
+                                <option value="silver">Серебристый</option>
+                                <option value="gray">Серый</option>
+                                <option value="red">Красный</option>
+                                <option value="blue">Синий</option>
+                                <option value="green">Зеленый</option>
+                                <option value="yellow">Желтый</option>
+                                <option value="brown">Коричневый</option>
+                                <option value="other">Другой</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
                             <label for="condition" class="block text-sm font-medium text-secondary-700 mb-2">Состояние</label>
                             <select id="condition" name="condition" class="input appearance-none bg-white">
                                 <option value="">Любое</option>
                                 <option value="new">Новый</option>
                                 <option value="used">С пробегом</option>
                                 <option value="damaged">Поврежденный</option>
+                                <option value="restored">Восстановленный</option>
                             </select>
+                        </div>
+                    </div>
+
+                    <!-- Row 4: Purchase Options -->
+                    <div class="search-row mb-6">
+                        <div class="form-group">
+                            <label for="customs" class="block text-sm font-medium text-secondary-700 mb-2">Растаможка</label>
+                            <select id="customs" name="customs" class="input appearance-none bg-white">
+                                <option value="">Не важно</option>
+                                <option value="yes">Растаможен</option>
+                                <option value="no">Не растаможен</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="exchange" class="block text-sm font-medium text-secondary-700 mb-2">Обмен</label>
+                            <select id="exchange" name="exchange" class="input appearance-none bg-white">
+                                <option value="">Не важно</option>
+                                <option value="yes">Возможен обмен</option>
+                                <option value="no">Только продажа</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="credit" class="block text-sm font-medium text-secondary-700 mb-2">Кредит</label>
+                            <select id="credit" name="credit" class="input appearance-none bg-white">
+                                <option value="">Не важно</option>
+                                <option value="yes">В кредит</option>
+                                <option value="no">Только наличные</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="photo" class="block text-sm font-medium text-secondary-700 mb-2">Фото</label>
+                            <select id="photo" name="photo" class="input appearance-none bg-white">
+                                <option value="">Не важно</option>
+                                <option value="yes">Только с фото</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Additional Equipment -->
+                    <div class="border-t border-gray-200 pt-6">
+                        <h4 class="text-base font-medium text-secondary-900 mb-3 flex items-center">
+                            <i class="fas fa-cogs mr-2 text-primary-500"></i>
+                            Дополнительное оборудование
+                        </h4>
+                        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+                            <label class="flex items-center p-2 rounded hover:bg-gray-100 transition-colors duration-200">
+                                <input type="checkbox" name="options[]" value="abs" class="rounded border-gray-300 text-primary-600 focus:ring-primary-500 focus:ring-2">
+                                <span class="ml-2 text-sm text-gray-700">ABS</span>
+                            </label>
+                            <label class="flex items-center p-2 rounded hover:bg-gray-100 transition-colors duration-200">
+                                <input type="checkbox" name="options[]" value="airbag" class="rounded border-gray-300 text-primary-600 focus:ring-primary-500 focus:ring-2">
+                                <span class="ml-2 text-sm text-gray-700">Airbag</span>
+                            </label>
+                            <label class="flex items-center p-2 rounded hover:bg-gray-100 transition-colors duration-200">
+                                <input type="checkbox" name="options[]" value="climate" class="rounded border-gray-300 text-primary-600 focus:ring-primary-500 focus:ring-2">
+                                <span class="ml-2 text-sm text-gray-700">Климат-контроль</span>
+                            </label>
+                            <label class="flex items-center p-2 rounded hover:bg-gray-100 transition-colors duration-200">
+                                <input type="checkbox" name="options[]" value="leather" class="rounded border-gray-300 text-primary-600 focus:ring-primary-500 focus:ring-2">
+                                <span class="ml-2 text-sm text-gray-700">Кожаный салон</span>
+                            </label>
+                            <label class="flex items-center p-2 rounded hover:bg-gray-100 transition-colors duration-200">
+                                <input type="checkbox" name="options[]" value="navigation" class="rounded border-gray-300 text-primary-600 focus:ring-primary-500 focus:ring-2">
+                                <span class="ml-2 text-sm text-gray-700">Навигация</span>
+                            </label>
+                            <label class="flex items-center p-2 rounded hover:bg-gray-100 transition-colors duration-200">
+                                <input type="checkbox" name="options[]" value="parking" class="rounded border-gray-300 text-primary-600 focus:ring-primary-500 focus:ring-2">
+                                <span class="ml-2 text-sm text-gray-700">Парктроник</span>
+                            </label>
+                            <label class="flex items-center p-2 rounded hover:bg-gray-100 transition-colors duration-200">
+                                <input type="checkbox" name="options[]" value="camera" class="rounded border-gray-300 text-primary-600 focus:ring-primary-500 focus:ring-2">
+                                <span class="ml-2 text-sm text-gray-700">Камера заднего вида</span>
+                            </label>
+                            <label class="flex items-center p-2 rounded hover:bg-gray-100 transition-colors duration-200">
+                                <input type="checkbox" name="options[]" value="heated-seats" class="rounded border-gray-300 text-primary-600 focus:ring-primary-500 focus:ring-2">
+                                <span class="ml-2 text-sm text-gray-700">Подогрев сидений</span>
+                            </label>
+                            <label class="flex items-center p-2 rounded hover:bg-gray-100 transition-colors duration-200">
+                                <input type="checkbox" name="options[]" value="xenon" class="rounded border-gray-300 text-primary-600 focus:ring-primary-500 focus:ring-2">
+                                <span class="ml-2 text-sm text-gray-700">Ксенон/LED</span>
+                            </label>
+                            <label class="flex items-center p-2 rounded hover:bg-gray-100 transition-colors duration-200">
+                                <input type="checkbox" name="options[]" value="alloy-wheels" class="rounded border-gray-300 text-primary-600 focus:ring-primary-500 focus:ring-2">
+                                <span class="ml-2 text-sm text-gray-700">Литые диски</span>
+                            </label>
+                            <label class="flex items-center p-2 rounded hover:bg-gray-100 transition-colors duration-200">
+                                <input type="checkbox" name="options[]" value="sunroof" class="rounded border-gray-300 text-primary-600 focus:ring-primary-500 focus:ring-2">
+                                <span class="ml-2 text-sm text-gray-700">Люк</span>
+                            </label>
+                            <label class="flex items-center p-2 rounded hover:bg-gray-100 transition-colors duration-200">
+                                <input type="checkbox" name="options[]" value="bluetooth" class="rounded border-gray-300 text-primary-600 focus:ring-primary-500 focus:ring-2">
+                                <span class="ml-2 text-sm text-gray-700">Bluetooth</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Filter Actions -->
+                    <div class="border-t border-gray-200 pt-4 mt-6 flex justify-between items-center">
+                        <div class="text-sm text-gray-600 flex items-center">
+                            <i class="fas fa-info-circle mr-1"></i>
+                            <span id="activeFiltersCount">0</span> активных фильтров
+                        </div>
+                        <div class="flex gap-3">
+                            <button type="button" class="btn btn-outline btn-sm" id="resetAdvancedFilters">
+                                <i class="fas fa-undo mr-2"></i>
+                                Сбросить все
+                            </button>
+                            <button type="button" class="btn btn-accent btn-sm" id="saveFilters">
+                                <i class="fas fa-bookmark mr-2"></i>
+                                Сохранить поиск
+                            </button>
+                            <button type="button" class="btn btn-primary btn-sm" id="applyAdvancedFilters">
+                                <i class="fas fa-search mr-2"></i>
+                                Найти автомобили
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -538,18 +799,18 @@
             <div class="footer-section">
                 <h4 class="text-white font-semibold mb-4">Покупателям</h4>
                 <ul class="space-y-2">
-                    <li><a href="how-it-works.html" class="text-gray-300 hover:text-white transition-colors duration-200">Как это работает</a></li>
+                    <li><a href="how-it-works-tailwind.html" class="text-gray-300 hover:text-white transition-colors duration-200">Как это работает</a></li>
                     <li><a href="catalog-tailwind.html" class="text-gray-300 hover:text-white transition-colors duration-200">Каталог</a></li>
-                    <li><a href="dealers.html" class="text-gray-300 hover:text-white transition-colors duration-200">Дилеры</a></li>
+                    <li><a href="dealers-tailwind.html" class="text-gray-300 hover:text-white transition-colors duration-200">Дилеры</a></li>
                 </ul>
             </div>
             <div class="footer-section">
                 <h4 class="text-white font-semibold mb-4">Продавцам</h4>
                 <ul class="space-y-2">
-                    <li><a href="add_car_improved.html" class="text-gray-300 hover:text-white transition-colors duration-200">Разместить объявление</a></li>
-                    <li><a href="register.html" class="text-gray-300 hover:text-white transition-colors duration-200">Регистрация</a></li>
-                    <li><a href="login.html" class="text-gray-300 hover:text-white transition-colors duration-200">Вход</a></li>
-                    <li><a href="dealers.html" class="text-gray-300 hover:text-white transition-colors duration-200">Для дилеров</a></li>
+                    <li><a href="add-car-tailwind.html" class="text-gray-300 hover:text-white transition-colors duration-200">Разместить объявление</a></li>
+                    <li><a href="register-tailwind.html" class="text-gray-300 hover:text-white transition-colors duration-200">Регистрация</a></li>
+                    <li><a href="login-tailwind.html" class="text-gray-300 hover:text-white transition-colors duration-200">Вход</a></li>
+                    <li><a href="dealers-tailwind.html" class="text-gray-300 hover:text-white transition-colors duration-200">Для дилеров</a></li>
                 </ul>
             </div>
             <div class="footer-section">
@@ -690,7 +951,128 @@
                 filter.classList.remove('active');
             });
             document.querySelector('.quick-filter[data-filter="all"]').classList.add('active');
+            
+            // Reset active filters count
+            updateActiveFiltersCount();
+            showNotification('Все фильтры очищены', 'info');
         });
+
+        // Reset advanced filters
+        document.getElementById('resetAdvancedFilters').addEventListener('click', function() {
+            // Reset all inputs in advanced filters
+            const advancedSection = document.getElementById('advancedFilters');
+            const inputs = advancedSection.querySelectorAll('input, select');
+            inputs.forEach(input => {
+                if (input.type === 'checkbox') {
+                    input.checked = false;
+                } else {
+                    input.value = '';
+                }
+            });
+            
+            updateActiveFiltersCount();
+            showNotification('Расширенные фильтры сброшены', 'info');
+        });
+
+        // Apply advanced filters
+        document.getElementById('applyAdvancedFilters').addEventListener('click', function() {
+            applyAllFilters();
+            showNotification('Фильтры применены', 'success');
+        });
+
+        // Save filters
+        document.getElementById('saveFilters').addEventListener('click', function() {
+            const filters = getAllFilters();
+            localStorage.setItem('savedSearchFilters', JSON.stringify(filters));
+            showNotification('Поиск сохранен', 'success');
+        });
+
+        // Update active filters count on change
+        document.getElementById('advancedFilters').addEventListener('change', function() {
+            updateActiveFiltersCount();
+        });
+
+        // Count active filters
+        function updateActiveFiltersCount() {
+            const filters = getAllFilters();
+            let count = 0;
+            
+            // Count non-empty filters
+            Object.keys(filters).forEach(key => {
+                if (Array.isArray(filters[key])) {
+                    count += filters[key].length;
+                } else if (filters[key] && filters[key] !== '') {
+                    count++;
+                }
+            });
+            
+            document.getElementById('activeFiltersCount').textContent = count;
+        }
+
+        // Get all filter values
+        function getAllFilters() {
+            const form = document.getElementById('catalogSearchForm');
+            const formData = new FormData(form);
+            const filters = {};
+            
+            // Get selected options checkboxes
+            const options = [];
+            document.querySelectorAll('input[name="options[]"]:checked').forEach(cb => {
+                options.push(cb.value);
+            });
+            
+            for (let [key, value] of formData.entries()) {
+                if (key === 'options[]') {
+                    continue; // Already handled above
+                }
+                filters[key] = value;
+            }
+            
+            filters['options'] = options;
+            return filters;
+        }
+
+        // Apply all filters
+        function applyAllFilters() {
+            const filters = getAllFilters();
+            console.log('Applying filters:', filters);
+            
+            // Here you would normally make an API request
+            // For demo purposes, we'll just show the filters
+            filterCars(filters);
+        }
+
+        // Demo filter function
+        function filterCars(filters) {
+            // This is a demo function - in real app you'd make API call
+            const carCards = document.querySelectorAll('.car-card');
+            let visibleCount = 0;
+            
+            carCards.forEach(card => {
+                let shouldShow = true;
+                
+                // Example filter logic for demo
+                if (filters.condition && filters.condition !== '') {
+                    const hasCondition = card.querySelector('.badge-new, .badge-used, .badge-premium');
+                    if (filters.condition === 'new' && !card.querySelector('.badge-new')) {
+                        shouldShow = false;
+                    }
+                }
+                
+                if (shouldShow) {
+                    card.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            
+            // Update results count
+            const resultsCount = document.querySelector('.results-count');
+            if (resultsCount) {
+                resultsCount.textContent = `Найдено ${visibleCount} автомобилей`;
+            }
+        }
 
         // Quick filters
         document.querySelectorAll('.quick-filter').forEach(filter => {
@@ -731,7 +1113,39 @@
         });
 
         // Initialize galleries when page loads
-        document.addEventListener('DOMContentLoaded', initGalleries);
+        document.addEventListener('DOMContentLoaded', function() {
+            initGalleries();
+            updateActiveFiltersCount();
+            
+            // Load saved filters if available
+            const savedFilters = localStorage.getItem('savedSearchFilters');
+            if (savedFilters) {
+                try {
+                    const filters = JSON.parse(savedFilters);
+                    loadFilters(filters);
+                } catch (e) {
+                    console.log('Error loading saved filters:', e);
+                }
+            }
+        });
+
+        // Load filters into form
+        function loadFilters(filters) {
+            Object.keys(filters).forEach(key => {
+                if (key === 'options') {
+                    // Handle checkboxes
+                    filters[key].forEach(value => {
+                        const checkbox = document.querySelector(`input[name="options[]"][value="${value}"]`);
+                        if (checkbox) checkbox.checked = true;
+                    });
+                } else {
+                    const element = document.getElementById(key) || document.querySelector(`[name="${key}"]`);
+                    if (element) element.value = filters[key];
+                }
+            });
+            updateActiveFiltersCount();
+        }
     </script>
+    <script src="theme-toggle.js"></script>
 </body>
 </html>
